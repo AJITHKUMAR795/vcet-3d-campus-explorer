@@ -3,7 +3,7 @@
   "metadata": {
     "institution": "Velalar College of Engineering and Technology (VCET)",
     "totalNodes": 26,
-    "totalEdges": 36,
+    "totalEdges": 38,
     "coordinateSystem": "EPSG:4326 & Local 3D Metric",
     "calibrated": true
   },
@@ -153,19 +153,19 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.67477,
-          11.322649
+          77.673909,
+          11.322775
         ]
       },
       "properties": {
         "id": "node-generator-room",
         "name": "VCET Generator Room & Substation",
-        "localX": -36,
+        "localX": -130,
         "localY": 0.4,
-        "localZ": 72,
+        "localZ": 58,
         "buildingId": "vcet-generator-room",
         "type": "waypoint",
-        "description": "Power backup powerhouse and substation"
+        "description": "Power backup powerhouse and substation located near the campus well"
       }
     },
     {
@@ -678,49 +678,21 @@
             11.322504
           ],
           [
-            77.67477,
-            11.322649
-          ]
-        ]
-      },
-      "properties": {
-        "id": "edge-node-gate-2-node-generator-room",
-        "from": "node-gate-2",
-        "to": "node-generator-room",
-        "source": "node-gate-2",
-        "target": "node-generator-room",
-        "lengthMeters": 24.8,
-        "distanceMeters": 24.8,
-        "walkable": true,
-        "surface": "asphalt",
-        "accessible": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            77.67477,
-            11.322649
-          ],
-          [
             77.674633,
             11.322604
           ]
         ]
       },
       "properties": {
-        "id": "edge-node-generator-room-node-parking",
-        "from": "node-generator-room",
+        "id": "edge-node-gate-2-node-parking",
+        "from": "node-gate-2",
         "to": "node-parking",
-        "source": "node-generator-room",
+        "source": "node-gate-2",
         "target": "node-parking",
-        "lengthMeters": 15.8,
-        "distanceMeters": 15.8,
+        "lengthMeters": 35.7,
+        "distanceMeters": 35.7,
         "walkable": true,
-        "surface": "paved_concrete",
+        "surface": "asphalt",
         "accessible": true
       }
     },
@@ -945,6 +917,90 @@
         "distanceMeters": 40.5,
         "walkable": true,
         "surface": "asphalt",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.673909,
+            11.322775
+          ],
+          [
+            77.673772,
+            11.322775
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-generator-room-node-campus-well",
+        "from": "node-generator-room",
+        "to": "node-campus-well",
+        "source": "node-generator-room",
+        "target": "node-campus-well",
+        "lengthMeters": 15.0,
+        "distanceMeters": 15.0,
+        "walkable": true,
+        "surface": "paved_concrete",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.673909,
+            11.322775
+          ],
+          [
+            77.67401,
+            11.322495
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-generator-room-node-gate-3",
+        "from": "node-generator-room",
+        "to": "node-gate-3",
+        "source": "node-generator-room",
+        "target": "node-gate-3",
+        "lengthMeters": 32.9,
+        "distanceMeters": 32.9,
+        "walkable": true,
+        "surface": "asphalt",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.673909,
+            11.322775
+          ],
+          [
+            77.673863,
+            11.323164
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-generator-room-node-civil-mech",
+        "from": "node-generator-room",
+        "to": "node-civil-mech",
+        "source": "node-generator-room",
+        "target": "node-civil-mech",
+        "lengthMeters": 43.3,
+        "distanceMeters": 43.3,
+        "walkable": true,
+        "surface": "paved_concrete",
         "accessible": true
       }
     },

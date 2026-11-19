@@ -1019,9 +1019,9 @@
     "category": "Infrastructure",
     "status": "VERIFIED",
     "position": [
-      -36,
+      -130,
       0,
-      72
+      58
     ],
     "rotation": [
       0,
@@ -1062,9 +1062,9 @@
       }
     ],
     "nearbyLocations": [
-      "vcet-parking-cars",
-      "vcet-gate-2",
-      "vcet-it-park"
+      "vcet-campus-well",
+      "vcet-gate-3",
+      "vcet-civil-mech-block"
     ],
     "color": "#f1f5f9",
     "roofColor": "#334155"
