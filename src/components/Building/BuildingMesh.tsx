@@ -637,27 +637,69 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
     );
   };
 
-  // 11. Entrance Gate 2 & Shaded Parking
+  // 11. Entrance Gate 2 & Shaded Parking (With elevated grand entrance arch like Gate 1)
   const renderGate2 = () => {
-    const W = 40;
-    const L = 18;
-
     return (
       <group>
-        {/* Asphalt Bay */}
-        <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[W, L]} />
-          <meshStandardMaterial color="#334155" roughness={0.9} />
+        {/* Left Grand Arch Pillar */}
+        <mesh position={[-9, 3.8, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[2.5, 7.6, 2.5]} />
         </mesh>
-        {/* Blue Cantilever Parking Sheds */}
-        <mesh position={[0, 2.8, -4]} castShadow>
-          <boxGeometry args={[W - 4, 0.2, 8]} />
+        {/* Right Grand Arch Pillar */}
+        <mesh position={[9, 3.8, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[2.5, 7.6, 2.5]} />
+        </mesh>
+        {/* High Overhead Ceremonial Arch Beam */}
+        <mesh position={[0, 7.6, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[21, 1.4, 3]} />
+        </mesh>
+        {/* Decorative Cornice Cap on Top */}
+        <mesh position={[0, 8.4, 0]} castShadow material={slateRoofMaterial}>
+          <boxGeometry args={[22, 0.4, 3.4]} />
+        </mesh>
+        {/* Institutional Signage Board: VCET GATE 2 */}
+        <mesh position={[0, 7.6, 1.6]}>
+          <boxGeometry args={[18, 1.1, 0.2]} />
+          <meshStandardMaterial color="#0a2540" />
+        </mesh>
+        <mesh position={[0, 7.6, -1.6]}>
+          <boxGeometry args={[18, 1.1, 0.2]} />
+          <meshStandardMaterial color="#0a2540" />
+        </mesh>
+
+        {/* Security Checkpoint Gatehouse */}
+        <mesh position={[13, 2.0, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[4.5, 4.0, 5]} />
+        </mesh>
+        {/* Security Window Glass */}
+        <mesh position={[13, 2.4, 2.6]}>
+          <boxGeometry args={[3, 1.5, 0.1]} />
+          <primitive object={windowMaterial} attach="material" />
+        </mesh>
+
+        {/* Boom Barriers across entry/exit lanes */}
+        <mesh position={[-4, 1.0, 0]} rotation={[0, 0, 0]}>
+          <boxGeometry args={[7, 0.15, 0.15]} />
+          <meshStandardMaterial color="#ef4444" roughness={0.4} />
+        </mesh>
+        <mesh position={[4, 1.0, 0]} rotation={[0, 0, 0]}>
+          <boxGeometry args={[7, 0.15, 0.15]} />
+          <meshStandardMaterial color="#ef4444" roughness={0.4} />
+        </mesh>
+
+        {/* Shaded Vehicle Parking Canopy Adjacent */}
+        <mesh position={[-20, 2.8, -4]} castShadow>
+          <boxGeometry args={[16, 0.2, 8]} />
           <meshStandardMaterial color="#0284c7" metalness={0.6} roughness={0.3} />
         </mesh>
-        {/* Security Booth */}
-        <mesh position={[-16, 1.8, 6]} castShadow material={wallWhiteMat}>
-          <boxGeometry args={[3.5, 3.6, 4]} />
-        </mesh>
+
+        {/* Night Portal Lighting */}
+        {isNight && (
+          <>
+            <pointLight position={[0, 7.0, 0]} intensity={25} distance={25} color="#fef08a" decay={2} />
+            <pointLight position={[13, 3.2, 2.8]} intensity={16} distance={18} color="#ffffff" decay={2} />
+          </>
+        )}
       </group>
     );
   };
