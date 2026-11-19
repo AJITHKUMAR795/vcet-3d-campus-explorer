@@ -26,10 +26,8 @@ interface FloatingControlsProps {
   onSetCameraPreset: (preset: 'aerialDefault' | 'topDown' | 'entranceView' | 'groundLevel') => void;
   onStartTour: () => void;
   onToggleNavigation: () => void;
-  onToggleEditor: () => void;
   onOpenAbout: () => void;
   isTouring: boolean;
-  isEditorOpen: boolean;
 }
 
 export const FloatingControls: React.FC<FloatingControlsProps> = ({
@@ -41,29 +39,14 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   onSetCameraPreset,
   onStartTour,
   onToggleNavigation,
-  onToggleEditor,
   onOpenAbout,
   isTouring,
-  isEditorOpen,
 }) => {
   return (
     <div className="fixed right-4 bottom-6 sm:bottom-8 z-30 flex flex-col items-end gap-2.5">
       {/* Group 1: Primary action pills */}
       {!isTouring && (
         <div className="flex flex-col gap-2 items-end mb-1">
-          {/* Arrange Mode Button */}
-          <button
-            onClick={onToggleEditor}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs shadow-xl transition transform active:scale-95 border ${
-              isEditorOpen
-                ? 'bg-amber-500 text-slate-950 border-amber-300 ring-2 ring-amber-400'
-                : 'bg-slate-900/90 hover:bg-slate-800 text-amber-400 border-amber-500/40'
-            }`}
-          >
-            <Sliders className="w-4 h-4" />
-            <span>{isEditorOpen ? 'Close Studio' : 'Arrange Blocks & Roads'}</span>
-          </button>
-
           {/* Virtual Campus Tour */}
           <button
             onClick={onStartTour}

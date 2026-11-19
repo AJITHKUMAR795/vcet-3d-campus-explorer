@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   X,
   Compass,
@@ -8,8 +8,8 @@ import {
   Footprints,
   Clock,
   MapPin,
-  Play,
   RotateCcw,
+  Navigation,
 } from 'lucide-react';
 import { Building, NavigationRoute } from '@/types/campus';
 import { findShortestPath } from '@/utils/pathfinding';
@@ -31,9 +31,43 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
 }) => {
   const [startId, setStartId] = useState<string>('vcet-main-gate');
   const [destId, setDestId] = useState<string>(
-    initialDestinationId || 'vcet-square-block'
+    initialDestinationId || 'vcet-main-block'
   );
   const [route, setRoute] = useState<NavigationRoute | null>(null);
+
+  // Group locations into categories
+  const categories = useMemo(() => {
+    const cats: Record<string, Building[]> = {
+      'Campus Gates': [],
+      'Academic Blocks': [],
+      'Dining & Lounges': [],
+      'Residential Hostels': [],
+      'Sports & Grounds': [],
+      'Infrastructure': [],
+    };
+
+    buildings.forEach((b) => {
+      if (b.id.includes('gate')) {
+        cats['Campus Gates'].push(b);
+      } else if (
+        b.id === 'vcet-canteen' ||
+        b.id === 'vcet-student-lounge' ||
+        b.id === 'vcet-campus-well'
+      ) {
+        cats['Dining & Lounges'].push(b);
+      } else if (b.id.includes('hostel')) {
+        cats['Residential Hostels'].push(b);
+      } else if (b.id.includes('sports') || b.id.includes('indoor')) {
+        cats['Sports & Grounds'].push(b);
+      } else if (b.id.includes('parking') || b.id.includes('generator')) {
+        cats['Infrastructure'].push(b);
+      } else {
+        cats['Academic Blocks'].push(b);
+      }
+    });
+
+    return cats;
+  }, [buildings]);
 
   // Recalculate route whenever start or destination changes
   useEffect(() => {
@@ -61,6 +95,9 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
     onClose();
   };
 
+  const startBuilding = buildings.find((b) => b.id === startId);
+  const destBuilding = buildings.find((b) => b.id === destId);
+
   return (
     <div className="fixed top-20 left-4 sm:left-6 w-full max-w-sm sm:max-w-md z-40 bg-slate-950/95 backdrop-blur-2xl border border-slate-800 rounded-3xl shadow-2xl p-4 sm:p-5 text-slate-200 animate-in fade-in slide-in-from-top-4">
       {/* Header */}
@@ -71,7 +108,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
           </div>
           <div>
             <h3 className="text-sm font-bold text-white">Campus Walking Navigation</h3>
-            <p className="text-[11px] text-slate-400">A* Pathfinding on Pedestrian Network</p>
+            <p className="text-[11px] text-slate-400">Verified Pedestrian Graph Pathfinding</p>
           </div>
         </div>
         <button
@@ -82,24 +119,71 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
         </button>
       </div>
 
+      {/* Quick Gate Selector Bar */}
+      <div className="mt-3.5">
+        <div className="text-[10px] uppercase font-bold text-slate-400 mb-1.5 flex items-center justify-between">
+          <span>Quick Select Starting Gate</span>
+          <span className="text-emerald-400 font-mono">Verified Entrances</span>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          <button
+            onClick={() => setStartId('vcet-main-gate')}
+            className={`py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 border ${
+              startId === 'vcet-main-gate'
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/20'
+                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800'
+            }`}
+          >
+            <MapPin className="w-3 h-3" />
+            <span>Gate 1 (Main)</span>
+          </button>
+          <button
+            onClick={() => setStartId('vcet-gate-2')}
+            className={`py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 border ${
+              startId === 'vcet-gate-2'
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/20'
+                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800'
+            }`}
+          >
+            <MapPin className="w-3 h-3" />
+            <span>Gate 2</span>
+          </button>
+          <button
+            onClick={() => setStartId('vcet-gate-3')}
+            className={`py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 border ${
+              startId === 'vcet-gate-3'
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/20'
+                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800'
+            }`}
+          >
+            <MapPin className="w-3 h-3" />
+            <span>Gate 3</span>
+          </button>
+        </div>
+      </div>
+
       {/* Start and Destination Pickers */}
-      <div className="mt-4 space-y-2.5 relative">
+      <div className="mt-3.5 space-y-2.5 relative">
         {/* FROM */}
         <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
           <div className="flex-1">
             <label className="block text-[10px] uppercase font-bold text-slate-400">
-              Starting Point
+              Starting Location
             </label>
             <select
               value={startId}
               onChange={(e) => setStartId(e.target.value)}
               className="w-full bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer mt-0.5"
             >
-              {buildings.map((b) => (
-                <option key={b.id} value={b.id} className="bg-slate-900 text-white">
-                  {b.name}
-                </option>
+              {Object.entries(categories).map(([category, items]) => (
+                <optgroup key={`start-grp-${category}`} label={category} className="bg-slate-950 text-slate-400 font-bold">
+                  {items.map((b) => (
+                    <option key={`start-${b.id}`} value={b.id} className="bg-slate-900 text-white font-normal">
+                      {b.name}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>
@@ -119,17 +203,21 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
           <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0" />
           <div className="flex-1">
             <label className="block text-[10px] uppercase font-bold text-slate-400">
-              Destination
+              Destination Location
             </label>
             <select
               value={destId}
               onChange={(e) => setDestId(e.target.value)}
               className="w-full bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer mt-0.5"
             >
-              {buildings.map((b) => (
-                <option key={b.id} value={b.id} className="bg-slate-900 text-white">
-                  {b.name}
-                </option>
+              {Object.entries(categories).map(([category, items]) => (
+                <optgroup key={`dest-grp-${category}`} label={category} className="bg-slate-950 text-slate-400 font-bold">
+                  {items.map((b) => (
+                    <option key={`dest-${b.id}`} value={b.id} className="bg-slate-900 text-white font-normal">
+                      {b.name}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>
@@ -137,7 +225,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
       </div>
 
       {/* Route Summary */}
-      {route && (
+      {route ? (
         <div className="mt-4 pt-3 border-t border-slate-800/80">
           <div className="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-blue-950/40 to-indigo-950/40 border border-blue-900/40">
             <div className="flex items-center gap-2">
@@ -165,8 +253,9 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
 
           {/* Step-by-Step Directions */}
           <div className="mt-3 max-h-48 overflow-y-auto space-y-1.5 pr-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
-              Step-by-Step Directions ({route.directions.length})
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1 flex items-center justify-between">
+              <span>Step-by-Step Directions ({route.directions.length})</span>
+              <span className="text-blue-400 lowercase text-[10px] font-mono">pedestrian route</span>
             </div>
             {route.directions.map((step, idx) => (
               <div
@@ -176,10 +265,14 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
                 <div className="w-4 h-4 rounded-full bg-blue-600/30 text-blue-300 font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5">
                   {idx + 1}
                 </div>
-                <span>{step}</span>
+                <span className="leading-tight">{step}</span>
               </div>
             ))}
           </div>
+        </div>
+      ) : (
+        <div className="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 text-center">
+          Calculating pedestrian route...
         </div>
       )}
     </div>

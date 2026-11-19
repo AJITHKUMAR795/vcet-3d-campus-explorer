@@ -51,11 +51,11 @@ export function loadCampusGraph(): {
   for (const f of features) {
     if (f.geometry.type === 'LineString') {
       const p = f.properties;
-      const from = p.from;
-      const to = p.to;
-      const length = p.lengthMeters;
+      const from = p.from || p.source;
+      const to = p.to || p.target;
+      const length = p.lengthMeters || p.distanceMeters || 1;
 
-      if (nodes.has(from) && nodes.has(to)) {
+      if (from && to && nodes.has(from) && nodes.has(to)) {
         adjList.get(from)?.push({ target: to, distance: length, edgeId: p.id });
         adjList.get(to)?.push({ target: from, distance: length, edgeId: p.id });
       }

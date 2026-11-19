@@ -5,103 +5,108 @@ import * as THREE from 'three';
 import { TreeItem } from '@/types/campus';
 
 interface VegetationAndPropsProps {
-  isNight: boolean;
+  isNight?: boolean;
   trees?: TreeItem[];
-  selectedTreeId?: string | null;
-  onSelectTree?: (id: string) => void;
-  isEditorOpen?: boolean;
 }
 
 export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({
-  isNight,
+  isNight = false,
   trees = [],
-  selectedTreeId,
-  onSelectTree,
-  isEditorOpen = false,
 }) => {
-  // Streetlights
-  const lampPositions: [number, number, number][] = useMemo(
-    () => [
-      [22, 0, 80],
-      [22, 0, 45],
-      [-50, 0, 80],
-      [-75, 0, 45],
-      [-25, 0, 30],
-      [-25, 0, -15],
-      [-25, 0, -60],
-      [-85, 0, 30],
-      [-85, 0, -20],
-      [-30, 0, -110],
-      [55, 0, 0],
-      [-95, 0, 80], // near Gate 3
-    ],
-    []
-  );
-
-  // Shared geometries
-  const trunkGeo = useMemo(() => new THREE.CylinderGeometry(0.35, 0.5, 4.5, 7), []);
+  // Shared geometry & materials for performance
+  const trunkGeo = useMemo(() => new THREE.CylinderGeometry(0.35, 0.55, 4.5, 8), []);
   const trunkMat = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#5c3a21', roughness: 0.9 }),
+    () => new THREE.MeshStandardMaterial({ color: '#451a03', roughness: 0.9 }),
     []
   );
 
   const foliageGeo1 = useMemo(() => new THREE.DodecahedronGeometry(2.6, 1), []);
   const foliageGeo2 = useMemo(() => new THREE.DodecahedronGeometry(2.0, 1), []);
+
   const foliageMat1 = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.8 }),
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: '#166534',
+        roughness: 0.8,
+        flatShading: true,
+      }),
     []
   );
   const foliageMat2 = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.8 }),
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: '#15803d',
+        roughness: 0.75,
+        flatShading: true,
+      }),
     []
   );
 
-  const lampPoleGeo = useMemo(() => new THREE.CylinderGeometry(0.08, 0.12, 5.5, 8), []);
+  // Streetlight geometry and materials
+  const lampPoleGeo = useMemo(() => new THREE.CylinderGeometry(0.08, 0.1, 5.5, 8), []);
   const lampPoleMat = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8 }),
+    () => new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.8, roughness: 0.3 }),
     []
   );
   const lampFixtureMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: isNight ? '#fef08a' : '#ffffff',
-        emissive: isNight ? '#fbbf24' : '#000000',
-        emissiveIntensity: isNight ? 1.0 : 0.0,
+        color: isNight ? '#fef08a' : '#94a3b8',
+        emissive: isNight ? '#fef08a' : '#000000',
+        emissiveIntensity: isNight ? 1.5 : 0,
       }),
     [isNight]
   );
 
+  // Realistic Lamp Posts Along Main Campus Avenues
+  const lampPositions: [number, number, number][] = useMemo(
+    () => [
+      // Along Front Highway
+      [-120, 0, 93],
+      [-90, 0, 93],
+      [-60, 0, 93],
+      [-30, 0, 93],
+      [0, 0, 93],
+      [30, 0, 93],
+      [60, 0, 93],
+      [90, 0, 93],
+      [120, 0, 93],
+      // Main Entrance Avenue (to Main Block)
+      [24, 0, 75],
+      [24, 0, 50],
+      [24, 0, 25],
+      [32, 0, 75],
+      [32, 0, 50],
+      [32, 0, 25],
+      // Western Driveway to Sports
+      [-15, 0, 60],
+      [-15, 0, 30],
+      [-15, 0, 0],
+      // North spine road
+      [16, 0, -60],
+      [16, 0, -90],
+      [16, 0, -120],
+      [16, 0, -150],
+    ],
+    []
+  );
+
   return (
     <group>
-      {/* 1. Dynamic & Movable Campus Trees */}
+      {/* 1. Campus Trees */}
       {trees.map((tree) => {
-        const isSelected = tree.id === selectedTreeId;
         const scale = tree.scale || 1.0;
         return (
           <group
             key={tree.id}
             position={[tree.position[0], tree.position[1], tree.position[2]]}
             scale={[scale, scale, scale]}
-            onClick={(e) => {
-              if (isEditorOpen && onSelectTree) {
-                e.stopPropagation();
-                onSelectTree(tree.id);
-              }
-            }}
           >
             {/* Trunk */}
             <mesh position={[0, 2.2, 0]} geometry={trunkGeo} material={trunkMat} castShadow />
             {/* Foliage Canopy */}
             <mesh position={[0, 5, 0]} geometry={foliageGeo1} material={foliageMat1} castShadow />
             <mesh position={[0.4, 6.4, 0.2]} geometry={foliageGeo2} material={foliageMat2} castShadow />
-
-            {/* Glowing Selection Indicator in Editor Mode */}
-            {isSelected && isEditorOpen && (
-              <mesh position={[0, 3.5, 0]}>
-                <cylinderGeometry args={[2.2, 2.2, 7.5, 16, 1, true]} />
-                <meshBasicMaterial color="#10b981" wireframe transparent opacity={0.8} />
-              </mesh>
-            )}
           </group>
         );
       })}

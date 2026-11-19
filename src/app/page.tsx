@@ -8,7 +8,6 @@ import { NavigationModal } from '@/components/Navigation/NavigationModal';
 import { TourOverlay } from '@/components/OrientationTour/TourOverlay';
 import { FloatingControls } from '@/components/UI/FloatingControls';
 import { AboutModal } from '@/components/UI/AboutModal';
-import { LayoutEditorDrawer } from '@/components/UI/LayoutEditorDrawer';
 import { TimeController } from '@/components/UI/TimeController';
 import { Building, NavigationRoute, RoadSegment, TreeItem } from '@/types/campus';
 import buildingsData from '@/data/buildings.json';
@@ -35,7 +34,7 @@ const CampusCanvas = dynamic(
           Loading VCET 3D Campus Digital Twin...
         </div>
         <div className="text-xs text-slate-400 mt-1">
-          Initializing Erode Solar Lighting & Building Footprints
+          Initializing Erode Solar Lighting & Verified Campus Environment
         </div>
       </div>
     ),
@@ -43,18 +42,13 @@ const CampusCanvas = dynamic(
 );
 
 export default function Home() {
-  // Dynamic buildings state (editable in Studio Arrange Mode)
-  const [buildings, setBuildings] = useState<Building[]>(buildingsData as Building[]);
+  // Finalized campus data
+  const [buildings] = useState<Building[]>(buildingsData as Building[]);
   const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null);
   const [hoveredBuildingId, setHoveredBuildingId] = useState<string | null>(null);
 
-  // Dynamic roads state (editable in Studio Arrange Mode)
-  const [roads, setRoads] = useState<RoadSegment[]>(roadsData as RoadSegment[]);
-  const [selectedRoadId, setSelectedRoadId] = useState<string | null>(null);
-
-  // Dynamic trees state (editable & addable in Studio)
-  const [trees, setTrees] = useState<TreeItem[]>(treesData as TreeItem[]);
-  const [selectedTreeId, setSelectedTreeId] = useState<string | null>(null);
+  const [roads] = useState<RoadSegment[]>(roadsData as RoadSegment[]);
+  const [trees] = useState<TreeItem[]>(treesData as TreeItem[]);
 
   // Erode Solar & Day/Night State
   const [isSyncWithErode, setIsSyncWithErode] = useState<boolean>(true);
@@ -78,7 +72,6 @@ export default function Home() {
   }, [currentTimeDecimal]);
 
   // UI Modal States
-  const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
   const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
   const [isTouring, setIsTouring] = useState<boolean>(false);
   const [currentTourStopIndex, setCurrentTourStopIndex] = useState<number>(0);
@@ -118,96 +111,6 @@ export default function Home() {
     },
     [buildings]
   );
-
-  // Layout Studio Callbacks for Buildings
-  const handleUpdateBuilding = useCallback((updatedBuilding: Building) => {
-    setBuildings((prev) =>
-      prev.map((b) => (b.id === updatedBuilding.id ? updatedBuilding : b))
-    );
-  }, []);
-
-  const handleSaveLayout = useCallback(async () => {
-    const res = await fetch('/api/save-layout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildings),
-    });
-    if (!res.ok) {
-      throw new Error('Failed to save layout to server');
-    }
-  }, [buildings]);
-
-  const handleResetLayout = useCallback(() => {
-    if (confirm('Reset all building positions to initial defaults?')) {
-      setBuildings(buildingsData as Building[]);
-    }
-  }, []);
-
-  // Layout Studio Callbacks for Roads
-  const handleUpdateRoad = useCallback((updatedRoad: RoadSegment) => {
-    setRoads((prev) =>
-      prev.map((r) => (r.id === updatedRoad.id ? updatedRoad : r))
-    );
-  }, []);
-
-  const handleSaveRoads = useCallback(async () => {
-    const res = await fetch('/api/save-roads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(roads),
-    });
-    if (!res.ok) {
-      throw new Error('Failed to save road allocations to server');
-    }
-  }, [roads]);
-
-  const handleResetRoads = useCallback(() => {
-    if (confirm('Reset road allocations to initial defaults?')) {
-      setRoads(roadsData as RoadSegment[]);
-    }
-  }, []);
-
-  // Layout Studio Callbacks for Trees
-  const handleUpdateTree = useCallback((updatedTree: TreeItem) => {
-    setTrees((prev) =>
-      prev.map((t) => (t.id === updatedTree.id ? updatedTree : t))
-    );
-  }, []);
-
-  const handleAddTree = useCallback(() => {
-    const newId = `tree-${Date.now().toString().slice(-5)}`;
-    const newTree: TreeItem = {
-      id: newId,
-      name: `Tree ${trees.length + 1}`,
-      position: [0, 0, 20],
-      scale: 1.2,
-      type: 'canopy',
-    };
-    setTrees((prev) => [...prev, newTree]);
-    setSelectedTreeId(newId);
-  }, [trees.length]);
-
-  const handleDeleteTree = useCallback((id: string) => {
-    setTrees((prev) => prev.filter((t) => t.id !== id));
-    setSelectedTreeId(null);
-  }, []);
-
-  const handleSaveTrees = useCallback(async () => {
-    const res = await fetch('/api/save-trees', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(trees),
-    });
-    if (!res.ok) {
-      throw new Error('Failed to save trees to server');
-    }
-  }, [trees]);
-
-  const handleResetTrees = useCallback(() => {
-    if (confirm('Reset trees to initial layout defaults?')) {
-      setTrees(treesData as TreeItem[]);
-    }
-  }, []);
 
   // Time Scrubbing Callback
   const handleTimeChange = useCallback((newDecimalHour: number) => {
@@ -342,16 +245,11 @@ export default function Home() {
         onSelectBuilding={handleSelectBuilding}
         onHoverBuilding={setHoveredBuildingId}
         roads={roads}
-        selectedRoadId={selectedRoadId}
-        onSelectRoad={setSelectedRoadId}
         trees={trees}
-        selectedTreeId={selectedTreeId}
-        onSelectTree={setSelectedTreeId}
         solarState={solarState}
         cameraTargetState={cameraTargetState}
         activeRoute={activeRoute}
         isTouring={isTouring}
-        isEditorOpen={isEditorOpen}
       />
 
       {/* Top Navigation Bar */}
@@ -363,51 +261,19 @@ export default function Home() {
         onOpenNavigation={handleOpenNavigation}
         onStartTour={handleStartTour}
         onOpenAbout={() => setIsAboutOpen(true)}
-        onToggleEditor={() => setIsEditorOpen((prev) => !prev)}
         onToggleTime={() => setIsTimeOpen((prev) => !prev)}
         onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
-        isEditorOpen={isEditorOpen}
       />
 
-      {/* Building Information Drawer (shown when NOT in editor mode) */}
-      {!isEditorOpen && (
-        <BuildingDrawer
-          building={selectedBuilding}
-          onClose={() => setSelectedBuildingId(null)}
-          onStartNavigation={(destId) => {
-            handleOpenNavigation(destId);
-          }}
-          onSelectNearby={handleSelectBuilding}
-        />
-      )}
-
-      {/* Campus Layout Studio (Arrange Blocks, Roads & Crosswalks, and Trees) */}
-      {isEditorOpen && (
-        <LayoutEditorDrawer
-          buildings={buildings}
-          selectedBuildingId={selectedBuildingId}
-          onSelectBuilding={handleSelectBuilding}
-          onUpdateBuilding={handleUpdateBuilding}
-          onSaveLayout={handleSaveLayout}
-          onResetLayout={handleResetLayout}
-          roads={roads}
-          selectedRoadId={selectedRoadId}
-          onSelectRoad={setSelectedRoadId}
-          onUpdateRoad={handleUpdateRoad}
-          onSaveRoads={handleSaveRoads}
-          onResetRoads={handleResetRoads}
-          trees={trees}
-          selectedTreeId={selectedTreeId}
-          onSelectTree={setSelectedTreeId}
-          onUpdateTree={handleUpdateTree}
-          onAddTree={handleAddTree}
-          onDeleteTree={handleDeleteTree}
-          onSaveTrees={handleSaveTrees}
-          onResetTrees={handleResetTrees}
-          onClose={() => setIsEditorOpen(false)}
-          onSetTopDownView={() => handleSetCameraPreset('topDown')}
-        />
-      )}
+      {/* Building Information Drawer */}
+      <BuildingDrawer
+        building={selectedBuilding}
+        onClose={() => setSelectedBuildingId(null)}
+        onStartNavigation={(destId) => {
+          handleOpenNavigation(destId);
+        }}
+        onSelectNearby={handleSelectBuilding}
+      />
 
       {/* Erode Solar & Sunlight Controller */}
       <TimeController
@@ -455,10 +321,8 @@ export default function Home() {
         onSetCameraPreset={handleSetCameraPreset}
         onStartTour={handleStartTour}
         onToggleNavigation={() => setIsNavigating((prev) => !prev)}
-        onToggleEditor={() => setIsEditorOpen((prev) => !prev)}
         onOpenAbout={() => setIsAboutOpen(true)}
         isTouring={isTouring}
-        isEditorOpen={isEditorOpen}
       />
 
       {/* Institutional About / Attribution Modal */}
