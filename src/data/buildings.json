@@ -2,11 +2,22 @@
   {
     "id": "vcet-main-block",
     "name": "VCET Main Block (Square Block)",
-    "alternateNames": ["Administrative & Academic Block", "Central Quadrangle"],
+    "alternateNames": [
+      "Administrative & Academic Block",
+      "Central Quadrangle"
+    ],
     "category": "Academic & Administrative",
     "status": "VERIFIED",
-    "position": [0, 0, 0],
-    "rotation": [0, 0, 0],
+    "position": [
+      14,
+      0,
+      -18
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
       "outerWidth": 68,
       "outerLength": 74,
@@ -16,8 +27,8 @@
       "floors": 6
     },
     "gps": {
-      "latitude": 11.323300,
-      "longitude": 77.675100
+      "latitude": 11.3233,
+      "longitude": 77.6751
     },
     "image": "/images/main-block.jpg",
     "description": "The flagship 6-story architectural quadrangle and academic nucleus of VCET. Features a prominent white structural frame with warm terracotta/salmon vertical accent piers, light-blue standing-seam pitched roofs, a rooftop solar photovoltaic array, and an iconic white entrance portico bearing the institutional crest. Encloses an internal landscaped garden with curved pedestrian walkways and royal palms.",
@@ -74,27 +85,43 @@
         "description": "Department of Science and Humanities, Language Laboratory, Physics and Chemistry Research Laboratories."
       }
     ],
-    "nearbyLocations": ["vcet-it-park", "vcet-sports-courts", "vcet-l-block", "vcet-main-gate"],
+    "nearbyLocations": [
+      "vcet-it-park",
+      "vcet-sports-courts",
+      "vcet-l-block",
+      "vcet-main-gate"
+    ],
     "color": "#f8fafc",
     "roofColor": "#38bdf8"
   },
   {
     "id": "vcet-it-park",
     "name": "VCET IT Park",
-    "alternateNames": ["Information Technology Complex", "Innovation & Software Hub"],
+    "alternateNames": [
+      "Information Technology Complex",
+      "Innovation & Software Hub"
+    ],
     "category": "Academic",
     "status": "VERIFIED",
-    "position": [-75, 0, 60],
-    "rotation": [0, 0, 0],
+    "position": [
+      -83,
+      0,
+      60
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
-      "outerWidth": 46,
+      "outerWidth": 54,
       "outerLength": 26,
       "height": 17,
       "floors": 5
     },
     "gps": {
-      "latitude": 11.322850,
-      "longitude": 77.674410
+      "latitude": 11.32285,
+      "longitude": 77.67441
     },
     "image": "/images/campus-overview.png",
     "description": "Modern 5-story state-of-the-art technological block situated along the campus front road adjacent to Gate 2. Purpose-built for computing innovations, industry collaboration cells, incubation startups, and specialized software development labs.",
@@ -125,18 +152,34 @@
         "description": "Advanced Computing Laboratories, Project Development Hubs, Smart Seminar Theaters."
       }
     ],
-    "nearbyLocations": ["vcet-civil-mech-block", "vcet-gate-2", "vcet-sports-courts", "vcet-main-block"],
+    "nearbyLocations": [
+      "vcet-civil-mech-block",
+      "vcet-gate-2",
+      "vcet-sports-courts",
+      "vcet-main-block"
+    ],
     "color": "#cbd5e1",
     "roofColor": "#475569"
   },
   {
     "id": "vcet-civil-mech-block",
     "name": "VCET Civil and Mechanical Block",
-    "alternateNames": ["Mechanical & Civil Academic Wing", "Core Engineering Block"],
+    "alternateNames": [
+      "Mechanical & Civil Academic Wing",
+      "Core Engineering Block"
+    ],
     "category": "Academic",
     "status": "VERIFIED",
-    "position": [-85, 0, 5],
-    "rotation": [0, 0, 0],
+    "position": [
+      -135,
+      0,
+      15
+    ],
+    "rotation": [
+      0,
+      1.5882496193148399,
+      0
+    ],
     "dimensions": {
       "outerWidth": 56,
       "outerLength": 16,
@@ -144,8 +187,8 @@
       "floors": 5
     },
     "gps": {
-      "latitude": 11.323350,
-      "longitude": 77.674320
+      "latitude": 11.32335,
+      "longitude": 77.67432
     },
     "image": "/images/labeled-drone-map.png",
     "description": "Dedicated 5-story multi-departmental block housing the Civil and Mechanical engineering branches. Prominently visible behind the IT Park, characterized by its distinctive dark terracotta/maroon upper facade and white lower levels.",
@@ -179,18 +222,33 @@
         "description": "Department of Civil Engineering classrooms, GIS/Survey lab, seminar hall."
       }
     ],
-    "nearbyLocations": ["vcet-it-park", "vcet-mens-hostel", "vcet-sports-ground"],
+    "nearbyLocations": [
+      "vcet-it-park",
+      "vcet-mens-hostel",
+      "vcet-sports-ground"
+    ],
     "color": "#e2e8f0",
     "roofColor": "#991b1b"
   },
   {
     "id": "vcet-mens-hostel",
     "name": "VCET Men's Hostel",
-    "alternateNames": ["Boys Hostel", "Men's Residential Block"],
+    "alternateNames": [
+      "Boys Hostel",
+      "Men's Residential Block"
+    ],
     "category": "Residential",
     "status": "VERIFIED",
-    "position": [-110, 0, 5],
-    "rotation": [0, 0, 0],
+    "position": [
+      -158,
+      0,
+      17
+    ],
+    "rotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
     "dimensions": {
       "outerWidth": 52,
       "outerLength": 15,
@@ -198,8 +256,8 @@
       "floors": 4
     },
     "gps": {
-      "latitude": 11.323350,
-      "longitude": 77.674090
+      "latitude": 11.32335,
+      "longitude": 77.67409
     },
     "image": "/images/labeled-drone-map.png",
     "description": "Dedicated 4-story on-campus residential facility accommodating male students. Situated on the western perimeter along the canal boundary, featuring well-furnished living rooms, dining mess, study halls, and 24/7 security oversight.",
@@ -226,18 +284,32 @@
         "description": "Student living quarters, study rooms, common facilities."
       }
     ],
-    "nearbyLocations": ["vcet-civil-mech-block", "vcet-sports-ground"],
+    "nearbyLocations": [
+      "vcet-civil-mech-block",
+      "vcet-sports-ground"
+    ],
     "color": "#fed7aa",
     "roofColor": "#475569"
   },
   {
     "id": "vcet-girls-hostel",
     "name": "VCET Girls Hostel",
-    "alternateNames": ["Ladies Hostel", "Women's Residential Complex"],
+    "alternateNames": [
+      "Ladies Hostel",
+      "Women's Residential Complex"
+    ],
     "category": "Residential",
     "status": "VERIFIED",
-    "position": [-15, 0, -115],
-    "rotation": [0, 0, 0],
+    "position": [
+      3,
+      0,
+      -161
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
       "outerWidth": 54,
       "outerLength": 58,
@@ -247,8 +319,8 @@
       "floors": 4
     },
     "gps": {
-      "latitude": 11.324560,
-      "longitude": 77.674820
+      "latitude": 11.32456,
+      "longitude": 77.67482
     },
     "image": "/images/campus-overview.png",
     "description": "High-security multi-story residential complex for 420+ female students. Situated in the serene northern campus sector, accessed via the internal road passing the central playground. Encloses a peaceful private courtyard, attached dining mess, and solar water heating.",
@@ -276,27 +348,42 @@
         "description": "Student rooms, study lounges, indoor recreation."
       }
     ],
-    "nearbyLocations": ["vcet-sports-ground", "vcet-indoor-games", "vcet-main-block"],
+    "nearbyLocations": [
+      "vcet-sports-ground",
+      "vcet-indoor-games",
+      "vcet-main-block"
+    ],
     "color": "#fef3c7",
     "roofColor": "#b45309"
   },
   {
     "id": "vcet-indoor-games",
     "name": "VCET Indoor Games & Gym Complex",
-    "alternateNames": ["Sports Complex", "Indoor Arena"],
+    "alternateNames": [
+      "Sports Complex",
+      "Indoor Arena"
+    ],
     "category": "Sports",
     "status": "VERIFIED",
-    "position": [-75, 0, -75],
-    "rotation": [0, 0, 0],
+    "position": [
+      -86,
+      0,
+      -163
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
-      "outerWidth": 38,
-      "outerLength": 18,
+      "outerWidth": 67,
+      "outerLength": 23,
       "height": 7,
       "floors": 1
     },
     "gps": {
-      "latitude": 11.323980,
-      "longitude": 77.674410
+      "latitude": 11.32398,
+      "longitude": 77.67441
     },
     "image": "/images/labeled-drone-map.png",
     "description": "Modern covered sports complex located at the northern edge of the athletic playground. Equipped with tournament-grade indoor table tennis, badminton, carrom, chess tables, and a fully equipped student fitness gymnasium.",
@@ -320,27 +407,42 @@
         "description": "Fitness gym, badminton courts, table tennis zone, sports storage."
       }
     ],
-    "nearbyLocations": ["vcet-sports-ground", "vcet-girls-hostel", "vcet-civil-mech-block"],
+    "nearbyLocations": [
+      "vcet-sports-ground",
+      "vcet-girls-hostel",
+      "vcet-civil-mech-block"
+    ],
     "color": "#cbd5e1",
     "roofColor": "#15803d"
   },
   {
     "id": "vcet-sports-ground",
     "name": "VCET Play Ground & Athletic Field",
-    "alternateNames": ["College Playground", "Athletic Field"],
+    "alternateNames": [
+      "College Playground",
+      "Athletic Field"
+    ],
     "category": "Sports",
     "status": "VERIFIED",
-    "position": [-75, 0, -35],
-    "rotation": [0, 0, 0],
+    "position": [
+      -91,
+      0,
+      -95
+    ],
+    "rotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
     "dimensions": {
-      "outerWidth": 90,
-      "outerLength": 65,
+      "outerWidth": 93,
+      "outerLength": 103,
       "height": 0.2,
       "floors": 0
     },
     "gps": {
-      "latitude": 11.323620,
-      "longitude": 77.674410
+      "latitude": 11.32362,
+      "longitude": 77.67441
     },
     "image": "/images/labeled-drone-map.png",
     "description": "The expansive multi-acre central open playground prominently featured in the drone video. Used for annual sports meets, track and field championships, cricket tournaments, football matches, and student institutional assemblies.",
@@ -358,27 +460,42 @@
       "Volleyball and Kabaddi arenas"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-sports-courts", "vcet-indoor-games", "vcet-civil-mech-block"],
+    "nearbyLocations": [
+      "vcet-sports-courts",
+      "vcet-indoor-games",
+      "vcet-civil-mech-block"
+    ],
     "color": "#b45309",
     "roofColor": "#ea580c"
   },
   {
     "id": "vcet-sports-courts",
     "name": "Basketball Ground & Synthetic Courts",
-    "alternateNames": ["Basketball Arena", "Outdoor Courts"],
+    "alternateNames": [
+      "Basketball Arena",
+      "Outdoor Courts"
+    ],
     "category": "Sports",
     "status": "VERIFIED",
-    "position": [-45, 0, 15],
-    "rotation": [0, 0, 0],
+    "position": [
+      -57,
+      0,
+      17
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
-      "outerWidth": 32,
+      "outerWidth": 46,
       "outerLength": 22,
       "height": 4.5,
       "floors": 0
     },
     "gps": {
-      "latitude": 11.323170,
-      "longitude": 77.674690
+      "latitude": 11.32317,
+      "longitude": 77.67469
     },
     "image": "/images/main-block-drone.png",
     "description": "Regulation synthetic acrylic outdoor basketball and volleyball courts located directly between the Main Block and the Playground. Equipped with high-visibility line markings, professional acrylic backboards, and floodlights.",
@@ -396,18 +513,33 @@
       "Spectator Benches"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-main-block", "vcet-sports-ground", "vcet-it-park"],
+    "nearbyLocations": [
+      "vcet-main-block",
+      "vcet-sports-ground",
+      "vcet-it-park"
+    ],
     "color": "#0284c7",
     "roofColor": "#ea580c"
   },
   {
     "id": "vcet-l-block",
     "name": "VCET L-Block",
-    "alternateNames": ["L-Shape Academic Wing", "Management & PG Block"],
+    "alternateNames": [
+      "L-Shape Academic Wing",
+      "Management & PG Block"
+    ],
     "category": "Academic",
     "status": "VERIFIED",
-    "position": [48, 0, 48],
-    "rotation": [0, 0, 0],
+    "position": [
+      76,
+      0,
+      38
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
       "mainWingWidth": 52,
       "mainWingLength": 16,
@@ -417,8 +549,8 @@
       "floors": 4
     },
     "gps": {
-      "latitude": 11.323440,
-      "longitude": 77.675630
+      "latitude": 11.32344,
+      "longitude": 77.67563
     },
     "image": "/images/labeled-drone-map.png",
     "description": "Multi-story academic block arranged in an orthogonal L-shape on the eastern side of the campus. Accommodates postgraduate programs (MBA, MCA) and specialized laboratories, adjacent to the VCET Canteen.",
@@ -436,22 +568,45 @@
       "Reverse Osmosis (RO) Drinking Water Plant"
     ],
     "floors": [
-      { "floor": "Ground Floor", "description": "Lecture Halls, Faculty Rooms, RO Treatment Hub." },
-      { "floor": "First Floor", "description": "MBA Seminar Halls, Case Study Discussion Rooms." },
-      { "floor": "Second & Third Floors", "description": "MCA Advanced Computer Centers and Classrooms." }
+      {
+        "floor": "Ground Floor",
+        "description": "Lecture Halls, Faculty Rooms, RO Treatment Hub."
+      },
+      {
+        "floor": "First Floor",
+        "description": "MBA Seminar Halls, Case Study Discussion Rooms."
+      },
+      {
+        "floor": "Second & Third Floors",
+        "description": "MCA Advanced Computer Centers and Classrooms."
+      }
     ],
-    "nearbyLocations": ["vcet-canteen", "vcet-main-block"],
+    "nearbyLocations": [
+      "vcet-canteen",
+      "vcet-main-block"
+    ],
     "color": "#f1f5f9",
     "roofColor": "#475569"
   },
   {
     "id": "vcet-canteen",
     "name": "VCET Canteen & Food Court",
-    "alternateNames": ["Campus Cafeteria", "Student Food Court"],
+    "alternateNames": [
+      "Campus Cafeteria",
+      "Student Food Court"
+    ],
     "category": "Amenities",
     "status": "VERIFIED",
-    "position": [52, 0, 80],
-    "rotation": [0, 0, 0],
+    "position": [
+      64,
+      0,
+      69
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
       "outerWidth": 44,
       "outerLength": 22,
@@ -459,8 +614,8 @@
       "floors": 1
     },
     "gps": {
-      "latitude": 11.323480,
-      "longitude": 77.675880
+      "latitude": 11.32348,
+      "longitude": 77.67588
     },
     "image": "/images/labeled-drone-map.png",
     "description": "The primary campus food court and dining hall providing breakfast, lunch, fresh fruit juices, and refreshments for students, faculty, and visitors. Features large ventilated dining spaces and outdoor veranda seating.",
@@ -476,29 +631,46 @@
       "Commercial Hygienic Kitchen"
     ],
     "floors": [
-      { "floor": "Ground Level", "description": "Serving counters, dining halls, kitchen, juice bar." }
+      {
+        "floor": "Ground Level",
+        "description": "Serving counters, dining halls, kitchen, juice bar."
+      }
     ],
-    "nearbyLocations": ["vcet-l-block", "vcet-main-block"],
+    "nearbyLocations": [
+      "vcet-l-block",
+      "vcet-main-block"
+    ],
     "color": "#fed7aa",
     "roofColor": "#ea580c"
   },
   {
     "id": "vcet-gate-2",
     "name": "VCET Entrance Gate 2 & Shaded Parking",
-    "alternateNames": ["Gate 2 Entrance", "West Portal"],
+    "alternateNames": [
+      "Gate 2 Entrance",
+      "West Portal"
+    ],
     "category": "Infrastructure",
     "status": "VERIFIED",
-    "position": [-55, 0, 88],
-    "rotation": [0, 0, 0],
+    "position": [
+      -17,
+      0,
+      88
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
-      "outerWidth": 40,
-      "outerLength": 18,
+      "outerWidth": 29,
+      "outerLength": 13,
       "height": 6,
       "floors": 1
     },
     "gps": {
-      "latitude": 11.322510,
-      "longitude": 77.674600
+      "latitude": 11.32251,
+      "longitude": 77.6746
     },
     "image": "/images/labeled-drone-map.png",
     "description": "Secondary highway entrance and vehicular security gateway explicitly labeled in the reference drone footage. Accommodates student and faculty two-wheelers with protective cantilever metal roof shades.",
@@ -512,18 +684,32 @@
       "Shaded Vehicle Parking Bays"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-it-park", "vcet-main-gate"],
+    "nearbyLocations": [
+      "vcet-it-park",
+      "vcet-main-gate"
+    ],
     "color": "#e2e8f0",
     "roofColor": "#0284c7"
   },
   {
     "id": "vcet-main-gate",
     "name": "VCET Main Entrance (Gate 1)",
-    "alternateNames": ["Main Campus Portal", "Front Entrance Arch"],
+    "alternateNames": [
+      "Main Campus Portal",
+      "Front Entrance Arch"
+    ],
     "category": "Infrastructure",
     "status": "VERIFIED",
-    "position": [25, 0, 88],
-    "rotation": [0, 0, 0],
+    "position": [
+      119,
+      0,
+      88
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
       "outerWidth": 26,
       "outerLength": 8,
@@ -531,8 +717,8 @@
       "floors": 1
     },
     "gps": {
-      "latitude": 11.322510,
-      "longitude": 77.675330
+      "latitude": 11.32251,
+      "longitude": 77.67533
     },
     "image": "/images/main-block.jpg",
     "description": "The grand ceremonial primary entrance to VCET from the main road. Direct avenue connection lined with palm trees leading to the Main Block entrance portico.",
@@ -546,8 +732,89 @@
       "Visitor Sign-In Desk"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-main-block", "vcet-gate-2"],
+    "nearbyLocations": [
+      "vcet-main-block",
+      "vcet-gate-2"
+    ],
     "color": "#f8fafc",
     "roofColor": "#0a2540"
+  },
+  {
+    "id": "vet-arts-science",
+    "name": "VET Institute of Arts and Science (Neighbor)",
+    "alternateNames": ["VET Arts & Science College", "Arts and Science Wing"],
+    "category": "Surrounding Context",
+    "status": "ESTIMATED",
+    "position": [-125, 0, -30],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 75,
+      "outerLength": 35,
+      "height": 12,
+      "floors": 3
+    },
+    "gps": {
+      "latitude": 11.32355,
+      "longitude": 77.67380
+    },
+    "image": "/images/campus-overview.png",
+    "description": "Neighboring arts and science institution located west of VCET with distinctive twin barrel roofs and athletics field. Fully movable in the Campus Layout Studio.",
+    "architecturalFeatures": [
+      "Twin barrel curved vaulted roof design",
+      "Translucent neighbor contextual volume",
+      "Expansive sports and open space surroundings"
+    ],
+    "departments": [
+      "School of Arts & Science",
+      "Commerce and Management",
+      "Computer Applications"
+    ],
+    "facilities": [
+      "Auditorium & Seminar Hall",
+      "Digital Computing Center",
+      "Athletic Sports Complex"
+    ],
+    "floors": [
+      { "floor": "Ground Floor", "description": "Administrative offices, reception, lecture theaters." },
+      { "floor": "First to Third Floors", "description": "Arts & Science classrooms, staff quarters, laboratories." }
+    ],
+    "nearbyLocations": ["vcet-sports-ground", "vcet-civil-mech-block"],
+    "color": "#64748b",
+    "roofColor": "#94a3b8"
+  },
+  {
+    "id": "vcet-parking-cars",
+    "name": "Gate 2 Shaded Parking & Cars",
+    "alternateNames": ["Student & Staff Parking", "Vehicular Parking Zone"],
+    "category": "Infrastructure",
+    "status": "VERIFIED",
+    "position": [-55, 0, 84],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 32,
+      "outerLength": 12,
+      "height": 3.5,
+      "floors": 0
+    },
+    "gps": {
+      "latitude": 11.32255,
+      "longitude": 77.67460
+    },
+    "image": "/images/labeled-drone-map.png",
+    "description": "Dedicated student and faculty parking bay adjacent to Gate 2 featuring protective cantilever shades, designated bays, and parked multi-colored vehicles. Movable across campus.",
+    "architecturalFeatures": [
+      "Protective cantilever blue metal roof canopy",
+      "Structural steel support columns",
+      "Parked multi-colored vehicles with glowing night headlights"
+    ],
+    "departments": [],
+    "facilities": [
+      "Two-Wheeler and Four-Wheeler Parking",
+      "EV Charging Point Provision"
+    ],
+    "floors": [],
+    "nearbyLocations": ["vcet-gate-2", "vcet-it-park"],
+    "color": "#0284c7",
+    "roofColor": "#1e293b"
   }
 ]

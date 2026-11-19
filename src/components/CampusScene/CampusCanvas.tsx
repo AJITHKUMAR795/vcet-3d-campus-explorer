@@ -10,7 +10,7 @@ import { SurroundingContext } from '@/components/Building/SurroundingContext';
 import { BuildingMesh } from '@/components/Building/BuildingMesh';
 import { RouteRenderer } from '@/components/Navigation/RouteRenderer';
 import { CameraController } from '@/components/CameraControls/CameraController';
-import { Building, NavigationRoute } from '@/types/campus';
+import { Building, NavigationRoute, RoadSegment } from '@/types/campus';
 import { SolarState } from '@/utils/solarTime';
 
 interface CampusCanvasProps {
@@ -19,6 +19,9 @@ interface CampusCanvasProps {
   hoveredBuildingId: string | null;
   onSelectBuilding: (id: string) => void;
   onHoverBuilding: (id: string | null) => void;
+  roads: RoadSegment[];
+  selectedRoadId: string | null;
+  onSelectRoad: (id: string) => void;
   solarState: SolarState;
   cameraTargetState: {
     position: [number, number, number];
@@ -36,6 +39,9 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
   hoveredBuildingId,
   onSelectBuilding,
   onHoverBuilding,
+  roads,
+  selectedRoadId,
+  onSelectRoad,
   solarState,
   cameraTargetState,
   activeRoute,
@@ -44,6 +50,9 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
 }) => {
   const activeSelectedBuilding =
     buildings.find((b) => b.id === selectedBuildingId) || null;
+
+  const activeSelectedRoad =
+    roads.find((r) => r.id === selectedRoadId) || null;
 
   return (
     <div className="w-full h-full relative select-none">
@@ -73,16 +82,21 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
             />
           )}
 
-          {/* Terrain & Roadways */}
-          <GroundAndRoads />
+          {/* Terrain & Dynamic Roadways */}
+          <GroundAndRoads
+            roads={roads}
+            selectedRoadId={selectedRoadId}
+            onSelectRoad={onSelectRoad}
+            isEditorOpen={isEditorOpen}
+          />
 
-          {/* Trees, Streetlights, Vehicles */}
+          {/* Trees & Streetlights */}
           <VegetationAndProps isNight={solarState.isNight} />
 
-          {/* Simplified Surrounding Institutions (VCW, VET, BVB) */}
+          {/* Simplified Surrounding Institutions (VCW, BVB) */}
           <SurroundingContext />
 
-          {/* Campus Buildings */}
+          {/* Campus Buildings (including movable VET Arts & Science and Parking) */}
           {buildings.map((b) => (
             <BuildingMesh
               key={b.id}
@@ -110,6 +124,27 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
                   <span className="font-mono text-[10px] bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded font-bold">
                     X: {activeSelectedBuilding.position[0]}m | Z:{' '}
                     {activeSelectedBuilding.position[2]}m
+                  </span>
+                </div>
+              </Html>
+            </group>
+          )}
+
+          {/* Selected Road 3D Indicator Tag in Editor Mode */}
+          {isEditorOpen && activeSelectedRoad && (
+            <group
+              position={[
+                activeSelectedRoad.position[0],
+                activeSelectedRoad.position[1] + 3.5,
+                activeSelectedRoad.position[2],
+              ]}
+            >
+              <Html center distanceFactor={140}>
+                <div className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-xs shadow-2xl flex items-center gap-1.5 whitespace-nowrap border-2 border-white pointer-events-none">
+                  <span>{activeSelectedRoad.name}</span>
+                  <span className="font-mono text-[10px] bg-slate-950 text-blue-300 px-1.5 py-0.5 rounded font-bold">
+                    X: {activeSelectedRoad.position[0]}m | Z:{' '}
+                    {activeSelectedRoad.position[2]}m | W: {activeSelectedRoad.width}m
                   </span>
                 </div>
               </Html>

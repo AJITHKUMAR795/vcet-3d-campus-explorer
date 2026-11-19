@@ -13,12 +13,15 @@ import {
   Info,
   Sliders,
   Clock,
+  RefreshCw,
 } from 'lucide-react';
 import { SolarState } from '@/utils/solarTime';
 
 interface FloatingControlsProps {
   solarState: SolarState;
+  isSyncWithErode: boolean;
   onToggleTime: () => void;
+  onResetToRealTimeSunlight: () => void;
   onResetCamera: () => void;
   onSetCameraPreset: (preset: 'aerialDefault' | 'topDown' | 'entranceView' | 'groundLevel') => void;
   onStartTour: () => void;
@@ -31,7 +34,9 @@ interface FloatingControlsProps {
 
 export const FloatingControls: React.FC<FloatingControlsProps> = ({
   solarState,
+  isSyncWithErode,
   onToggleTime,
+  onResetToRealTimeSunlight,
   onResetCamera,
   onSetCameraPreset,
   onStartTour,
@@ -56,7 +61,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
             }`}
           >
             <Sliders className="w-4 h-4" />
-            <span>{isEditorOpen ? 'Close Studio' : 'Arrange Campus Blocks'}</span>
+            <span>{isEditorOpen ? 'Close Studio' : 'Arrange Blocks & Roads'}</span>
           </button>
 
           {/* Virtual Campus Tour */}
@@ -81,6 +86,17 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
 
       {/* Group 2: Camera Presets & Time Controller */}
       <div className="flex flex-col gap-1.5 p-1.5 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-slate-800 shadow-2xl">
+        {/* Quick Reset to Real-Time Sunlight if manual */}
+        {!isSyncWithErode && (
+          <button
+            onClick={onResetToRealTimeSunlight}
+            title="Reset to Real-Time Erode Sunlight"
+            className="p-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition shadow-lg animate-bounce"
+          >
+            <Sun className="w-4 h-4" />
+          </button>
+        )}
+
         {/* Erode Solar Clock & Lighting Engine */}
         <button
           onClick={onToggleTime}
@@ -99,47 +115,49 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
 
         <div className="h-px bg-slate-800 mx-1" />
 
-        {/* View Presets */}
-        <button
-          onClick={() => onSetCameraPreset('aerialDefault')}
-          title="Aerial 3D View"
-          className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition"
-        >
-          <Compass className="w-4 h-4" />
-        </button>
-
-        <button
-          onClick={() => onSetCameraPreset('topDown')}
-          title="Top-Down Map View"
-          className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition"
-        >
-          <Layers className="w-4 h-4" />
-        </button>
-
-        <button
-          onClick={() => onSetCameraPreset('entranceView')}
-          title="Main Entrance View"
-          className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition"
-        >
-          <Eye className="w-4 h-4" />
-        </button>
-
-        <div className="h-px bg-slate-800 mx-1" />
-
-        {/* Reset Camera */}
+        {/* Camera Preset: Reset / Aerial Default */}
         <button
           onClick={onResetCamera}
-          title="Reset Camera View"
-          className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition"
+          title="Reset to Aerial Default View"
+          className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
         >
           <RotateCcw className="w-4 h-4" />
         </button>
 
-        {/* About Modal */}
+        {/* Camera Preset: Top-Down Overhead View */}
+        <button
+          onClick={() => onSetCameraPreset('topDown')}
+          title="Top-Down Map View"
+          className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+        >
+          <Compass className="w-4 h-4 text-blue-400" />
+        </button>
+
+        {/* Camera Preset: Main Entrance Portal View */}
+        <button
+          onClick={() => onSetCameraPreset('entranceView')}
+          title="Gate 1 Entrance View"
+          className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+        >
+          <Eye className="w-4 h-4 text-emerald-400" />
+        </button>
+
+        {/* Camera Preset: Ground Level Exploration */}
+        <button
+          onClick={() => onSetCameraPreset('groundLevel')}
+          title="Ground-Level Quadrangle View"
+          className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+        >
+          <Layers className="w-4 h-4 text-purple-400" />
+        </button>
+
+        <div className="h-px bg-slate-800 mx-1" />
+
+        {/* Institutional Information Modal */}
         <button
           onClick={onOpenAbout}
-          title="Campus Info & Attribution"
-          className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition"
+          title="About VCET Digital Twin"
+          className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
         >
           <Info className="w-4 h-4" />
         </button>

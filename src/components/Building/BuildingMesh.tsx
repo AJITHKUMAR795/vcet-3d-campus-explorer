@@ -128,6 +128,10 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
         return renderGate2();
       case 'vcet-main-gate':
         return renderMainGate();
+      case 'vet-arts-science':
+        return renderVetArts();
+      case 'vcet-parking-cars':
+        return renderParkingCars();
       default:
         return renderDefaultBox();
     }
@@ -578,6 +582,95 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
         <mesh position={[12, 1.8, 0]} castShadow material={wallWhiteMat}>
           <boxGeometry args={[4, 3.6, 5]} />
         </mesh>
+      </group>
+    );
+  };
+
+  // 13. VET Institute of Arts and Science (Movable Block with twin barrel roofs)
+  const renderVetArts = () => {
+    const W = building.dimensions.outerWidth || 75;
+    const L = building.dimensions.outerLength || 35;
+    const H = building.dimensions.height || 12;
+
+    return (
+      <group>
+        {/* Main academic volume */}
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow>
+          <boxGeometry args={[W, H, L]} />
+          <meshStandardMaterial
+            color="#64748b"
+            transparent
+            opacity={0.45}
+            roughness={0.8}
+          />
+        </mesh>
+        {/* Barrel / Curved Roofs as shown in satellite & drone footage */}
+        {[-W * 0.25, W * 0.25].map((bx, i) => (
+          <mesh key={`vet-barrel-${i}`} position={[bx, H + 0.8, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[L * 0.26, L * 0.26, L, 16, 1, false, 0, Math.PI]} />
+            <meshStandardMaterial color="#94a3b8" transparent opacity={0.5} roughness={0.5} />
+          </mesh>
+        ))}
+        {/* Architectural Windows Band */}
+        {[-L * 0.35, L * 0.35].map((zPos, zi) => (
+          <mesh key={`vet-win-${zi}`} position={[0, H * 0.55, zPos]}>
+            <boxGeometry args={[W - 2, 1.8, 0.2]} />
+            <primitive object={windowMaterial} attach="material" />
+          </mesh>
+        ))}
+      </group>
+    );
+  };
+
+  // 14. Gate 2 Shaded Parking & Cars (Movable Parking Zone with Cars)
+  const renderParkingCars = () => {
+    const carColors = ['#f8fafc', '#1e293b', '#dc2626', '#2563eb', '#64748b', '#059669', '#d97706'];
+    const offsets = [-13, -8.5, -4, 0.5, 5, 9.5, 13];
+
+    return (
+      <group>
+        {/* Shaded Parking Cantilever Canopy Roof */}
+        <mesh position={[0, 3.4, 0]} castShadow>
+          <boxGeometry args={[32, 0.4, 6.5]} />
+          <meshStandardMaterial color="#0284c7" metalness={0.6} roughness={0.3} />
+        </mesh>
+        {/* Structural steel support pillars */}
+        {[-14, 0, 14].map((px, idx) => (
+          <mesh key={`cpole-${idx}`} position={[px, 1.7, 0]} castShadow>
+            <cylinderGeometry args={[0.15, 0.15, 3.4, 8]} />
+            <meshStandardMaterial color="#334155" metalness={0.8} roughness={0.2} />
+          </mesh>
+        ))}
+        {/* Parked Cars */}
+        {offsets.map((vx, i) => (
+          <group key={`parked-car-${i}`} position={[vx, 0.7, 0]}>
+            {/* Car body */}
+            <mesh castShadow receiveShadow>
+              <boxGeometry args={[2.1, 1.1, 4.2]} />
+              <meshStandardMaterial
+                color={carColors[i % carColors.length]}
+                metalness={0.7}
+                roughness={0.25}
+              />
+            </mesh>
+            {/* Windshield & Cabin */}
+            <mesh position={[0, 0.42, -0.1]}>
+              <boxGeometry args={[1.9, 0.6, 2.3]} />
+              <meshStandardMaterial color="#0f172a" roughness={0.1} />
+            </mesh>
+            {/* Headlights (glow at night) */}
+            {[-0.7, 0.7].map((hx, hi) => (
+              <mesh key={`hl-${hi}`} position={[hx, 0, 2.11]}>
+                <sphereGeometry args={[0.12, 8, 8]} />
+                <meshStandardMaterial
+                  color={isNight ? '#fef08a' : '#ffffff'}
+                  emissive={isNight ? '#fbbf24' : '#000000'}
+                  emissiveIntensity={isNight ? 1.0 : 0.0}
+                />
+              </mesh>
+            ))}
+          </group>
+        ))}
       </group>
     );
   };

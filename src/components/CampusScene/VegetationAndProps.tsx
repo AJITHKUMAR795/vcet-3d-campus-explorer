@@ -129,41 +129,6 @@ export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight 
           )}
         </group>
       ))}
-
-      {/* 3. Parked College Buses along Playground Perimeter (as seen in drone video) */}
-      {[
-        [-40, 1.6, -60, 0.3],
-        [-48, 1.6, -65, 0.2],
-        [-56, 1.6, -70, 0.1],
-        [-64, 1.6, -72, 0],
-      ].map(([bx, by, bz, rotY], bidx) => (
-        <group key={`bus-${bidx}`} position={[bx, by, bz]} rotation={[0, rotY, 0]}>
-          {/* Yellow Bus Body */}
-          <mesh castShadow>
-            <boxGeometry args={[3, 2.8, 8.5]} />
-            <meshStandardMaterial color="#eab308" roughness={0.4} metalness={0.2} />
-          </mesh>
-          {/* Dark Glass Windows */}
-          <mesh position={[0, 0.4, 0]}>
-            <boxGeometry args={[3.1, 1.2, 7.8]} />
-            <meshStandardMaterial color="#0f172a" roughness={0.1} />
-          </mesh>
-        </group>
-      ))}
-
-      {/* 4. Parked Student & Staff Vehicles at Gate 2 Parking */}
-      <group position={[-55, 0, 84]}>
-        {[-14, -8, -2, 4, 10].map((vx, i) => (
-          <mesh key={`car-${i}`} position={[vx, 0.7, 0]} castShadow>
-            <boxGeometry args={[2.1, 1.2, 4.2]} />
-            <meshStandardMaterial
-              color={['#f8fafc', '#1e293b', '#dc2626', '#2563eb', '#64748b'][i % 5]}
-              metalness={0.7}
-              roughness={0.3}
-            />
-          </mesh>
-        ))}
-      </group>
     </group>
   );
 };

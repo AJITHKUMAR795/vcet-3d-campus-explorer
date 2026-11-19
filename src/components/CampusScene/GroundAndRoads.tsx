@@ -1,8 +1,21 @@
 'use client';
 
 import React from 'react';
+import { RoadSegment } from '@/types/campus';
 
-export const GroundAndRoads: React.FC = () => {
+interface GroundAndRoadsProps {
+  roads?: RoadSegment[];
+  selectedRoadId?: string | null;
+  onSelectRoad?: (id: string) => void;
+  isEditorOpen?: boolean;
+}
+
+export const GroundAndRoads: React.FC<GroundAndRoadsProps> = ({
+  roads = [],
+  selectedRoadId,
+  onSelectRoad,
+  isEditorOpen = false,
+}) => {
   return (
     <group>
       {/* 1. Base Terrain Plane */}
@@ -17,11 +30,46 @@ export const GroundAndRoads: React.FC = () => {
         <meshStandardMaterial color="#22543d" roughness={0.85} metalness={0.05} />
       </mesh>
 
-      {/* 3. Main Front Highway (Perundurai Road SH-96) */}
-      <mesh position={[-15, 0.03, 88]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[320, 16]} />
-        <meshStandardMaterial color="#1e293b" roughness={0.7} />
-      </mesh>
+      {/* Dynamic Roadways & Walkways */}
+      {roads.map((road) => {
+        const isSelected = road.id === selectedRoadId;
+        return (
+          <group
+            key={road.id}
+            position={[road.position[0], road.position[1], road.position[2]]}
+            rotation={[-Math.PI / 2, 0, road.rotationY || 0]}
+            onClick={(e) => {
+              if (isEditorOpen && onSelectRoad) {
+                e.stopPropagation();
+                onSelectRoad(road.id);
+              }
+            }}
+          >
+            {/* Road Surface */}
+            <mesh receiveShadow>
+              <planeGeometry args={[road.width, road.length]} />
+              <meshStandardMaterial
+                color={
+                  isSelected && isEditorOpen
+                    ? '#f59e0b'
+                    : road.color || (road.isPedestrian ? '#cbd5e1' : '#334155')
+                }
+                roughness={road.isPedestrian ? 0.6 : 0.7}
+              />
+            </mesh>
+
+            {/* Selection Outline when in Arrange Mode */}
+            {isSelected && isEditorOpen && (
+              <lineSegments position={[0, 0, 0.02]}>
+                <edgesGeometry
+                  args={[new (require('three').PlaneGeometry)(road.width + 0.6, road.length + 0.6)]}
+                />
+                <lineBasicMaterial color="#ffffff" linewidth={2} />
+              </lineSegments>
+            )}
+          </group>
+        );
+      })}
 
       {/* Highway White Center Dashes */}
       {[-140, -100, -60, -20, 20, 60, 100, 140].map((dx, i) => (
@@ -30,59 +78,6 @@ export const GroundAndRoads: React.FC = () => {
           <meshBasicMaterial color="#ffffff" />
         </mesh>
       ))}
-
-      {/* Gate 1 Main Entrance Avenue (North-South into Main Block) */}
-      <mesh position={[25, 0.03, 50]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[10, 65]} />
-        <meshStandardMaterial color="#334155" roughness={0.7} />
-      </mesh>
-
-      {/* Gate 2 Entrance Road (Connecting to IT Park & West Campus) */}
-      <mesh position={[-55, 0.03, 72]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[10, 25]} />
-        <meshStandardMaterial color="#334155" roughness={0.7} />
-      </mesh>
-
-      {/* West Spine Road: Passes IT Park, Civil & Mech Block, Men's Hostel */}
-      <mesh position={[-85, 0.03, 20]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[8, 90]} />
-        <meshStandardMaterial color="#334155" roughness={0.7} />
-      </mesh>
-
-      {/* Central Campus Promenade (Between Main Block and Basketball Court/Playground) */}
-      <mesh position={[-25, 0.03, 10]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[8, 110]} />
-        <meshStandardMaterial color="#334155" roughness={0.7} />
-      </mesh>
-
-      {/* Connector Avenue in front of Main Block portico */}
-      <mesh position={[-15, 0.03, 45]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[75, 8]} />
-        <meshStandardMaterial color="#334155" roughness={0.7} />
-      </mesh>
-
-      {/* North Road toward Girls Hostel */}
-      <mesh position={[-30, 0.03, -95]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[8, 80]} />
-        <meshStandardMaterial color="#334155" roughness={0.7} />
-      </mesh>
-      {/* Girls Hostel Access Loop */}
-      <mesh position={[-30, 0.03, -140]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[70, 8]} />
-        <meshStandardMaterial color="#334155" roughness={0.7} />
-      </mesh>
-
-      {/* Pedestrian Stone Walkway to Main Block Portico */}
-      <mesh position={[0, 0.04, 25]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[6, 35]} />
-        <meshStandardMaterial color="#cbd5e1" roughness={0.6} />
-      </mesh>
-
-      {/* Pedestrian Walkway to East L-Block */}
-      <mesh position={[40, 0.04, -10]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[35, 4]} />
-        <meshStandardMaterial color="#cbd5e1" roughness={0.6} />
-      </mesh>
 
       {/* Zebra Crosswalk in front of Gate 1 & Gate 2 */}
       <group position={[25, 0.04, 88]}>

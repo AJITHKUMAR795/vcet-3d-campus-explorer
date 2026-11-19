@@ -1,13 +1,14 @@
 'use client';
 
 import React from 'react';
-import { Sun, Moon, Clock, Sparkles, RefreshCw, Sunset, Sunrise } from 'lucide-react';
-import { SolarState, formatTimeDecimal } from '@/utils/solarTime';
+import { Sun, Moon, Clock, Sparkles, RefreshCw, Sunset, Sunrise, CheckCircle } from 'lucide-react';
+import { SolarState } from '@/utils/solarTime';
 
 interface TimeControllerProps {
   solarState: SolarState;
   isSyncWithErode: boolean;
   onToggleSync: () => void;
+  onResetToRealTimeSunlight: () => void;
   onTimeChange: (newDecimalHour: number) => void;
   isOpen: boolean;
   onClose: () => void;
@@ -17,6 +18,7 @@ export const TimeController: React.FC<TimeControllerProps> = ({
   solarState,
   isSyncWithErode,
   onToggleSync,
+  onResetToRealTimeSunlight,
   onTimeChange,
   isOpen,
   onClose,
@@ -33,7 +35,7 @@ export const TimeController: React.FC<TimeControllerProps> = ({
           </div>
           <div>
             <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-              Erode Solar & Day/Night Engine
+              Erode Solar & Sunlight Engine
             </h4>
             <p className="text-[10px] text-slate-400">
               11.3233° N, 77.6751° E • Erode, Tamil Nadu
@@ -48,11 +50,29 @@ export const TimeController: React.FC<TimeControllerProps> = ({
         </button>
       </div>
 
+      {/* Primary Action: Return to Real-Time Sunlight View */}
+      <div className="mt-3">
+        {!isSyncWithErode ? (
+          <button
+            onClick={onResetToRealTimeSunlight}
+            className="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 transition transform active:scale-95 animate-pulse"
+          >
+            <Sun className="w-4 h-4 text-slate-950" />
+            <span>Return to Real-Time Sunlight View (IST)</span>
+          </button>
+        ) : (
+          <div className="py-1.5 px-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-[11px] text-emerald-300 flex items-center justify-center gap-1.5 font-bold">
+            <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Synced with Live Erode Real-Time Sunlight</span>
+          </div>
+        )}
+      </div>
+
       {/* Clock Display & Current Phase */}
-      <div className="mt-3.5 p-3.5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 flex items-center justify-between">
+      <div className="mt-3 p-3 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 flex items-center justify-between">
         <div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-            <span>Local Erode Time</span>
+            <span>Current Sunlight Mode</span>
             {isSyncWithErode && (
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
             )}
@@ -126,8 +146,8 @@ export const TimeController: React.FC<TimeControllerProps> = ({
       </div>
 
       {/* Quick Lighting Presets */}
-      <div className="mt-4 pt-3 border-t border-slate-800">
-        <div className="text-[10px] text-slate-400 uppercase font-semibold text-center mb-1.5">
+      <div className="mt-4 pt-3 border-t border-slate-800 space-y-2">
+        <div className="text-[10px] text-slate-400 uppercase font-semibold text-center mb-1">
           Campus Lighting Presets
         </div>
         <div className="grid grid-cols-4 gap-1.5 text-center">
@@ -150,15 +170,32 @@ export const TimeController: React.FC<TimeControllerProps> = ({
             );
           })}
         </div>
+
+        {/* 1-Click Live Reset Button */}
+        <button
+          onClick={onResetToRealTimeSunlight}
+          className={`w-full py-2 px-3 rounded-xl flex items-center justify-center gap-2 text-[11px] font-bold border transition ${
+            isSyncWithErode
+              ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/30'
+              : 'bg-slate-900 hover:bg-slate-800 text-amber-300 border-amber-500/40'
+          }`}
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${isSyncWithErode ? 'animate-spin' : ''}`} />
+          <span>
+            {isSyncWithErode
+              ? 'Live Erode Sun Active'
+              : 'Get Back to Real-Time Sunlight View'}
+          </span>
+        </button>
       </div>
 
       {/* Night Mode Optimizations Info */}
       <div className="mt-3.5 p-2.5 rounded-xl bg-blue-950/40 border border-blue-500/20 text-[10px] text-blue-300/90 leading-relaxed">
         <div className="font-bold text-white flex items-center gap-1 mb-0.5">
           <Sparkles className="w-3 h-3 text-amber-400" />
-          <span>Night Mode Optimizations:</span>
+          <span>Real-Time Erode Lighting:</span>
         </div>
-        Silvery moonlight, starry night sky, warm glowing architectural windows, and campus streetlights illuminating roads.
+        Automatically transitions between radiant morning sunlight, golden sunset, and midnight illumination with glowing windows and streetlights.
       </div>
     </div>
   );

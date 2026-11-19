@@ -8,7 +8,20 @@ export type BuildingCategory =
   | 'Events & Cultural'
   | 'Residential'
   | 'Sports'
-  | 'Infrastructure';
+  | 'Infrastructure'
+  | 'Surrounding Context';
+
+export interface RoadSegment {
+  id: string;
+  name: string;
+  category: 'highway' | 'avenue' | 'walkway' | 'loop';
+  position: [number, number, number]; // [x, y, z] in local meters
+  width: number;
+  length: number;
+  rotationY: number; // in radians
+  color?: string;
+  isPedestrian?: boolean;
+}
 
 export interface FloorInfo {
   floor: string;

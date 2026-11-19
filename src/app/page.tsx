@@ -10,8 +10,9 @@ import { FloatingControls } from '@/components/UI/FloatingControls';
 import { AboutModal } from '@/components/UI/AboutModal';
 import { LayoutEditorDrawer } from '@/components/UI/LayoutEditorDrawer';
 import { TimeController } from '@/components/UI/TimeController';
-import { Building, NavigationRoute } from '@/types/campus';
+import { Building, NavigationRoute, RoadSegment } from '@/types/campus';
 import buildingsData from '@/data/buildings.json';
+import roadsData from '@/data/roads.json';
 import campusData from '@/data/campus.json';
 import tourData from '@/data/tour.json';
 import {
@@ -43,9 +44,12 @@ const CampusCanvas = dynamic(
 export default function Home() {
   // Dynamic buildings state (editable in Studio Arrange Mode)
   const [buildings, setBuildings] = useState<Building[]>(buildingsData as Building[]);
-
   const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null);
   const [hoveredBuildingId, setHoveredBuildingId] = useState<string | null>(null);
+
+  // Dynamic roads state (editable in Studio Arrange Mode)
+  const [roads, setRoads] = useState<RoadSegment[]>(roadsData as RoadSegment[]);
+  const [selectedRoadId, setSelectedRoadId] = useState<string | null>(null);
 
   // Erode Solar & Day/Night State
   const [isSyncWithErode, setIsSyncWithErode] = useState<boolean>(true);
@@ -53,14 +57,14 @@ export default function Home() {
     getCurrentErodeTimeDecimal()
   );
 
-  // Sync clock with live Erode wall-clock time every 30 seconds if enabled
+  // Sync clock with live Erode wall-clock time every 10 seconds if enabled
   useEffect(() => {
     if (!isSyncWithErode) return;
     const updateErodeTime = () => {
       setCurrentTimeDecimal(getCurrentErodeTimeDecimal());
     };
     updateErodeTime();
-    const interval = setInterval(updateErodeTime, 10000); // Check every 10s
+    const interval = setInterval(updateErodeTime, 10000);
     return () => clearInterval(interval);
   }, [isSyncWithErode]);
 
@@ -110,7 +114,7 @@ export default function Home() {
     [buildings]
   );
 
-  // Layout Studio Callbacks
+  // Layout Studio Callbacks for Buildings
   const handleUpdateBuilding = useCallback((updatedBuilding: Building) => {
     setBuildings((prev) =>
       prev.map((b) => (b.id === updatedBuilding.id ? updatedBuilding : b))
@@ -134,10 +138,40 @@ export default function Home() {
     }
   }, []);
 
+  // Layout Studio Callbacks for Roads
+  const handleUpdateRoad = useCallback((updatedRoad: RoadSegment) => {
+    setRoads((prev) =>
+      prev.map((r) => (r.id === updatedRoad.id ? updatedRoad : r))
+    );
+  }, []);
+
+  const handleSaveRoads = useCallback(async () => {
+    const res = await fetch('/api/save-roads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(roads),
+    });
+    if (!res.ok) {
+      throw new Error('Failed to save road allocations to server');
+    }
+  }, [roads]);
+
+  const handleResetRoads = useCallback(() => {
+    if (confirm('Reset road allocations to initial defaults?')) {
+      setRoads(roadsData as RoadSegment[]);
+    }
+  }, []);
+
   // Time Scrubbing Callback
   const handleTimeChange = useCallback((newDecimalHour: number) => {
     setIsSyncWithErode(false); // Switch to manual control when scrubbing
     setCurrentTimeDecimal(newDecimalHour);
+  }, []);
+
+  // Return to Real-Time Sunlight View (Live Erode IST)
+  const handleResetToRealTimeSunlight = useCallback(() => {
+    setIsSyncWithErode(true);
+    setCurrentTimeDecimal(getCurrentErodeTimeDecimal());
   }, []);
 
   // Camera Presets
@@ -260,6 +294,9 @@ export default function Home() {
         hoveredBuildingId={hoveredBuildingId}
         onSelectBuilding={handleSelectBuilding}
         onHoverBuilding={setHoveredBuildingId}
+        roads={roads}
+        selectedRoadId={selectedRoadId}
+        onSelectRoad={setSelectedRoadId}
         solarState={solarState}
         cameraTargetState={cameraTargetState}
         activeRoute={activeRoute}
@@ -271,12 +308,14 @@ export default function Home() {
       <Navbar
         buildings={buildings}
         solarState={solarState}
+        isSyncWithErode={isSyncWithErode}
         onSelectBuilding={handleSelectBuilding}
         onOpenNavigation={handleOpenNavigation}
         onStartTour={handleStartTour}
         onOpenAbout={() => setIsAboutOpen(true)}
         onToggleEditor={() => setIsEditorOpen((prev) => !prev)}
         onToggleTime={() => setIsTimeOpen((prev) => !prev)}
+        onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
         isEditorOpen={isEditorOpen}
       />
 
@@ -292,7 +331,7 @@ export default function Home() {
         />
       )}
 
-      {/* Campus Layout Studio (Arrange Mode) */}
+      {/* Campus Layout Studio (Arrange Blocks & Roads) */}
       {isEditorOpen && (
         <LayoutEditorDrawer
           buildings={buildings}
@@ -301,16 +340,23 @@ export default function Home() {
           onUpdateBuilding={handleUpdateBuilding}
           onSaveLayout={handleSaveLayout}
           onResetLayout={handleResetLayout}
+          roads={roads}
+          selectedRoadId={selectedRoadId}
+          onSelectRoad={setSelectedRoadId}
+          onUpdateRoad={handleUpdateRoad}
+          onSaveRoads={handleSaveRoads}
+          onResetRoads={handleResetRoads}
           onClose={() => setIsEditorOpen(false)}
           onSetTopDownView={() => handleSetCameraPreset('topDown')}
         />
       )}
 
-      {/* Erode Solar & Day/Night Controller */}
+      {/* Erode Solar & Sunlight Controller */}
       <TimeController
         solarState={solarState}
         isSyncWithErode={isSyncWithErode}
         onToggleSync={() => setIsSyncWithErode((prev) => !prev)}
+        onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
         onTimeChange={handleTimeChange}
         isOpen={isTimeOpen}
         onClose={() => setIsTimeOpen(false)}
@@ -344,7 +390,9 @@ export default function Home() {
       {/* Floating Controls */}
       <FloatingControls
         solarState={solarState}
+        isSyncWithErode={isSyncWithErode}
         onToggleTime={() => setIsTimeOpen((prev) => !prev)}
+        onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
         onResetCamera={handleResetCamera}
         onSetCameraPreset={handleSetCameraPreset}
         onStartTour={handleStartTour}

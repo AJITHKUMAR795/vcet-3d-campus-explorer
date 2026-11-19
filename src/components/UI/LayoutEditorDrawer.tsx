@@ -5,7 +5,6 @@ import {
   X,
   Move,
   RotateCw,
-  RotateCcw,
   Save,
   Download,
   Copy,
@@ -17,10 +16,11 @@ import {
   Sliders,
   Maximize2,
   Compass,
-  MapPin,
   RefreshCw,
+  Milestone,
+  Building2,
 } from 'lucide-react';
-import { Building } from '@/types/campus';
+import { Building, RoadSegment } from '@/types/campus';
 
 interface LayoutEditorDrawerProps {
   buildings: Building[];
@@ -29,6 +29,14 @@ interface LayoutEditorDrawerProps {
   onUpdateBuilding: (updatedBuilding: Building) => void;
   onSaveLayout: () => Promise<void>;
   onResetLayout: () => void;
+  // Road props
+  roads: RoadSegment[];
+  selectedRoadId: string | null;
+  onSelectRoad: (id: string) => void;
+  onUpdateRoad: (updatedRoad: RoadSegment) => void;
+  onSaveRoads: () => Promise<void>;
+  onResetRoads: () => void;
+  // Controls
   onClose: () => void;
   onSetTopDownView?: () => void;
 }
@@ -40,18 +48,31 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
   onUpdateBuilding,
   onSaveLayout,
   onResetLayout,
+  roads,
+  selectedRoadId,
+  onSelectRoad,
+  onUpdateRoad,
+  onSaveRoads,
+  onResetRoads,
   onClose,
   onSetTopDownView,
 }) => {
+  const [activeTab, setActiveTab] = useState<'buildings' | 'roads'>('buildings');
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [copied, setCopied] = useState(false);
   const [nudgeStep, setNudgeStep] = useState<number>(2); // 1m, 2m, 5m, 10m
 
+  // Active Building
   const activeBuilding =
     buildings.find((b) => b.id === selectedBuildingId) || buildings[0];
 
-  const handlePositionChange = (axis: 'x' | 'z', value: number) => {
+  // Active Road
+  const activeRoad =
+    roads.find((r) => r.id === selectedRoadId) || roads[0];
+
+  // ---------------- Building Handlers ----------------
+  const handleBuildingPositionChange = (axis: 'x' | 'z', value: number) => {
     if (!activeBuilding) return;
     const newPos: [number, number, number] = [
       axis === 'x' ? value : activeBuilding.position[0],
@@ -61,7 +82,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
     onUpdateBuilding({ ...activeBuilding, position: newPos });
   };
 
-  const handleNudge = (dx: number, dz: number) => {
+  const handleBuildingNudge = (dx: number, dz: number) => {
     if (!activeBuilding) return;
     const newPos: [number, number, number] = [
       Math.round((activeBuilding.position[0] + dx) * 10) / 10,
@@ -71,7 +92,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
     onUpdateBuilding({ ...activeBuilding, position: newPos });
   };
 
-  const handleRotationChange = (deg: number) => {
+  const handleBuildingRotationChange = (deg: number) => {
     if (!activeBuilding) return;
     const rad = (deg * Math.PI) / 180;
     onUpdateBuilding({
@@ -80,15 +101,15 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
     });
   };
 
-  const handleRotateDelta = (deltaDeg: number) => {
+  const handleBuildingRotateDelta = (deltaDeg: number) => {
     if (!activeBuilding) return;
     const currentDeg = Math.round((activeBuilding.rotation[1] * 180) / Math.PI);
     let newDeg = (currentDeg + deltaDeg) % 360;
     if (newDeg < 0) newDeg += 360;
-    handleRotationChange(newDeg);
+    handleBuildingRotationChange(newDeg);
   };
 
-  const handleDimensionChange = (
+  const handleBuildingDimensionChange = (
     dim: 'outerWidth' | 'outerLength' | 'height',
     val: number
   ) => {
@@ -102,10 +123,53 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
     });
   };
 
+  // ---------------- Road Handlers ----------------
+  const handleRoadPositionChange = (axis: 'x' | 'z', value: number) => {
+    if (!activeRoad) return;
+    const newPos: [number, number, number] = [
+      axis === 'x' ? value : activeRoad.position[0],
+      activeRoad.position[1],
+      axis === 'z' ? value : activeRoad.position[2],
+    ];
+    onUpdateRoad({ ...activeRoad, position: newPos });
+  };
+
+  const handleRoadNudge = (dx: number, dz: number) => {
+    if (!activeRoad) return;
+    const newPos: [number, number, number] = [
+      Math.round((activeRoad.position[0] + dx) * 10) / 10,
+      activeRoad.position[1],
+      Math.round((activeRoad.position[2] + dz) * 10) / 10,
+    ];
+    onUpdateRoad({ ...activeRoad, position: newPos });
+  };
+
+  const handleRoadDimensionChange = (dim: 'width' | 'length', val: number) => {
+    if (!activeRoad) return;
+    onUpdateRoad({
+      ...activeRoad,
+      [dim]: Math.max(1, val),
+    });
+  };
+
+  const handleRoadRotationChange = (deg: number) => {
+    if (!activeRoad) return;
+    const rad = (deg * Math.PI) / 180;
+    onUpdateRoad({
+      ...activeRoad,
+      rotationY: rad,
+    });
+  };
+
+  // ---------------- Save / Export Handlers ----------------
   const handleSave = async () => {
     setIsSaving(true);
     try {
-      await onSaveLayout();
+      if (activeTab === 'buildings') {
+        await onSaveLayout();
+      } else {
+        await onSaveRoads();
+      }
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3500);
     } catch (e) {
@@ -117,25 +181,32 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
   };
 
   const handleCopyJSON = () => {
-    navigator.clipboard.writeText(JSON.stringify(buildings, null, 2));
+    const data = activeTab === 'buildings' ? buildings : roads;
+    navigator.clipboard.writeText(JSON.stringify(data, null, 2));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownloadJSON = () => {
-    const blob = new Blob([JSON.stringify(buildings, null, 2)], {
+    const data = activeTab === 'buildings' ? buildings : roads;
+    const fileName = activeTab === 'buildings' ? 'buildings.json' : 'roads.json';
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: 'application/json',
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'buildings.json';
+    a.download = fileName;
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  const curRotationDeg = activeBuilding
+  const curBuildingRotationDeg = activeBuilding
     ? Math.round((activeBuilding.rotation[1] * 180) / Math.PI)
+    : 0;
+
+  const curRoadRotationDeg = activeRoad
+    ? Math.round(((activeRoad.rotationY || 0) * 180) / Math.PI)
     : 0;
 
   return (
@@ -151,7 +222,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
               Campus Layout Studio
             </h3>
             <p className="text-[10px] text-amber-400 font-medium">
-              Interactive 3D Block Positioning & Alignment
+              Interactive 3D Allocation & Placement Editor
             </p>
           </div>
         </div>
@@ -164,11 +235,38 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
         </button>
       </div>
 
+      {/* Mode Switcher Tabs: Buildings vs Roads */}
+      <div className="grid grid-cols-2 p-1.5 bg-slate-900/90 border-b border-slate-800 gap-1">
+        <button
+          onClick={() => setActiveTab('buildings')}
+          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition ${
+            activeTab === 'buildings'
+              ? 'bg-amber-500 text-slate-950 shadow-md'
+              : 'text-slate-400 hover:text-white hover:bg-slate-800'
+          }`}
+        >
+          <Building2 className="w-4 h-4" />
+          <span>Blocks & Facilities</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('roads')}
+          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition ${
+            activeTab === 'roads'
+              ? 'bg-blue-600 text-white shadow-md'
+              : 'text-slate-400 hover:text-white hover:bg-slate-800'
+          }`}
+        >
+          <Milestone className="w-4 h-4" />
+          <span>Roads & Pathways</span>
+        </button>
+      </div>
+
       {/* Top Map Alignment Bar */}
-      <div className="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-xs">
+      <div className="px-4 py-2 bg-slate-900/60 border-b border-slate-800 flex items-center justify-between text-xs">
         <span className="text-[11px] text-slate-400 flex items-center gap-1">
           <Compass className="w-3.5 h-3.5 text-blue-400" />
-          Map Alignment Mode
+          Overhead Map Align
         </span>
         {onSetTopDownView && (
           <button
@@ -183,250 +281,485 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
 
       {/* Scrollable Content */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
-        {/* Select Building Dropdown */}
-        <div>
-          <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-            Select Block to Move & Rotate
-          </label>
-          <select
-            value={activeBuilding?.id || ''}
-            onChange={(e) => onSelectBuilding(e.target.value)}
-            className="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-white font-semibold focus:outline-none focus:border-amber-400 cursor-pointer text-xs"
-          >
-            {buildings.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.name}
-              </option>
-            ))}
-          </select>
-          <p className="text-[10px] text-slate-500 mt-1 italic">
-            Tip: You can also click directly on any building in the 3D scene.
-          </p>
-        </div>
-
-        {activeBuilding && (
+        {/* ===================== BUILDINGS TAB ===================== */}
+        {activeTab === 'buildings' && (
           <>
-            {/* Position Controls: X and Z in meters */}
-            <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white flex items-center gap-1.5">
-                  <Move className="w-3.5 h-3.5 text-amber-400" />
-                  Campus Coordinates (Meters)
-                </span>
-                <span className="text-[10px] text-amber-300 font-mono font-bold bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/30">
-                  X: {activeBuilding.position[0]}m | Z: {activeBuilding.position[2]}m
-                </span>
-              </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                Select Block to Move & Rotate
+              </label>
+              <select
+                value={activeBuilding?.id || ''}
+                onChange={(e) => onSelectBuilding(e.target.value)}
+                className="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-white font-semibold focus:outline-none focus:border-amber-400 cursor-pointer text-xs"
+              >
+                {buildings.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+              <p className="text-[10px] text-slate-500 mt-1 italic">
+                Includes VCET Main Block, L-Block, Canteen, VET Arts & Science, Gate 2 Parking & Cars!
+              </p>
+            </div>
 
-              {/* X Axis Slider (West <-> East) */}
-              <div>
-                <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-                  <span>West (-X)</span>
-                  <span className="font-semibold text-white">
-                    X: {activeBuilding.position[0]} m
-                  </span>
-                  <span>East (+X)</span>
-                </div>
-                <input
-                  type="range"
-                  min={-180}
-                  max={180}
-                  step={1}
-                  value={activeBuilding.position[0]}
-                  onChange={(e) =>
-                    handlePositionChange('x', parseFloat(e.target.value))
-                  }
-                  className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                />
-              </div>
+            {activeBuilding && (
+              <>
+                {/* Position Controls: X and Z in meters */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white flex items-center gap-1.5">
+                      <Move className="w-3.5 h-3.5 text-amber-400" />
+                      Coordinates (Meters)
+                    </span>
+                    <span className="text-[10px] text-amber-300 font-mono font-bold bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/30">
+                      X: {activeBuilding.position[0]}m | Z: {activeBuilding.position[2]}m
+                    </span>
+                  </div>
 
-              {/* Z Axis Slider (North <-> South) */}
-              <div>
-                <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-                  <span>North (-Z)</span>
-                  <span className="font-semibold text-white">
-                    Z: {activeBuilding.position[2]} m
-                  </span>
-                  <span>South (+Z)</span>
-                </div>
-                <input
-                  type="range"
-                  min={-200}
-                  max={200}
-                  step={1}
-                  value={activeBuilding.position[2]}
-                  onChange={(e) =>
-                    handlePositionChange('z', parseFloat(e.target.value))
-                  }
-                  className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                />
-              </div>
+                  {/* X Axis Slider (West <-> East) */}
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>West (-X)</span>
+                      <span className="font-semibold text-white">
+                        X: {activeBuilding.position[0]} m
+                      </span>
+                      <span>East (+X)</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={-180}
+                      max={180}
+                      step={1}
+                      value={activeBuilding.position[0]}
+                      onChange={(e) =>
+                        handleBuildingPositionChange('x', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                    />
+                  </div>
 
-              {/* Nudge Step Size Selector */}
-              <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                <span className="text-slate-400 font-medium">Nudge Distance:</span>
-                <div className="flex gap-1">
-                  {[1, 2, 5, 10].map((step) => (
+                  {/* Z Axis Slider (North <-> South) */}
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>North (-Z)</span>
+                      <span className="font-semibold text-white">
+                        Z: {activeBuilding.position[2]} m
+                      </span>
+                      <span>South (+Z)</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={-200}
+                      max={200}
+                      step={1}
+                      value={activeBuilding.position[2]}
+                      onChange={(e) =>
+                        handleBuildingPositionChange('z', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                    />
+                  </div>
+
+                  {/* Nudge Distance Selector */}
+                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                    <span className="text-slate-400 font-medium">Nudge Distance:</span>
+                    <div className="flex gap-1">
+                      {[1, 2, 5, 10].map((step) => (
+                        <button
+                          key={step}
+                          onClick={() => setNudgeStep(step)}
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold transition ${
+                            nudgeStep === step
+                              ? 'bg-amber-500 text-slate-950 shadow'
+                              : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                          }`}
+                        >
+                          {step}m
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Directional Nudge Pad */}
+                  <div className="pt-1 flex flex-col items-center gap-1.5">
                     <button
-                      key={step}
-                      onClick={() => setNudgeStep(step)}
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold transition ${
-                        nudgeStep === step
-                          ? 'bg-amber-500 text-slate-950 shadow'
-                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                      }`}
-                    >
-                      {step}m
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Directional Nudge Pad (North / South / East / West) */}
-              <div className="pt-2">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold text-center mb-1.5">
-                  Fine-Tuning Nudge Pad (±{nudgeStep}m)
-                </div>
-                <div className="flex flex-col items-center gap-1.5">
-                  <button
-                    onClick={() => handleNudge(0, -nudgeStep)}
-                    className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                    title="Move North (-Z)"
-                  >
-                    <ArrowUp className="w-3.5 h-3.5" /> North (-{nudgeStep}m)
-                  </button>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleNudge(-nudgeStep, 0)}
+                      onClick={() => handleBuildingNudge(0, -nudgeStep)}
                       className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                      title="Move West (-X)"
+                      title="Move North (-Z)"
                     >
-                      <ArrowLeft className="w-3.5 h-3.5" /> West (-{nudgeStep}m)
+                      <ArrowUp className="w-3.5 h-3.5" /> North (-{nudgeStep}m)
                     </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleBuildingNudge(-nudgeStep, 0)}
+                        className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                        title="Move West (-X)"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" /> West (-{nudgeStep}m)
+                      </button>
+                      <button
+                        onClick={() => handleBuildingNudge(nudgeStep, 0)}
+                        className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                        title="Move East (+X)"
+                      >
+                        East (+{nudgeStep}m) <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                     <button
-                      onClick={() => handleNudge(nudgeStep, 0)}
+                      onClick={() => handleBuildingNudge(0, nudgeStep)}
                       className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                      title="Move East (+X)"
+                      title="Move South (+Z)"
                     >
-                      East (+{nudgeStep}m) <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowDown className="w-3.5 h-3.5" /> South (+{nudgeStep}m)
                     </button>
                   </div>
-                  <button
-                    onClick={() => handleNudge(0, nudgeStep)}
-                    className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                    title="Move South (+Z)"
-                  >
-                    <ArrowDown className="w-3.5 h-3.5" /> South (+{nudgeStep}m)
-                  </button>
                 </div>
-              </div>
+
+                {/* Building Rotation */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white flex items-center gap-1.5">
+                      <RotateCw className="w-3.5 h-3.5 text-blue-400" />
+                      Building Orientation
+                    </span>
+                    <span className="text-[10px] text-blue-300 font-mono font-bold bg-blue-950/60 px-2 py-0.5 rounded border border-blue-500/30">
+                      {curBuildingRotationDeg}°
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={360}
+                    step={1}
+                    value={curBuildingRotationDeg}
+                    onChange={(e) =>
+                      handleBuildingRotationChange(parseFloat(e.target.value))
+                    }
+                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                  />
+                  <div className="grid grid-cols-4 gap-1.5 pt-1">
+                    <button
+                      onClick={() => handleBuildingRotateDelta(-15)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      -15°
+                    </button>
+                    <button
+                      onClick={() => handleBuildingRotateDelta(15)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      +15°
+                    </button>
+                    <button
+                      onClick={() => handleBuildingRotateDelta(90)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      +90°
+                    </button>
+                    <button
+                      onClick={() => handleBuildingRotationChange(0)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      0°
+                    </button>
+                  </div>
+                </div>
+
+                {/* Building Dimensions */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                  <span className="font-bold text-white flex items-center gap-1.5">
+                    <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
+                    Footprint Dimensions (Meters)
+                  </span>
+                  <div className="grid grid-cols-3 gap-2 pt-1 text-[11px]">
+                    <div>
+                      <label className="text-[10px] text-slate-400 block mb-0.5">
+                        Width
+                      </label>
+                      <input
+                        type="number"
+                        value={activeBuilding.dimensions.outerWidth || 40}
+                        onChange={(e) =>
+                          handleBuildingDimensionChange(
+                            'outerWidth',
+                            parseFloat(e.target.value) || 10
+                          )
+                        }
+                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-400 block mb-0.5">
+                        Length
+                      </label>
+                      <input
+                        type="number"
+                        value={activeBuilding.dimensions.outerLength || 40}
+                        onChange={(e) =>
+                          handleBuildingDimensionChange(
+                            'outerLength',
+                            parseFloat(e.target.value) || 10
+                          )
+                        }
+                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-400 block mb-0.5">
+                        Height
+                      </label>
+                      <input
+                        type="number"
+                        value={activeBuilding.dimensions.height || 15}
+                        onChange={(e) =>
+                          handleBuildingDimensionChange(
+                            'height',
+                            parseFloat(e.target.value) || 5
+                          )
+                        }
+                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white font-mono"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+          </>
+        )}
+
+        {/* ===================== ROADS TAB ===================== */}
+        {activeTab === 'roads' && (
+          <>
+            <div>
+              <label className="block text-[11px] font-bold text-blue-400 uppercase tracking-wider mb-1.5">
+                Select Road / Avenue to Reallocate
+              </label>
+              <select
+                value={activeRoad?.id || ''}
+                onChange={(e) => onSelectRoad(e.target.value)}
+                className="w-full bg-slate-900 border border-blue-500/40 rounded-xl px-3 py-2 text-white font-semibold focus:outline-none focus:border-blue-400 cursor-pointer text-xs"
+              >
+                {roads.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+              <p className="text-[10px] text-slate-500 mt-1 italic">
+                You can reposition any road, alter its width (lanes), length, or angle.
+              </p>
             </div>
 
-            {/* Rotation Control */}
-            <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white flex items-center gap-1.5">
-                  <RotateCw className="w-3.5 h-3.5 text-blue-400" />
-                  Building Orientation
-                </span>
-                <span className="text-[10px] text-blue-300 font-mono font-bold bg-blue-950/60 px-2 py-0.5 rounded border border-blue-500/30">
-                  {curRotationDeg}°
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={360}
-                step={1}
-                value={curRotationDeg}
-                onChange={(e) => handleRotationChange(parseFloat(e.target.value))}
-                className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
-              />
-              <div className="grid grid-cols-4 gap-1.5 pt-1">
-                <button
-                  onClick={() => handleRotateDelta(-15)}
-                  className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
-                >
-                  -15°
-                </button>
-                <button
-                  onClick={() => handleRotateDelta(15)}
-                  className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
-                >
-                  +15°
-                </button>
-                <button
-                  onClick={() => handleRotateDelta(90)}
-                  className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
-                >
-                  +90°
-                </button>
-                <button
-                  onClick={() => handleRotationChange(0)}
-                  className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
-                >
-                  Reset 0°
-                </button>
-              </div>
-            </div>
+            {activeRoad && (
+              <>
+                {/* Road Coordinates */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white flex items-center gap-1.5">
+                      <Move className="w-3.5 h-3.5 text-blue-400" />
+                      Road Position (Meters)
+                    </span>
+                    <span className="text-[10px] text-blue-300 font-mono font-bold bg-blue-950/60 px-2 py-0.5 rounded border border-blue-500/30">
+                      X: {activeRoad.position[0]}m | Z: {activeRoad.position[2]}m
+                    </span>
+                  </div>
 
-            {/* Building Dimensions (Width, Length, Height) */}
-            <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
-              <span className="font-bold text-white flex items-center gap-1.5">
-                <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
-                Footprint Dimensions (Meters)
-              </span>
-              <div className="grid grid-cols-3 gap-2 pt-1 text-[11px]">
-                <div>
-                  <label className="text-[10px] text-slate-400 block mb-0.5">
-                    Width
-                  </label>
-                  <input
-                    type="number"
-                    value={activeBuilding.dimensions.outerWidth || 40}
-                    onChange={(e) =>
-                      handleDimensionChange(
-                        'outerWidth',
-                        parseFloat(e.target.value) || 10
-                      )
-                    }
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white font-mono"
-                  />
+                  {/* Road X Slider */}
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>West (-X)</span>
+                      <span className="font-semibold text-white">
+                        X: {activeRoad.position[0]} m
+                      </span>
+                      <span>East (+X)</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={-180}
+                      max={180}
+                      step={1}
+                      value={activeRoad.position[0]}
+                      onChange={(e) =>
+                        handleRoadPositionChange('x', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    />
+                  </div>
+
+                  {/* Road Z Slider */}
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>North (-Z)</span>
+                      <span className="font-semibold text-white">
+                        Z: {activeRoad.position[2]} m
+                      </span>
+                      <span>South (+Z)</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={-200}
+                      max={200}
+                      step={1}
+                      value={activeRoad.position[2]}
+                      onChange={(e) =>
+                        handleRoadPositionChange('z', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    />
+                  </div>
+
+                  {/* Nudge Distance Selector */}
+                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                    <span className="text-slate-400 font-medium">Road Shift Step:</span>
+                    <div className="flex gap-1">
+                      {[1, 2, 5, 10].map((step) => (
+                        <button
+                          key={step}
+                          onClick={() => setNudgeStep(step)}
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold transition ${
+                            nudgeStep === step
+                              ? 'bg-blue-500 text-white shadow'
+                              : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                          }`}
+                        >
+                          {step}m
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Road Nudge Pad */}
+                  <div className="pt-1 flex flex-col items-center gap-1.5">
+                    <button
+                      onClick={() => handleRoadNudge(0, -nudgeStep)}
+                      className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-blue-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" /> Shift North (-{nudgeStep}m)
+                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleRoadNudge(-nudgeStep, 0)}
+                        className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-blue-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" /> Shift West (-{nudgeStep}m)
+                      </button>
+                      <button
+                        onClick={() => handleRoadNudge(nudgeStep, 0)}
+                        className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-blue-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                      >
+                        Shift East (+{nudgeStep}m) <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <button
+                      onClick={() => handleRoadNudge(0, nudgeStep)}
+                      className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-blue-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" /> Shift South (+{nudgeStep}m)
+                    </button>
+                  </div>
                 </div>
-                <div>
-                  <label className="text-[10px] text-slate-400 block mb-0.5">
-                    Length
-                  </label>
-                  <input
-                    type="number"
-                    value={activeBuilding.dimensions.outerLength || 40}
-                    onChange={(e) =>
-                      handleDimensionChange(
-                        'outerLength',
-                        parseFloat(e.target.value) || 10
-                      )
-                    }
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white font-mono"
-                  />
+
+                {/* Road Width & Length */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                  <span className="font-bold text-white flex items-center gap-1.5">
+                    <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
+                    Road Breadth & Length (Meters)
+                  </span>
+
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>Road Width (Lanes)</span>
+                      <span className="font-semibold text-white">
+                        {activeRoad.width} m
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={4}
+                      max={340}
+                      step={1}
+                      value={activeRoad.width}
+                      onChange={(e) =>
+                        handleRoadDimensionChange('width', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>Road Span (Length)</span>
+                      <span className="font-semibold text-white">
+                        {activeRoad.length} m
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={4}
+                      max={300}
+                      step={1}
+                      value={activeRoad.length}
+                      onChange={(e) =>
+                        handleRoadDimensionChange('length', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="text-[10px] text-slate-400 block mb-0.5">
-                    Height
-                  </label>
+
+                {/* Road Orientation Angle */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white flex items-center gap-1.5">
+                      <RotateCw className="w-3.5 h-3.5 text-blue-400" />
+                      Road Angle / Orientation
+                    </span>
+                    <span className="text-[10px] text-blue-300 font-mono font-bold bg-blue-950/60 px-2 py-0.5 rounded border border-blue-500/30">
+                      {curRoadRotationDeg}°
+                    </span>
+                  </div>
                   <input
-                    type="number"
-                    value={activeBuilding.dimensions.height || 15}
+                    type="range"
+                    min={-180}
+                    max={180}
+                    step={1}
+                    value={curRoadRotationDeg}
                     onChange={(e) =>
-                      handleDimensionChange(
-                        'height',
-                        parseFloat(e.target.value) || 5
-                      )
+                      handleRoadRotationChange(parseFloat(e.target.value))
                     }
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white font-mono"
+                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
                   />
+                  <div className="grid grid-cols-4 gap-1.5 pt-1">
+                    <button
+                      onClick={() => handleRoadRotationChange(0)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      0° (N-S)
+                    </button>
+                    <button
+                      onClick={() => handleRoadRotationChange(90)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      90° (E-W)
+                    </button>
+                    <button
+                      onClick={() => handleRoadRotationChange(45)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      45° (Diag)
+                    </button>
+                    <button
+                      onClick={() => handleRoadRotationChange(-45)}
+                      className="py-1 rounded bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 text-[10px] font-semibold transition"
+                    >
+                      -45°
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </>
+            )}
           </>
         )}
       </div>
@@ -439,23 +772,31 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
           className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-xl transition active:scale-95 ${
             saveSuccess
               ? 'bg-emerald-500 text-slate-950'
-              : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25'
+              : activeTab === 'buildings'
+              ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25'
+              : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/25'
           }`}
         >
           {isSaving ? (
             <>
-              <div className="w-3.5 h-3.5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-              <span>Saving Layout to Disk...</span>
+              <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+              <span>
+                Saving {activeTab === 'buildings' ? 'Buildings' : 'Roads'} to Disk...
+              </span>
             </>
           ) : saveSuccess ? (
             <>
               <Check className="w-4 h-4" />
-              <span>Saved Layout to buildings.json!</span>
+              <span>
+                Saved {activeTab === 'buildings' ? 'buildings.json' : 'roads.json'}!
+              </span>
             </>
           ) : (
             <>
               <Save className="w-4 h-4" />
-              <span>Save Layout to buildings.json</span>
+              <span>
+                Save {activeTab === 'buildings' ? 'Buildings' : 'Road Allocation'} to Disk
+              </span>
             </>
           )}
         </button>
@@ -480,7 +821,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
             <span>Download</span>
           </button>
           <button
-            onClick={onResetLayout}
+            onClick={activeTab === 'buildings' ? onResetLayout : onResetRoads}
             className="py-1.5 rounded-lg bg-slate-800/80 hover:bg-rose-950 hover:text-rose-300 text-slate-400 flex items-center justify-center gap-1 font-semibold transition"
           >
             <RefreshCw className="w-3 h-3" />
