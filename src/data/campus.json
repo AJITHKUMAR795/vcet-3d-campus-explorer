@@ -1,0 +1,63 @@
+{
+  "institution": {
+    "name": "Velalar College of Engineering and Technology",
+    "shortName": "VCET",
+    "tagline": "An Autonomous Institution, Accredited by NAAC with 'A+' Grade",
+    "location": {
+      "city": "Erode",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "pinCode": "638012",
+      "area": "Thindal, Maruthi Nagar"
+    },
+    "originCoordinates": {
+      "latitude": 11.323300,
+      "longitude": 77.675100,
+      "elevationMeters": 218
+    },
+    "website": "https://www.velalarengg.ac.in/",
+    "stats": {
+      "totalAreaAcres": 25,
+      "verifiedBuildings": 10,
+      "undergraduatePrograms": 10,
+      "postgraduatePrograms": 5
+    }
+  },
+  "coordinateSystem": {
+    "type": "Cartesian3DLocal",
+    "units": "meters",
+    "origin": "VCET Square Block Quadrangle Center",
+    "axes": {
+      "x": "East (+X) / West (-X)",
+      "y": "Elevation / Up (+Y)",
+      "z": "South (+Z) / North (-Z)"
+    },
+    "scale": {
+      "metersPerPixelInSatelliteReference": 0.708,
+      "metersPerDegreeLat": 110574,
+      "metersPerDegreeLon": 109150
+    }
+  },
+  "cameraPresets": {
+    "aerialDefault": {
+      "position": [0, 180, 260],
+      "target": [15, 0, 10],
+      "fov": 45
+    },
+    "topDown": {
+      "position": [15, 320, 10],
+      "target": [15, 0, 10],
+      "fov": 40
+    },
+    "entranceView": {
+      "position": [40, 25, 230],
+      "target": [40, 5, 140],
+      "fov": 50
+    },
+    "groundLevel": {
+      "position": [0, 3, 50],
+      "target": [0, 5, 0],
+      "fov": 60
+    }
+  }
+}

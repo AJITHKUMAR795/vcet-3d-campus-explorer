@@ -1,0 +1,156 @@
+[
+  {
+    "id": "tour-stop-1",
+    "stepNumber": 1,
+    "title": "Main Campus Entrance & Portal",
+    "buildingId": "vcet-main-gate",
+    "headline": "Welcome to Velalar College of Engineering and Technology",
+    "cameraPosition": [40, 22, 220],
+    "cameraTarget": [40, 5, 165],
+    "image": "/images/main-gate.jpg",
+    "description": "Welcome to VCET, Thindal, Erode! The college was established in 2001 under the aegis of Vellalar Educational Trust. The campus entrance features a security portal, electronic surveillance, and wide landscaped access lanes.",
+    "highlights": [
+      "24/7 Security checkpoint and visitor registration",
+      "Direct avenue link to all academic blocks",
+      "Established in 2001 with NAAC 'A+' Autonomous accreditation"
+    ]
+  },
+  {
+    "id": "tour-stop-2",
+    "stepNumber": 2,
+    "title": "Campus Parking & Transit Plaza",
+    "buildingId": "vcet-parking",
+    "headline": "Safe & Shaded Parking Infrastructure",
+    "cameraPosition": [-10, 28, 185],
+    "cameraTarget": [-10, 3, 135],
+    "image": "/images/parking.jpg",
+    "description": "Spacious vehicular parking bays equipped with modern protective cantilever roof shades. Dedicated zones for college buses, faculty automobiles, and over 300 two-wheelers.",
+    "highlights": [
+      "Solar-shaded automobile and two-wheeler parking bays",
+      "Fleet of college transit buses connecting across Erode and surrounding districts"
+    ]
+  },
+  {
+    "id": "tour-stop-3",
+    "stepNumber": 3,
+    "title": "VCET Canteen & Food Court",
+    "buildingId": "vcet-canteen",
+    "headline": "Vibrant Dining & Refreshment Hub",
+    "cameraPosition": [45, 20, 160],
+    "cameraTarget": [45, 4, 118],
+    "image": "/images/canteen.jpg",
+    "description": "The campus culinary social center offering hygienic breakfast, vegetarian and non-vegetarian meals, fresh juices, and snacks. Accommodates 350+ diners in airy, ventilated dining halls.",
+    "highlights": [
+      "Separate student and faculty dining spaces",
+      "Steam cooking kitchen, bakery, and RO water purification"
+    ]
+  },
+  {
+    "id": "tour-stop-4",
+    "stepNumber": 4,
+    "title": "VCET L-Block",
+    "buildingId": "vcet-l-block",
+    "headline": "Management, MCA & Core Engineering Wing",
+    "cameraPosition": [85, 30, 140],
+    "cameraTarget": [68, 8, 92],
+    "image": "/images/l-block.jpg",
+    "description": "An iconic L-shaped 4-story facility directly adjacent to the canteen. Accommodates the Department of Management Studies (MBA), Master of Computer Applications (MCA), and Civil Engineering classrooms.",
+    "highlights": [
+      "MBA Smart Case Study Lecture Halls",
+      "MCA Cloud Computing & Systems Development Labs",
+      "Civil Engineering Material Testing & CAD Center"
+    ]
+  },
+  {
+    "id": "tour-stop-5",
+    "stepNumber": 5,
+    "title": "VCET Square Block (Central Quadrangle)",
+    "buildingId": "vcet-square-block",
+    "headline": "The Academic & Administrative Heart of VCET",
+    "cameraPosition": [0, 50, 80],
+    "cameraTarget": [0, 8, 0],
+    "image": "/images/square-block.jpg",
+    "description": "The centerpiece quadrangle of VCET. Encloses an expansive central courtyard and houses the Principal Secretariat, Examination Cell, CSE, IT, ECE, EEE, AI&DS, Medical Electronics, and Central Library.",
+    "highlights": [
+      "Central open courtyard with cross-ventilated corridors",
+      "Rooftop solar photovoltaic green energy generation array",
+      "Autonomous Controller of Examinations & Administration"
+    ]
+  },
+  {
+    "id": "tour-stop-6",
+    "stepNumber": 6,
+    "title": "Mechanical & Civil Workshops",
+    "buildingId": "vcet-workshops",
+    "headline": "Hands-On Heavy Engineering & Fabrication",
+    "cameraPosition": [-4, 30, -20],
+    "cameraTarget": [-4, 5, -62],
+    "image": "/images/workshops.jpg",
+    "description": "Located directly north of the Square Block. Features industrial vaulted sheds with heavy-duty machinery: lathe machines, milling centers, foundry furnaces, hydraulic turbines, and IC engine test beds.",
+    "highlights": [
+      "Twin vaulted industrial laboratory sheds with north-light roof",
+      "Thermal Engineering, Fluid Mechanics & Machine Tool Labs"
+    ]
+  },
+  {
+    "id": "tour-stop-7",
+    "stepNumber": 7,
+    "title": "VCET Auditorium & Seminar Complex",
+    "buildingId": "vcet-auditorium",
+    "headline": "1,200-Seat Cultural & Conference Arena",
+    "cameraPosition": [95, 28, 75],
+    "cameraTarget": [64, 6, 40],
+    "image": "/images/auditorium.jpg",
+    "description": "A state-of-the-art air-conditioned auditorium hosting graduation ceremonies, national symposiums such as Yugantra, cultural fests, and expert keynote seminars with high-fidelity acoustics.",
+    "highlights": [
+      "Acoustically engineered 1,200 spectator capacity",
+      "Motorized theatrical stage and high-definition projection"
+    ]
+  },
+  {
+    "id": "tour-stop-8",
+    "stepNumber": 8,
+    "title": "Sports Courts & Outdoor Arena",
+    "buildingId": "vcet-sports-courts",
+    "headline": "Floodlit Synthetic Basketball & Badminton",
+    "cameraPosition": [90, 25, 30],
+    "cameraTarget": [68, 2, 5],
+    "image": "/images/sports-court.jpg",
+    "description": "Synthetic acrylic outdoor courts with high-mast floodlights. Enables active evening sports, inter-departmental basketball championships, and daily recreational play.",
+    "highlights": [
+      "Regulation synthetic basketball court and badminton courts",
+      "Quad high-mast LED floodlight illumination"
+    ]
+  },
+  {
+    "id": "tour-stop-9",
+    "stepNumber": 9,
+    "title": "Sports Ground & Athletic Field",
+    "buildingId": "vcet-sports-ground",
+    "headline": "Sprawling Multi-Sport Athletic Field",
+    "cameraPosition": [-85, 45, 55],
+    "cameraTarget": [-85, 0, -20],
+    "image": "/images/sports-ground.jpg",
+    "description": "Located on the campus western boundary. Features a 200-meter athletic running track, cricket pitch, football ground, volleyball courts, and annual sports day staging grounds.",
+    "highlights": [
+      "Full cricket pitch and football match grounds",
+      "200m multi-lane running track"
+    ]
+  },
+  {
+    "id": "tour-stop-10",
+    "stepNumber": 10,
+    "title": "VCET Girls Hostel & Residential Complex",
+    "buildingId": "vcet-girls-hostel",
+    "headline": "Secure, Modern Residential Community",
+    "cameraPosition": [12, 35, -90],
+    "cameraTarget": [12, 8, -145],
+    "image": "/images/girls-hostel.jpg",
+    "description": "Located in the serene northern sector of the campus, connected via the internal campus spine road. Provides home-like accommodation for 420+ female students with resident wardens, study rooms, solar water heating, and a private dining mess.",
+    "highlights": [
+      "Enclosed quadrangle residential architecture with secure courtyard",
+      "Dedicated eastern wing housing hygienic kitchen and dining hall",
+      "Round-the-clock security and faculty warden oversight"
+    ]
+  }
+]

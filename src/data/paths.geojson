@@ -1,0 +1,704 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "institution": "VCET Erode",
+    "totalNodes": 15,
+    "totalEdges": 17,
+    "coordinateSystem": "EPSG:4326 & Local 3D"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675466,
+          11.321808
+        ]
+      },
+      "properties": {
+        "id": "node-main-gate",
+        "name": "Main Entrance Gate",
+        "localX": 40,
+        "localY": 0,
+        "localZ": 165,
+        "buildingId": "vcet-main-gate",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675192,
+          11.322034
+        ]
+      },
+      "properties": {
+        "id": "node-parking-junc",
+        "name": "Parking Junction",
+        "localX": 10,
+        "localY": 0,
+        "localZ": 140,
+        "buildingId": "vcet-parking",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675512,
+          11.322233
+        ]
+      },
+      "properties": {
+        "id": "node-canteen-entry",
+        "name": "Canteen Plaza Entry",
+        "localX": 45,
+        "localY": 0,
+        "localZ": 118,
+        "buildingId": "vcet-canteen",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675723,
+          11.322305
+        ]
+      },
+      "properties": {
+        "id": "node-lblock-south",
+        "name": "L-Block South Entry",
+        "localX": 68,
+        "localY": 0,
+        "localZ": 110,
+        "buildingId": "vcet-l-block",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675466,
+          11.322531
+        ]
+      },
+      "properties": {
+        "id": "node-lblock-west",
+        "name": "L-Block West Promenade",
+        "localX": 40,
+        "localY": 0,
+        "localZ": 85,
+        "buildingId": null,
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6751,
+          11.322893
+        ]
+      },
+      "properties": {
+        "id": "node-square-south",
+        "name": "Square Block South Portal",
+        "localX": 0,
+        "localY": 0,
+        "localZ": 45,
+        "buildingId": "vcet-square-block",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6751,
+          11.3233
+        ]
+      },
+      "properties": {
+        "id": "node-square-center",
+        "name": "Square Block Central Quadrangle",
+        "localX": 0,
+        "localY": 0,
+        "localZ": 0,
+        "buildingId": "vcet-square-block",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675448,
+          11.3233
+        ]
+      },
+      "properties": {
+        "id": "node-square-east",
+        "name": "Square Block East Wing",
+        "localX": 38,
+        "localY": 0,
+        "localZ": 0,
+        "buildingId": null,
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6751,
+          11.323662
+        ]
+      },
+      "properties": {
+        "id": "node-square-north",
+        "name": "Square Block North Portal",
+        "localX": 0,
+        "localY": 0,
+        "localZ": -40,
+        "buildingId": null,
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675686,
+          11.322938
+        ]
+      },
+      "properties": {
+        "id": "node-auditorium",
+        "name": "Auditorium Promenade",
+        "localX": 64,
+        "localY": 0,
+        "localZ": 40,
+        "buildingId": "vcet-auditorium",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675723,
+          11.323255
+        ]
+      },
+      "properties": {
+        "id": "node-sports-courts",
+        "name": "Sports Courts Plaza",
+        "localX": 68,
+        "localY": 0,
+        "localZ": 5,
+        "buildingId": "vcet-sports-courts",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.675063,
+          11.323861
+        ]
+      },
+      "properties": {
+        "id": "node-workshops",
+        "name": "Workshops & Labs Entry",
+        "localX": -4,
+        "localY": 0,
+        "localZ": -62,
+        "buildingId": "vcet-workshops",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.674642,
+          11.323481
+        ]
+      },
+      "properties": {
+        "id": "node-sports-ground",
+        "name": "Sports Ground Entrance",
+        "localX": -50,
+        "localY": 0,
+        "localZ": -20,
+        "buildingId": "vcet-sports-ground",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.67521,
+          11.324159
+        ]
+      },
+      "properties": {
+        "id": "node-north-spine",
+        "name": "North Campus Spine Road",
+        "localX": 12,
+        "localY": 0,
+        "localZ": -95,
+        "buildingId": null,
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.67521,
+          11.324611
+        ]
+      },
+      "properties": {
+        "id": "node-hostel-gate",
+        "name": "Girls Hostel Security Gate",
+        "localX": 12,
+        "localY": 0,
+        "localZ": -145,
+        "buildingId": "vcet-girls-hostel",
+        "type": "waypoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675466,
+            11.321808
+          ],
+          [
+            77.675192,
+            11.322034
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-main-gate-node-parking-junc",
+        "from": "node-main-gate",
+        "to": "node-parking-junc",
+        "lengthMeters": 39.1,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675466,
+            11.321808
+          ],
+          [
+            77.675512,
+            11.322233
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-main-gate-node-canteen-entry",
+        "from": "node-main-gate",
+        "to": "node-canteen-entry",
+        "lengthMeters": 47.3,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675512,
+            11.322233
+          ],
+          [
+            77.675723,
+            11.322305
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-canteen-entry-node-lblock-south",
+        "from": "node-canteen-entry",
+        "to": "node-lblock-south",
+        "lengthMeters": 24.4,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675512,
+            11.322233
+          ],
+          [
+            77.675466,
+            11.322531
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-canteen-entry-node-lblock-west",
+        "from": "node-canteen-entry",
+        "to": "node-lblock-west",
+        "lengthMeters": 33.4,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675192,
+            11.322034
+          ],
+          [
+            77.675466,
+            11.322531
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-parking-junc-node-lblock-west",
+        "from": "node-parking-junc",
+        "to": "node-lblock-west",
+        "lengthMeters": 62.6,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675466,
+            11.322531
+          ],
+          [
+            77.6751,
+            11.322893
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-lblock-west-node-square-south",
+        "from": "node-lblock-west",
+        "to": "node-square-south",
+        "lengthMeters": 56.6,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675466,
+            11.322531
+          ],
+          [
+            77.675686,
+            11.322938
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-lblock-west-node-auditorium",
+        "from": "node-lblock-west",
+        "to": "node-auditorium",
+        "lengthMeters": 51.0,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.6751,
+            11.322893
+          ],
+          [
+            77.6751,
+            11.3233
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-square-south-node-square-center",
+        "from": "node-square-south",
+        "to": "node-square-center",
+        "lengthMeters": 45.0,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.6751,
+            11.3233
+          ],
+          [
+            77.6751,
+            11.323662
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-square-center-node-square-north",
+        "from": "node-square-center",
+        "to": "node-square-north",
+        "lengthMeters": 40.0,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.6751,
+            11.3233
+          ],
+          [
+            77.675448,
+            11.3233
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-square-center-node-square-east",
+        "from": "node-square-center",
+        "to": "node-square-east",
+        "lengthMeters": 38.0,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675448,
+            11.3233
+          ],
+          [
+            77.675723,
+            11.323255
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-square-east-node-sports-courts",
+        "from": "node-square-east",
+        "to": "node-sports-courts",
+        "lengthMeters": 30.4,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675686,
+            11.322938
+          ],
+          [
+            77.675723,
+            11.323255
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-auditorium-node-sports-courts",
+        "from": "node-auditorium",
+        "to": "node-sports-courts",
+        "lengthMeters": 35.2,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.6751,
+            11.322893
+          ],
+          [
+            77.674642,
+            11.323481
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-square-south-node-sports-ground",
+        "from": "node-square-south",
+        "to": "node-sports-ground",
+        "lengthMeters": 82.0,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.6751,
+            11.323662
+          ],
+          [
+            77.675063,
+            11.323861
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-square-north-node-workshops",
+        "from": "node-square-north",
+        "to": "node-workshops",
+        "lengthMeters": 22.4,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.6751,
+            11.323662
+          ],
+          [
+            77.67521,
+            11.324159
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-square-north-node-north-spine",
+        "from": "node-square-north",
+        "to": "node-north-spine",
+        "lengthMeters": 56.3,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.675063,
+            11.323861
+          ],
+          [
+            77.67521,
+            11.324159
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-workshops-node-north-spine",
+        "from": "node-workshops",
+        "to": "node-north-spine",
+        "lengthMeters": 36.7,
+        "type": "walkway",
+        "accessible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.67521,
+            11.324159
+          ],
+          [
+            77.67521,
+            11.324611
+          ]
+        ]
+      },
+      "properties": {
+        "id": "edge-node-north-spine-node-hostel-gate",
+        "from": "node-north-spine",
+        "to": "node-hostel-gate",
+        "lengthMeters": 50.0,
+        "type": "walkway",
+        "accessible": true
+      }
+    }
+  ]
+}
