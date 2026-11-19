@@ -16,8 +16,6 @@ interface NavbarProps {
   onOpenAbout: () => void;
   onToggleTime: () => void;
   onResetToRealTimeSunlight: () => void;
-  onToggleEditor?: () => void;
-  isEditorOpen?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -30,8 +28,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAbout,
   onToggleTime,
   onResetToRealTimeSunlight,
-  onToggleEditor,
-  isEditorOpen = false,
 }) => {
   return (
     <header className="fixed top-0 inset-x-0 z-30 pointer-events-none p-2.5 sm:p-4">
@@ -90,26 +86,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               {solarState.formattedTime}
             </span>
           </button>
-
-          {/* Arrange & Move Blocks Studio Toggle */}
-          {onToggleEditor && (
-            <button
-              onClick={onToggleEditor}
-              className={`flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold transition shadow-md border ${
-                isEditorOpen
-                  ? 'bg-amber-500 text-slate-950 border-amber-300 ring-2 ring-amber-400'
-                  : 'bg-slate-900/90 hover:bg-slate-800 text-amber-400 border-amber-500/40'
-              }`}
-              title="Move Student Lounge & Blocks"
-            >
-              <Sliders className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">
-                {isEditorOpen ? 'Exit Move' : 'Move Blocks'}
-              </span>
-            </button>
-          )}
-
-
 
           {/* Virtual Campus Tour */}
           <button

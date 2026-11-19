@@ -943,24 +943,24 @@
     "category": "Amenities",
     "status": "VERIFIED",
     "position": [
-      20,
+      34,
       0,
-      5
+      63
     ],
     "rotation": [
       0,
-      0,
+      1.5707963267948966,
       0
     ],
     "dimensions": {
-      "outerWidth": 32,
-      "outerLength": 18,
+      "outerWidth": 38,
+      "outerLength": 17,
       "height": 6.5,
       "floors": 1
     },
     "gps": {
-      "latitude": 11.3232,
-      "longitude": 77.6753
+      "latitude": 11.32295,
+      "longitude": 77.67538
     },
     "description": "Modern contemporary student lounge and cultural activity center featuring panoramic glass walls, study and discussion pods, relaxation terrace, and indoor recreation spaces.",
     "architecturalFeatures": [
@@ -974,7 +974,7 @@
     ],
     "facilities": [
       "Student Recreation & Group Discussion Pods",
-      "Caf\u00e9 Corner & Relaxation Sofas",
+      "Café Corner & Relaxation Sofas",
       "Wi-Fi Study Lounge"
     ],
     "floors": [

@@ -373,16 +373,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.675283,
-          11.323255
+          77.67538,
+          11.32295
         ]
       },
       "properties": {
         "id": "node-student-lounge",
         "name": "VCET Student Activity & Recreation Lounge",
-        "localX": 20,
+        "localX": 34,
         "localY": 0.4,
-        "localZ": 5,
+        "localZ": 63,
         "buildingId": "vcet-student-lounge",
         "type": "waypoint",
         "description": "Contemporary student activity lounge"
@@ -549,8 +549,8 @@
         "to": "node-front-road-east",
         "source": "node-gate-1",
         "target": "node-front-road-east",
-        "lengthMeters": 44.0,
-        "distanceMeters": 44.0,
+        "lengthMeters": 44,
+        "distanceMeters": 44,
         "walkable": true,
         "surface": "asphalt",
         "accessible": true
@@ -577,8 +577,8 @@
         "to": "node-front-road-mid",
         "source": "node-front-road-east",
         "target": "node-front-road-mid",
-        "lengthMeters": 47.0,
-        "distanceMeters": 47.0,
+        "lengthMeters": 47,
+        "distanceMeters": 47,
         "walkable": true,
         "surface": "asphalt",
         "accessible": true
@@ -605,8 +605,8 @@
         "to": "node-gate-2",
         "source": "node-front-road-mid",
         "target": "node-gate-2",
-        "lengthMeters": 45.0,
-        "distanceMeters": 45.0,
+        "lengthMeters": 45,
+        "distanceMeters": 45,
         "walkable": true,
         "surface": "asphalt",
         "accessible": true
@@ -633,8 +633,8 @@
         "to": "node-front-road-west",
         "source": "node-gate-2",
         "target": "node-front-road-west",
-        "lengthMeters": 43.0,
-        "distanceMeters": 43.0,
+        "lengthMeters": 43,
+        "distanceMeters": 43,
         "walkable": true,
         "surface": "asphalt",
         "accessible": true
@@ -661,8 +661,8 @@
         "to": "node-gate-3",
         "source": "node-front-road-west",
         "target": "node-gate-3",
-        "lengthMeters": 59.0,
-        "distanceMeters": 59.0,
+        "lengthMeters": 59,
+        "distanceMeters": 59,
         "walkable": true,
         "surface": "asphalt",
         "accessible": true
@@ -941,8 +941,8 @@
         "to": "node-campus-well",
         "source": "node-generator-room",
         "target": "node-campus-well",
-        "lengthMeters": 15.0,
-        "distanceMeters": 15.0,
+        "lengthMeters": 15,
+        "distanceMeters": 15,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1025,8 +1025,8 @@
         "to": "node-sports-courts",
         "source": "node-civil-mech",
         "target": "node-sports-courts",
-        "lengthMeters": 78.0,
-        "distanceMeters": 78.0,
+        "lengthMeters": 78,
+        "distanceMeters": 78,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1081,8 +1081,8 @@
         "to": "node-west-driveway-mid",
         "source": "node-sports-courts",
         "target": "node-west-driveway-mid",
-        "lengthMeters": 42.0,
-        "distanceMeters": 42.0,
+        "lengthMeters": 42,
+        "distanceMeters": 42,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1109,8 +1109,8 @@
         "to": "node-sports-ground",
         "source": "node-sports-courts",
         "target": "node-sports-ground",
-        "lengthMeters": 117.0,
-        "distanceMeters": 117.0,
+        "lengthMeters": 117,
+        "distanceMeters": 117,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1193,8 +1193,8 @@
         "to": "node-main-block",
         "source": "node-front-road-mid",
         "target": "node-main-block",
-        "lengthMeters": 76.0,
-        "distanceMeters": 76.0,
+        "lengthMeters": 76,
+        "distanceMeters": 76,
         "walkable": true,
         "surface": "asphalt",
         "accessible": true
@@ -1210,8 +1210,8 @@
             11.323191
           ],
           [
-            77.675283,
-            11.323255
+            77.67538,
+            11.32295
           ]
         ]
       },
@@ -1221,8 +1221,8 @@
         "to": "node-student-lounge",
         "source": "node-main-block",
         "target": "node-student-lounge",
-        "lengthMeters": 10.6,
-        "distanceMeters": 10.6,
+        "lengthMeters": 51.4,
+        "distanceMeters": 51.4,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1234,23 +1234,23 @@
         "type": "LineString",
         "coordinates": [
           [
-            77.675283,
-            11.323255
+            77.67538,
+            11.32295
           ],
           [
-            77.674963,
-            11.323164
+            77.675357,
+            11.322728
           ]
         ]
       },
       "properties": {
-        "id": "edge-node-student-lounge-node-west-driveway-mid",
+        "id": "edge-node-student-lounge-node-front-road-mid",
         "from": "node-student-lounge",
-        "to": "node-west-driveway-mid",
+        "to": "node-front-road-mid",
         "source": "node-student-lounge",
-        "target": "node-west-driveway-mid",
-        "lengthMeters": 36.4,
-        "distanceMeters": 36.4,
+        "target": "node-front-road-mid",
+        "lengthMeters": 25.7,
+        "distanceMeters": 25.7,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1305,8 +1305,8 @@
         "to": "node-main-quadrangle",
         "source": "node-main-block-west",
         "target": "node-main-quadrangle",
-        "lengthMeters": 38.0,
-        "distanceMeters": 38.0,
+        "lengthMeters": 38,
+        "distanceMeters": 38,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1333,8 +1333,8 @@
         "to": "node-main-quadrangle",
         "source": "node-main-block",
         "target": "node-main-quadrangle",
-        "lengthMeters": 22.0,
-        "distanceMeters": 22.0,
+        "lengthMeters": 22,
+        "distanceMeters": 22,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1361,8 +1361,8 @@
         "to": "node-main-north-walk",
         "source": "node-main-quadrangle",
         "target": "node-main-north-walk",
-        "lengthMeters": 38.0,
-        "distanceMeters": 38.0,
+        "lengthMeters": 38,
+        "distanceMeters": 38,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1417,8 +1417,8 @@
         "to": "node-lblock",
         "source": "node-canteen",
         "target": "node-lblock",
-        "lengthMeters": 32.0,
-        "distanceMeters": 32.0,
+        "lengthMeters": 32,
+        "distanceMeters": 32,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1501,8 +1501,8 @@
         "to": "node-vet-arts",
         "source": "node-main-north-walk",
         "target": "node-vet-arts",
-        "lengthMeters": 32.0,
-        "distanceMeters": 32.0,
+        "lengthMeters": 32,
+        "distanceMeters": 32,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true
@@ -1585,8 +1585,8 @@
         "to": "node-girls-hostel",
         "source": "node-indoor-games",
         "target": "node-girls-hostel",
-        "lengthMeters": 99.0,
-        "distanceMeters": 99.0,
+        "lengthMeters": 99,
+        "distanceMeters": 99,
         "walkable": true,
         "surface": "paved_concrete",
         "accessible": true

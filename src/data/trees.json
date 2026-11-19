@@ -3,9 +3,9 @@
     "id": "tree-1",
     "name": "Main Avenue Palm 1",
     "position": [
-      18,
+      14,
       0,
-      75
+      72
     ],
     "scale": 1.2,
     "type": "canopy"
@@ -14,11 +14,11 @@
     "id": "tree-2",
     "name": "Main Avenue Palm 2",
     "position": [
-      32,
+      48,
       0,
-      75
+      74
     ],
-    "scale": 1.1,
+    "scale": 1.15,
     "type": "canopy"
   },
   {
@@ -36,20 +36,20 @@
     "id": "tree-4",
     "name": "Main Avenue Palm 4",
     "position": [
-      32,
+      14,
       0,
-      55
+      48
     ],
-    "scale": 1.3,
+    "scale": 1.2,
     "type": "canopy"
   },
   {
     "id": "tree-5",
     "name": "Main Avenue Palm 5",
     "position": [
-      18,
+      46,
       0,
-      41
+      48
     ],
     "scale": 1.1,
     "type": "canopy"
@@ -58,11 +58,11 @@
     "id": "tree-6",
     "name": "Main Avenue Palm 6",
     "position": [
-      32,
+      34,
       0,
-      43
+      40
     ],
-    "scale": 1.2,
+    "scale": 1.25,
     "type": "canopy"
   },
   {

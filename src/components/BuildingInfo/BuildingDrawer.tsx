@@ -20,7 +20,6 @@ interface BuildingDrawerProps {
   onClose: () => void;
   onStartNavigation: (destinationId: string) => void;
   onSelectNearby: (nearbyId: string) => void;
-  onOpenEditor?: (buildingId: string) => void;
 }
 
 export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
@@ -28,7 +27,6 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
   onClose,
   onStartNavigation,
   onSelectNearby,
-  onOpenEditor,
 }) => {
   if (!building) return null;
 
@@ -72,7 +70,7 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
           )}
         </div>
 
-        {/* Action Buttons: Navigate Here & Move Block */}
+        {/* Action Buttons: Navigate Here */}
         <div className="flex gap-2.5">
           <button
             onClick={() => onStartNavigation(building.id)}
@@ -81,16 +79,6 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
             <Compass className="w-4 h-4" />
             Navigate Here
           </button>
-          {onOpenEditor && (
-            <button
-              onClick={() => onOpenEditor(building.id)}
-              className="flex items-center justify-center gap-1.5 py-3 px-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 font-semibold text-xs border border-amber-500/30 transition transform active:scale-95"
-              title="Move this block to a new position"
-            >
-              <Move className="w-4 h-4" />
-              <span>Move Block</span>
-            </button>
-          )}
         </div>
 
         {/* Architectural Twin Specifications Card */}
