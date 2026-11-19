@@ -269,8 +269,8 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
           )}
         </group>
 
-        {/* 2. WEST WING ENTRANCE PORTICO: Iconic "VELALAR" Colonnaded Porch facing Basketball Ground / Driveway */}
-        <group position={[-(W / 2 + 3.8), 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+        {/* 2. SOUTH SIDE ENTRANCE PORTICO: Iconic "VELALAR" Colonnaded Porch on South side */}
+        <group position={[W / 2 + 3.8, 0, 0]} rotation={[0, -Math.PI / 2, 0]}>
           {/* Elevated Portico Canopy */}
           <mesh position={[0, 5.4, 0]} castShadow material={wallWhiteMat}>
             <boxGeometry args={[16, 1.0, 7.5]} />
@@ -282,7 +282,7 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
           </mesh>
           {/* Four Classical White Structural Columns */}
           {[-6, -2, 2, 6].map((colX, i) => (
-            <mesh key={`west-pcol-${i}`} position={[colX, 2.7, 3.2]} castShadow material={wallWhiteMat}>
+            <mesh key={`south-pcol-${i}`} position={[colX, 2.7, 3.2]} castShadow material={wallWhiteMat}>
               <cylinderGeometry args={[0.42, 0.48, 5.4, 16]} />
             </mesh>
           ))}
@@ -296,7 +296,7 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
             <boxGeometry args={[5, 4.2, 0.3]} />
             <meshStandardMaterial color="#0f172a" roughness={0.9} />
           </mesh>
-          {/* Night Illumination under West Portico */}
+          {/* Night Illumination under South Portico */}
           {isNight && (
             <pointLight
               position={[0, 4.4, 2.5]}

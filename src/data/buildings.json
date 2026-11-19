@@ -11,11 +11,11 @@
     "position": [
       28,
       0,
-      -16
+      -10
     ],
     "rotation": [
       0,
-      4.71238898038469,
+      4.729842272904633,
       0
     ],
     "dimensions": {
@@ -599,17 +599,17 @@
     "category": "Amenities",
     "status": "VERIFIED",
     "position": [
-      68,
+      72,
       0,
-      77
+      81
     ],
     "rotation": [
       0,
-      0,
+      3.141592653589793,
       0
     ],
     "dimensions": {
-      "outerWidth": 30,
+      "outerWidth": 35,
       "outerLength": 13,
       "height": 16.5,
       "floors": 1
@@ -991,7 +991,7 @@
     ],
     "facilities": [
       "Student Recreation & Group Discussion Pods",
-      "Caf\u00e9 Corner & Relaxation Sofas",
+      "Café Corner & Relaxation Sofas",
       "Wi-Fi Study Lounge"
     ],
     "floors": [
