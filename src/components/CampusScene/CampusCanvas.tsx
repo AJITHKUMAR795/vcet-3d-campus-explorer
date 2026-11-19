@@ -10,7 +10,7 @@ import { SurroundingContext } from '@/components/Building/SurroundingContext';
 import { BuildingMesh } from '@/components/Building/BuildingMesh';
 import { RouteRenderer } from '@/components/Navigation/RouteRenderer';
 import { CameraController } from '@/components/CameraControls/CameraController';
-import { Building, NavigationRoute, RoadSegment } from '@/types/campus';
+import { Building, NavigationRoute, RoadSegment, TreeItem } from '@/types/campus';
 import { SolarState } from '@/utils/solarTime';
 
 interface CampusCanvasProps {
@@ -22,6 +22,9 @@ interface CampusCanvasProps {
   roads: RoadSegment[];
   selectedRoadId: string | null;
   onSelectRoad: (id: string) => void;
+  trees: TreeItem[];
+  selectedTreeId: string | null;
+  onSelectTree: (id: string) => void;
   solarState: SolarState;
   cameraTargetState: {
     position: [number, number, number];
@@ -42,6 +45,9 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
   roads,
   selectedRoadId,
   onSelectRoad,
+  trees,
+  selectedTreeId,
+  onSelectTree,
   solarState,
   cameraTargetState,
   activeRoute,
@@ -53,6 +59,9 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
 
   const activeSelectedRoad =
     roads.find((r) => r.id === selectedRoadId) || null;
+
+  const activeSelectedTree =
+    trees.find((t) => t.id === selectedTreeId) || null;
 
   return (
     <div className="w-full h-full relative select-none">
@@ -82,7 +91,7 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
             />
           )}
 
-          {/* Terrain & Dynamic Roadways */}
+          {/* Terrain, Dynamic Roadways, and Movable Crosswalks */}
           <GroundAndRoads
             roads={roads}
             selectedRoadId={selectedRoadId}
@@ -90,13 +99,19 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
             isEditorOpen={isEditorOpen}
           />
 
-          {/* Trees & Streetlights */}
-          <VegetationAndProps isNight={solarState.isNight} />
+          {/* Trees (Dynamic & Movable) & Streetlights */}
+          <VegetationAndProps
+            isNight={solarState.isNight}
+            trees={trees}
+            selectedTreeId={selectedTreeId}
+            onSelectTree={onSelectTree}
+            isEditorOpen={isEditorOpen}
+          />
 
           {/* Simplified Surrounding Institutions (VCW, BVB) */}
           <SurroundingContext />
 
-          {/* Campus Buildings (including movable VET Arts & Science and Parking) */}
+          {/* Campus Buildings (including movable VET Arts & Science, Parking, Well, Lounge, Gate 3) */}
           {buildings.map((b) => (
             <BuildingMesh
               key={b.id}
@@ -130,7 +145,7 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
             </group>
           )}
 
-          {/* Selected Road 3D Indicator Tag in Editor Mode */}
+          {/* Selected Road / Crosswalk 3D Indicator Tag in Editor Mode */}
           {isEditorOpen && activeSelectedRoad && (
             <group
               position={[
@@ -145,6 +160,27 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
                   <span className="font-mono text-[10px] bg-slate-950 text-blue-300 px-1.5 py-0.5 rounded font-bold">
                     X: {activeSelectedRoad.position[0]}m | Z:{' '}
                     {activeSelectedRoad.position[2]}m | W: {activeSelectedRoad.width}m
+                  </span>
+                </div>
+              </Html>
+            </group>
+          )}
+
+          {/* Selected Tree 3D Indicator Tag in Editor Mode */}
+          {isEditorOpen && activeSelectedTree && (
+            <group
+              position={[
+                activeSelectedTree.position[0],
+                activeSelectedTree.position[1] + 8 * (activeSelectedTree.scale || 1),
+                activeSelectedTree.position[2],
+              ]}
+            >
+              <Html center distanceFactor={140}>
+                <div className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-xs shadow-2xl flex items-center gap-1.5 whitespace-nowrap border-2 border-white pointer-events-none">
+                  <span>🌲 {activeSelectedTree.name}</span>
+                  <span className="font-mono text-[10px] bg-slate-950 text-emerald-300 px-1.5 py-0.5 rounded font-bold">
+                    X: {activeSelectedTree.position[0]}m | Z:{' '}
+                    {activeSelectedTree.position[2]}m | Scale: {activeSelectedTree.scale}x
                   </span>
                 </div>
               </Html>

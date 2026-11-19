@@ -14,13 +14,21 @@ export type BuildingCategory =
 export interface RoadSegment {
   id: string;
   name: string;
-  category: 'highway' | 'avenue' | 'walkway' | 'loop';
+  category: 'highway' | 'avenue' | 'walkway' | 'loop' | 'crosswalk';
   position: [number, number, number]; // [x, y, z] in local meters
   width: number;
   length: number;
   rotationY: number; // in radians
   color?: string;
   isPedestrian?: boolean;
+}
+
+export interface TreeItem {
+  id: string;
+  name: string;
+  position: [number, number, number];
+  scale: number;
+  type?: 'canopy' | 'palm';
 }
 
 export interface FloorInfo {

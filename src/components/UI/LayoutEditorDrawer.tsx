@@ -19,8 +19,11 @@ import {
   RefreshCw,
   Milestone,
   Building2,
+  Trees,
+  Plus,
+  Trash2,
 } from 'lucide-react';
-import { Building, RoadSegment } from '@/types/campus';
+import { Building, RoadSegment, TreeItem } from '@/types/campus';
 
 interface LayoutEditorDrawerProps {
   buildings: Building[];
@@ -36,6 +39,15 @@ interface LayoutEditorDrawerProps {
   onUpdateRoad: (updatedRoad: RoadSegment) => void;
   onSaveRoads: () => Promise<void>;
   onResetRoads: () => void;
+  // Tree props
+  trees: TreeItem[];
+  selectedTreeId: string | null;
+  onSelectTree: (id: string) => void;
+  onUpdateTree: (updatedTree: TreeItem) => void;
+  onAddTree: () => void;
+  onDeleteTree: (id: string) => void;
+  onSaveTrees: () => Promise<void>;
+  onResetTrees: () => void;
   // Controls
   onClose: () => void;
   onSetTopDownView?: () => void;
@@ -54,10 +66,18 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
   onUpdateRoad,
   onSaveRoads,
   onResetRoads,
+  trees,
+  selectedTreeId,
+  onSelectTree,
+  onUpdateTree,
+  onAddTree,
+  onDeleteTree,
+  onSaveTrees,
+  onResetTrees,
   onClose,
   onSetTopDownView,
 }) => {
-  const [activeTab, setActiveTab] = useState<'buildings' | 'roads'>('buildings');
+  const [activeTab, setActiveTab] = useState<'buildings' | 'roads' | 'trees'>('buildings');
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -70,6 +90,10 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
   // Active Road
   const activeRoad =
     roads.find((r) => r.id === selectedRoadId) || roads[0];
+
+  // Active Tree
+  const activeTree =
+    trees.find((t) => t.id === selectedTreeId) || trees[0];
 
   // ---------------- Building Handlers ----------------
   const handleBuildingPositionChange = (axis: 'x' | 'z', value: number) => {
@@ -161,14 +185,42 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
     });
   };
 
+  // ---------------- Tree Handlers ----------------
+  const handleTreePositionChange = (axis: 'x' | 'z', value: number) => {
+    if (!activeTree) return;
+    const newPos: [number, number, number] = [
+      axis === 'x' ? value : activeTree.position[0],
+      activeTree.position[1],
+      axis === 'z' ? value : activeTree.position[2],
+    ];
+    onUpdateTree({ ...activeTree, position: newPos });
+  };
+
+  const handleTreeNudge = (dx: number, dz: number) => {
+    if (!activeTree) return;
+    const newPos: [number, number, number] = [
+      Math.round((activeTree.position[0] + dx) * 10) / 10,
+      activeTree.position[1],
+      Math.round((activeTree.position[2] + dz) * 10) / 10,
+    ];
+    onUpdateTree({ ...activeTree, position: newPos });
+  };
+
+  const handleTreeScaleChange = (scaleVal: number) => {
+    if (!activeTree) return;
+    onUpdateTree({ ...activeTree, scale: Math.max(0.4, scaleVal) });
+  };
+
   // ---------------- Save / Export Handlers ----------------
   const handleSave = async () => {
     setIsSaving(true);
     try {
       if (activeTab === 'buildings') {
         await onSaveLayout();
-      } else {
+      } else if (activeTab === 'roads') {
         await onSaveRoads();
+      } else {
+        await onSaveTrees();
       }
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3500);
@@ -181,15 +233,30 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
   };
 
   const handleCopyJSON = () => {
-    const data = activeTab === 'buildings' ? buildings : roads;
+    const data =
+      activeTab === 'buildings'
+        ? buildings
+        : activeTab === 'roads'
+        ? roads
+        : trees;
     navigator.clipboard.writeText(JSON.stringify(data, null, 2));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownloadJSON = () => {
-    const data = activeTab === 'buildings' ? buildings : roads;
-    const fileName = activeTab === 'buildings' ? 'buildings.json' : 'roads.json';
+    const data =
+      activeTab === 'buildings'
+        ? buildings
+        : activeTab === 'roads'
+        ? roads
+        : trees;
+    const fileName =
+      activeTab === 'buildings'
+        ? 'buildings.json'
+        : activeTab === 'roads'
+        ? 'roads.json'
+        : 'trees.json';
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: 'application/json',
     });
@@ -210,7 +277,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
     : 0;
 
   return (
-    <div className="fixed inset-y-0 left-0 w-full sm:w-[440px] z-50 bg-slate-950/95 backdrop-blur-2xl border-r border-amber-500/30 shadow-2xl flex flex-col text-slate-200 animate-in slide-in-from-left duration-200">
+    <div className="fixed inset-y-0 left-0 w-full sm:w-[450px] z-50 bg-slate-950/95 backdrop-blur-2xl border-r border-amber-500/30 shadow-2xl flex flex-col text-slate-200 animate-in slide-in-from-left duration-200">
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-slate-800 bg-slate-900/70">
         <div className="flex items-center gap-2.5">
@@ -235,30 +302,42 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
         </button>
       </div>
 
-      {/* Mode Switcher Tabs: Buildings vs Roads */}
-      <div className="grid grid-cols-2 p-1.5 bg-slate-900/90 border-b border-slate-800 gap-1">
+      {/* Mode Switcher Tabs: Buildings vs Roads vs Trees */}
+      <div className="grid grid-cols-3 p-1.5 bg-slate-900/90 border-b border-slate-800 gap-1 text-[11px]">
         <button
           onClick={() => setActiveTab('buildings')}
-          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition ${
+          className={`flex items-center justify-center gap-1.5 py-2 rounded-xl font-bold transition ${
             activeTab === 'buildings'
               ? 'bg-amber-500 text-slate-950 shadow-md'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
           }`}
         >
-          <Building2 className="w-4 h-4" />
-          <span>Blocks & Facilities</span>
+          <Building2 className="w-3.5 h-3.5" />
+          <span>Blocks</span>
         </button>
 
         <button
           onClick={() => setActiveTab('roads')}
-          className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition ${
+          className={`flex items-center justify-center gap-1.5 py-2 rounded-xl font-bold transition ${
             activeTab === 'roads'
               ? 'bg-blue-600 text-white shadow-md'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
           }`}
         >
-          <Milestone className="w-4 h-4" />
-          <span>Roads & Pathways</span>
+          <Milestone className="w-3.5 h-3.5" />
+          <span>Roads & Cross</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('trees')}
+          className={`flex items-center justify-center gap-1.5 py-2 rounded-xl font-bold transition ${
+            activeTab === 'trees'
+              ? 'bg-emerald-600 text-white shadow-md'
+              : 'text-slate-400 hover:text-white hover:bg-slate-800'
+          }`}
+        >
+          <Trees className="w-3.5 h-3.5" />
+          <span>Trees</span>
         </button>
       </div>
 
@@ -300,7 +379,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
                 ))}
               </select>
               <p className="text-[10px] text-slate-500 mt-1 italic">
-                Includes VCET Main Block, L-Block, Canteen, VET Arts & Science, Gate 2 Parking & Cars!
+                Includes Main Block, Canteen, Gate 3, Campus Well, Student Lounge, VET Arts, Parking!
               </p>
             </div>
 
@@ -387,7 +466,6 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
                     <button
                       onClick={() => handleBuildingNudge(0, -nudgeStep)}
                       className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                      title="Move North (-Z)"
                     >
                       <ArrowUp className="w-3.5 h-3.5" /> North (-{nudgeStep}m)
                     </button>
@@ -395,14 +473,12 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
                       <button
                         onClick={() => handleBuildingNudge(-nudgeStep, 0)}
                         className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                        title="Move West (-X)"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" /> West (-{nudgeStep}m)
                       </button>
                       <button
                         onClick={() => handleBuildingNudge(nudgeStep, 0)}
                         className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                        title="Move East (+X)"
                       >
                         East (+{nudgeStep}m) <ArrowRight className="w-3.5 h-3.5" />
                       </button>
@@ -410,7 +486,6 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
                     <button
                       onClick={() => handleBuildingNudge(0, nudgeStep)}
                       className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
-                      title="Move South (+Z)"
                     >
                       <ArrowDown className="w-3.5 h-3.5" /> South (+{nudgeStep}m)
                     </button>
@@ -534,7 +609,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
           <>
             <div>
               <label className="block text-[11px] font-bold text-blue-400 uppercase tracking-wider mb-1.5">
-                Select Road / Avenue to Reallocate
+                Select Road / Crosswalk to Reallocate
               </label>
               <select
                 value={activeRoad?.id || ''}
@@ -543,12 +618,12 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
               >
                 {roads.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.name}
+                    {r.name} {r.category === 'crosswalk' ? '(Zebra Crossing)' : ''}
                   </option>
                 ))}
               </select>
               <p className="text-[10px] text-slate-500 mt-1 italic">
-                You can reposition any road, alter its width (lanes), length, or angle.
+                Includes all campus avenues, highway, and movable zebra crosswalks.
               </p>
             </div>
 
@@ -559,7 +634,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-white flex items-center gap-1.5">
                       <Move className="w-3.5 h-3.5 text-blue-400" />
-                      Road Position (Meters)
+                      {activeRoad.category === 'crosswalk' ? 'Crosswalk' : 'Road'} Position
                     </span>
                     <span className="text-[10px] text-blue-300 font-mono font-bold bg-blue-950/60 px-2 py-0.5 rounded border border-blue-500/30">
                       X: {activeRoad.position[0]}m | Z: {activeRoad.position[2]}m
@@ -612,7 +687,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
 
                   {/* Nudge Distance Selector */}
                   <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                    <span className="text-slate-400 font-medium">Road Shift Step:</span>
+                    <span className="text-slate-400 font-medium">Shift Step:</span>
                     <div className="flex gap-1">
                       {[1, 2, 5, 10].map((step) => (
                         <button
@@ -665,19 +740,19 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
                 <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
                   <span className="font-bold text-white flex items-center gap-1.5">
                     <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
-                    Road Breadth & Length (Meters)
+                    Breadth & Length (Meters)
                   </span>
 
                   <div>
                     <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-                      <span>Road Width (Lanes)</span>
+                      <span>Width (Lanes)</span>
                       <span className="font-semibold text-white">
                         {activeRoad.width} m
                       </span>
                     </div>
                     <input
                       type="range"
-                      min={4}
+                      min={3}
                       max={340}
                       step={1}
                       value={activeRoad.width}
@@ -690,14 +765,14 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
 
                   <div>
                     <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-                      <span>Road Span (Length)</span>
+                      <span>Span (Length)</span>
                       <span className="font-semibold text-white">
                         {activeRoad.length} m
                       </span>
                     </div>
                     <input
                       type="range"
-                      min={4}
+                      min={3}
                       max={300}
                       step={1}
                       value={activeRoad.length}
@@ -714,7 +789,7 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-white flex items-center gap-1.5">
                       <RotateCw className="w-3.5 h-3.5 text-blue-400" />
-                      Road Angle / Orientation
+                      Orientation Angle
                     </span>
                     <span className="text-[10px] text-blue-300 font-mono font-bold bg-blue-950/60 px-2 py-0.5 rounded border border-blue-500/30">
                       {curRoadRotationDeg}°
@@ -762,6 +837,178 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
             )}
           </>
         )}
+
+        {/* ===================== TREES TAB ===================== */}
+        {activeTab === 'trees' && (
+          <>
+            <div className="flex items-center justify-between">
+              <label className="block text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
+                Select Tree to Move / Scale
+              </label>
+              <button
+                onClick={onAddTree}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition shadow"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Tree</span>
+              </button>
+            </div>
+
+            <select
+              value={activeTree?.id || ''}
+              onChange={(e) => onSelectTree(e.target.value)}
+              className="w-full bg-slate-900 border border-emerald-500/40 rounded-xl px-3 py-2 text-white font-semibold focus:outline-none focus:border-emerald-400 cursor-pointer text-xs"
+            >
+              {trees.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name} (X: {t.position[0]}, Z: {t.position[2]})
+                </option>
+              ))}
+            </select>
+
+            {activeTree && (
+              <>
+                {/* Tree Position Coordinates */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white flex items-center gap-1.5">
+                      <Move className="w-3.5 h-3.5 text-emerald-400" />
+                      Tree Coordinates
+                    </span>
+                    <span className="text-[10px] text-emerald-300 font-mono font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+                      X: {activeTree.position[0]}m | Z: {activeTree.position[2]}m
+                    </span>
+                  </div>
+
+                  {/* Tree X Slider */}
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>West (-X)</span>
+                      <span className="font-semibold text-white">
+                        X: {activeTree.position[0]} m
+                      </span>
+                      <span>East (+X)</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={-180}
+                      max={180}
+                      step={1}
+                      value={activeTree.position[0]}
+                      onChange={(e) =>
+                        handleTreePositionChange('x', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                    />
+                  </div>
+
+                  {/* Tree Z Slider */}
+                  <div>
+                    <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <span>North (-Z)</span>
+                      <span className="font-semibold text-white">
+                        Z: {activeTree.position[2]} m
+                      </span>
+                      <span>South (+Z)</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={-200}
+                      max={200}
+                      step={1}
+                      value={activeTree.position[2]}
+                      onChange={(e) =>
+                        handleTreePositionChange('z', parseFloat(e.target.value))
+                      }
+                      className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                    />
+                  </div>
+
+                  {/* Nudge Distance Selector */}
+                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                    <span className="text-slate-400 font-medium">Nudge Distance:</span>
+                    <div className="flex gap-1">
+                      {[1, 2, 5, 10].map((step) => (
+                        <button
+                          key={step}
+                          onClick={() => setNudgeStep(step)}
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold transition ${
+                            nudgeStep === step
+                              ? 'bg-emerald-500 text-slate-950 shadow'
+                              : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                          }`}
+                        >
+                          {step}m
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Directional Nudge Pad */}
+                  <div className="pt-1 flex flex-col items-center gap-1.5">
+                    <button
+                      onClick={() => handleTreeNudge(0, -nudgeStep)}
+                      className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-emerald-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" /> North (-{nudgeStep}m)
+                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleTreeNudge(-nudgeStep, 0)}
+                        className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-emerald-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" /> West (-{nudgeStep}m)
+                      </button>
+                      <button
+                        onClick={() => handleTreeNudge(nudgeStep, 0)}
+                        className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-emerald-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                      >
+                        East (+{nudgeStep}m) <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <button
+                      onClick={() => handleTreeNudge(0, nudgeStep)}
+                      className="p-1.5 px-3 rounded-lg bg-slate-800 hover:bg-emerald-600 text-white transition flex items-center gap-1 text-[11px] font-semibold border border-slate-700 active:scale-95"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" /> South (+{nudgeStep}m)
+                    </button>
+                  </div>
+                </div>
+
+                {/* Tree Scale Size */}
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-white flex items-center gap-1.5">
+                      <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
+                      Tree Canopy Scale
+                    </span>
+                    <span className="text-[10px] text-emerald-300 font-mono font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+                      {activeTree.scale || 1.0}x
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0.5}
+                    max={2.5}
+                    step={0.1}
+                    value={activeTree.scale || 1.0}
+                    onChange={(e) => handleTreeScaleChange(parseFloat(e.target.value))}
+                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                  />
+                </div>
+
+                {/* Delete Tree Button */}
+                <button
+                  onClick={() => onDeleteTree(activeTree.id)}
+                  className="w-full py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 border border-rose-500/40 text-rose-300 text-[11px] font-bold flex items-center justify-center gap-1.5 transition"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Delete Selected Tree ({activeTree.name})</span>
+                </button>
+              </>
+            )}
+          </>
+        )}
       </div>
 
       {/* Footer Actions: Save, Export, Reset */}
@@ -774,28 +1021,28 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
               ? 'bg-emerald-500 text-slate-950'
               : activeTab === 'buildings'
               ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25'
-              : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/25'
+              : activeTab === 'roads'
+              ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/25'
+              : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/25'
           }`}
         >
           {isSaving ? (
             <>
               <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-              <span>
-                Saving {activeTab === 'buildings' ? 'Buildings' : 'Roads'} to Disk...
-              </span>
+              <span>Saving Changes to Disk...</span>
             </>
           ) : saveSuccess ? (
             <>
               <Check className="w-4 h-4" />
               <span>
-                Saved {activeTab === 'buildings' ? 'buildings.json' : 'roads.json'}!
+                Saved {activeTab === 'buildings' ? 'buildings.json' : activeTab === 'roads' ? 'roads.json' : 'trees.json'}!
               </span>
             </>
           ) : (
             <>
               <Save className="w-4 h-4" />
               <span>
-                Save {activeTab === 'buildings' ? 'Buildings' : 'Road Allocation'} to Disk
+                Save {activeTab === 'buildings' ? 'Blocks' : activeTab === 'roads' ? 'Roads & Crosswalks' : 'Trees'} to Disk
               </span>
             </>
           )}
@@ -821,7 +1068,13 @@ export const LayoutEditorDrawer: React.FC<LayoutEditorDrawerProps> = ({
             <span>Download</span>
           </button>
           <button
-            onClick={activeTab === 'buildings' ? onResetLayout : onResetRoads}
+            onClick={
+              activeTab === 'buildings'
+                ? onResetLayout
+                : activeTab === 'roads'
+                ? onResetRoads
+                : onResetTrees
+            }
             className="py-1.5 rounded-lg bg-slate-800/80 hover:bg-rose-950 hover:text-rose-300 text-slate-400 flex items-center justify-center gap-1 font-semibold transition"
           >
             <RefreshCw className="w-3 h-3" />

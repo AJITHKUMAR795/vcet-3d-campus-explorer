@@ -2,55 +2,23 @@
 
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { TreeItem } from '@/types/campus';
 
 interface VegetationAndPropsProps {
   isNight: boolean;
+  trees?: TreeItem[];
+  selectedTreeId?: string | null;
+  onSelectTree?: (id: string) => void;
+  isEditorOpen?: boolean;
 }
 
-export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight }) => {
-  // Trees along avenues, courtyards, and perimeters
-  const treePositions: [number, number, number, number][] = useMemo(
-    () => [
-      // Along Main Entrance Avenue (Royal Palms & Shade Trees)
-      [18, 0, 75, 1.2],
-      [32, 0, 75, 1.1],
-      [18, 0, 55, 1.2],
-      [32, 0, 55, 1.3],
-      [18, 0, 35, 1.1],
-      [32, 0, 35, 1.2],
-      [10, 0, 25, 1.0],
-
-      // In Front of Main Block & Courtyard
-      [-10, 0, 35, 1.2],
-      [-22, 0, 35, 1.1],
-      [0, 0, -2, 1.3],
-      [10, 0, -5, 1.1],
-      [-10, 0, -5, 1.2],
-
-      // Around IT Park & Front Parking
-      [-42, 0, 75, 1.1],
-      [-42, 0, 55, 1.2],
-      [-95, 0, 70, 1.0],
-      [-95, 0, 50, 1.1],
-
-      // Around Basketball Court & Playground perimeter
-      [-32, 0, 15, 1.1],
-      [-32, 0, -5, 1.2],
-      [-32, 0, -25, 1.3],
-      [-32, 0, -55, 1.2],
-      [-115, 0, -20, 1.3],
-      [-115, 0, -50, 1.2],
-      [-100, 0, -75, 1.1],
-
-      // Girls Hostel perimeter
-      [-55, 0, -140, 1.2],
-      [5, 0, -140, 1.1],
-      [-30, 0, -170, 1.3],
-      [10, 0, -170, 1.1],
-    ],
-    []
-  );
-
+export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({
+  isNight,
+  trees = [],
+  selectedTreeId,
+  onSelectTree,
+  isEditorOpen = false,
+}) => {
   // Streetlights
   const lampPositions: [number, number, number][] = useMemo(
     () => [
@@ -65,6 +33,7 @@ export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight 
       [-85, 0, -20],
       [-30, 0, -110],
       [55, 0, 0],
+      [-95, 0, 80], // near Gate 3
     ],
     []
   );
@@ -104,14 +73,38 @@ export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight 
 
   return (
     <group>
-      {/* 1. Campus Trees */}
-      {treePositions.map(([x, y, z, scale], idx) => (
-        <group key={`tree-${idx}`} position={[x, y, z]} scale={[scale, scale, scale]}>
-          <mesh position={[0, 2.2, 0]} geometry={trunkGeo} material={trunkMat} castShadow />
-          <mesh position={[0, 5, 0]} geometry={foliageGeo1} material={foliageMat1} castShadow />
-          <mesh position={[0.4, 6.4, 0.2]} geometry={foliageGeo2} material={foliageMat2} castShadow />
-        </group>
-      ))}
+      {/* 1. Dynamic & Movable Campus Trees */}
+      {trees.map((tree) => {
+        const isSelected = tree.id === selectedTreeId;
+        const scale = tree.scale || 1.0;
+        return (
+          <group
+            key={tree.id}
+            position={[tree.position[0], tree.position[1], tree.position[2]]}
+            scale={[scale, scale, scale]}
+            onClick={(e) => {
+              if (isEditorOpen && onSelectTree) {
+                e.stopPropagation();
+                onSelectTree(tree.id);
+              }
+            }}
+          >
+            {/* Trunk */}
+            <mesh position={[0, 2.2, 0]} geometry={trunkGeo} material={trunkMat} castShadow />
+            {/* Foliage Canopy */}
+            <mesh position={[0, 5, 0]} geometry={foliageGeo1} material={foliageMat1} castShadow />
+            <mesh position={[0.4, 6.4, 0.2]} geometry={foliageGeo2} material={foliageMat2} castShadow />
+
+            {/* Glowing Selection Indicator in Editor Mode */}
+            {isSelected && isEditorOpen && (
+              <mesh position={[0, 3.5, 0]}>
+                <cylinderGeometry args={[2.2, 2.2, 7.5, 16, 1, true]} />
+                <meshBasicMaterial color="#10b981" wireframe transparent opacity={0.8} />
+              </mesh>
+            )}
+          </group>
+        );
+      })}
 
       {/* 2. Campus Streetlights */}
       {lampPositions.map(([lx, ly, lz], lidx) => (

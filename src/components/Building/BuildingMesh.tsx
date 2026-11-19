@@ -132,6 +132,12 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
         return renderVetArts();
       case 'vcet-parking-cars':
         return renderParkingCars();
+      case 'vcet-gate-3':
+        return renderGate3();
+      case 'vcet-campus-well':
+        return renderCampusWell();
+      case 'vcet-student-lounge':
+        return renderStudentLounge();
       default:
         return renderDefaultBox();
     }
@@ -411,19 +417,28 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
 
   // 6. Indoor Games & Gym Complex (High-clearance insulated sports arena)
   const renderIndoorGames = () => {
-    const W = 38;
-    const L = 18;
-    const H = 7;
+    const W = building.dimensions.outerWidth || 38;
+    const L = building.dimensions.outerLength || 18;
+    const H = building.dimensions.height || 7;
 
     return (
       <group>
         <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
           <boxGeometry args={[W, H, L]} />
         </mesh>
-        {/* Curved / Pitched Green Roof */}
-        <mesh position={[0, H + 1.5, 0]} castShadow>
-          <coneGeometry args={[W * 0.55, 3, 4]} />
-          <meshStandardMaterial color="#15803d" roughness={0.5} />
+        {/* Clean curved barrel / portal frame sports roof (no square pyramid) */}
+        <mesh position={[0, H + 0.9, 0]} castShadow material={slateRoofMaterial}>
+          <boxGeometry args={[W + 2.0, 1.4, L + 2.0]} />
+        </mesh>
+        {/* High clerestory window band */}
+        <mesh position={[0, H - 0.8, 0]}>
+          <boxGeometry args={[W + 0.2, 1.2, L + 0.2]} />
+          <primitive object={windowMaterial} attach="material" />
+        </mesh>
+        {/* Green sports facade accent stripe */}
+        <mesh position={[0, H / 2, 0]}>
+          <boxGeometry args={[W + 0.1, 0.8, L + 0.1]} />
+          <meshStandardMaterial color="#15803d" />
         </mesh>
       </group>
     );
@@ -523,20 +538,34 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
     );
   };
 
-  // 10. VCET Canteen
+  // 10. VCET Canteen & Dining Food Court
   const renderCanteen = () => {
-    const W = 44;
-    const L = 22;
-    const H = 5.5;
+    const W = building.dimensions.outerWidth || 44;
+    const L = building.dimensions.outerLength || 22;
+    const H = building.dimensions.height || 5.5;
 
     return (
       <group>
-        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
+        {/* Main dining hall body */}
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallCreamMat}>
           <boxGeometry args={[W, H, L]} />
         </mesh>
-        <mesh position={[0, H + 1.2, 0]} castShadow material={slateRoofMaterial}>
-          <coneGeometry args={[W * 0.55, 2.2, 4]} />
+        {/* Clean rectangular dining hall roof with overhang eaves (no square pyramid) */}
+        <mesh position={[0, H + 0.45, 0]} castShadow material={slateRoofMaterial}>
+          <boxGeometry args={[W + 2.5, 0.7, L + 2.5]} />
         </mesh>
+        {/* Raised central industrial ventilation clerestory monitor */}
+        <mesh position={[0, H + 1.1, 0]} castShadow>
+          <boxGeometry args={[W * 0.6, 0.8, L * 0.45]} />
+          <meshStandardMaterial color="#ea580c" roughness={0.4} />
+        </mesh>
+        {/* Large dining veranda glass windows */}
+        {[-L * 0.25, L * 0.25].map((zPos, zi) => (
+          <mesh key={`cant-win-${zi}`} position={[0, H * 0.5, zPos]}>
+            <boxGeometry args={[W - 4, H * 0.55, L + 0.2]} />
+            <primitive object={windowMaterial} attach="material" />
+          </mesh>
+        ))}
       </group>
     );
   };
@@ -671,6 +700,134 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
             ))}
           </group>
         ))}
+      </group>
+    );
+  };
+
+  // 15. Entrance Gate 3 (West Service Gate)
+  const renderGate3 = () => {
+    return (
+      <group>
+        {/* Dual Gate Pillars */}
+        <mesh position={[-7, 3.2, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[2.2, 6.4, 2.2]} />
+        </mesh>
+        <mesh position={[7, 3.2, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[2.2, 6.4, 2.2]} />
+        </mesh>
+        {/* Overhead Entrance Signboard Beam */}
+        <mesh position={[0, 6.0, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[16.5, 1.0, 2.4]} />
+        </mesh>
+        {/* Official Lettering Board */}
+        <mesh position={[0, 6.0, 1.25]}>
+          <boxGeometry args={[14, 0.8, 0.15]} />
+          <meshStandardMaterial color="#0a2540" />
+        </mesh>
+        {/* Security Gatehouse Cabin */}
+        <mesh position={[10, 1.6, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[3.4, 3.2, 4]} />
+        </mesh>
+        {/* Cabin Window */}
+        <mesh position={[10, 1.8, 2.02]}>
+          <boxGeometry args={[2.2, 1.4, 0.1]} />
+          <primitive object={windowMaterial} attach="material" />
+        </mesh>
+        {/* Boom Barrier */}
+        <mesh position={[-0.5, 1.0, 0]} rotation={[0, 0, 0]}>
+          <boxGeometry args={[11, 0.18, 0.18]} />
+          <meshStandardMaterial color="#dc2626" />
+        </mesh>
+      </group>
+    );
+  };
+
+  // 16. VCET Historic Campus Water Well
+  const renderCampusWell = () => {
+    return (
+      <group>
+        {/* Outer Circular Stone Masonry Wall */}
+        <mesh position={[0, 1.4, 0]} castShadow receiveShadow>
+          <cylinderGeometry args={[3.2, 3.4, 2.8, 24]} />
+          <meshStandardMaterial color="#64748b" roughness={0.9} />
+        </mesh>
+        {/* Inner Well Cavity (Dark stone) */}
+        <mesh position={[0, 1.4, 0]}>
+          <cylinderGeometry args={[2.5, 2.5, 3.0, 24, 1, true]} />
+          <meshStandardMaterial color="#1e293b" side={THREE.BackSide} />
+        </mesh>
+        {/* Deep Water Surface with Subtle Ripple Reflection */}
+        <mesh position={[0, 0.4, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[2.5, 24]} />
+          <meshStandardMaterial color="#0284c7" metalness={0.9} roughness={0.1} />
+        </mesh>
+        {/* Overhead Wooden / Iron Pulley Beam Structure */}
+        {[-2.8, 2.8].map((px, i) => (
+          <mesh key={`well-post-${i}`} position={[px, 3.0, 0]} castShadow>
+            <cylinderGeometry args={[0.15, 0.18, 3.6, 8]} />
+            <meshStandardMaterial color="#78350f" roughness={0.8} />
+          </mesh>
+        ))}
+        {/* Horizontal Pulley Beam */}
+        <mesh position={[0, 4.8, 0]} castShadow>
+          <boxGeometry args={[6.2, 0.3, 0.3]} />
+          <meshStandardMaterial color="#78350f" roughness={0.8} />
+        </mesh>
+        {/* Pulley Wheel & Rope */}
+        <mesh position={[0, 4.3, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <torusGeometry args={[0.3, 0.08, 8, 16]} />
+          <meshStandardMaterial color="#1e293b" metalness={0.8} />
+        </mesh>
+        {/* Protective Safety Grill Top */}
+        <mesh position={[0, 2.82, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.1, 2.6, 16]} />
+          <meshStandardMaterial color="#334155" wireframe />
+        </mesh>
+      </group>
+    );
+  };
+
+  // 17. VCET Student Activity & Recreation Lounge
+  const renderStudentLounge = () => {
+    const W = building.dimensions.outerWidth || 32;
+    const L = building.dimensions.outerLength || 18;
+    const H = building.dimensions.height || 6.5;
+
+    return (
+      <group>
+        {/* Main contemporary lounge pavilion body */}
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[W, H, L]} />
+        </mesh>
+        {/* Panoramic Glass Facade ribbons */}
+        <mesh position={[0, H * 0.5, L / 2 + 0.05]}>
+          <boxGeometry args={[W - 4, H * 0.7, 0.1]} />
+          <primitive object={windowMaterial} attach="material" />
+        </mesh>
+        <mesh position={[0, H * 0.5, -L / 2 - 0.05]}>
+          <boxGeometry args={[W - 4, H * 0.7, 0.1]} />
+          <primitive object={windowMaterial} attach="material" />
+        </mesh>
+        {/* Modern Flat Cantilever Overhang Roof */}
+        <mesh position={[0, H + 0.4, 0]} castShadow material={slateRoofMaterial}>
+          <boxGeometry args={[W + 3.5, 0.8, L + 3.5]} />
+        </mesh>
+        {/* Outdoor Pergola / Veranda Terrace */}
+        <mesh position={[0, 0.1, L / 2 + 3.5]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[W, 7]} />
+          <meshStandardMaterial color="#78350f" roughness={0.7} />
+        </mesh>
+        {/* Pergola Columns */}
+        {[-W / 2 + 2, -W / 6, W / 6, W / 2 - 2].map((cx, i) => (
+          <mesh key={`lounge-col-${i}`} position={[cx, 2.5, L / 2 + 6.8]} castShadow>
+            <boxGeometry args={[0.3, 5, 0.3]} />
+            <meshStandardMaterial color="#1e293b" />
+          </mesh>
+        ))}
+        {/* Warm Interior Lighting at Night */}
+        {isNight && (
+          <pointLight position={[0, 3.5, 0]} intensity={25} distance={25} color="#fed7aa" decay={2} />
+        )}
       </group>
     );
   };

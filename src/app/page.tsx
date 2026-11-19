@@ -10,9 +10,10 @@ import { FloatingControls } from '@/components/UI/FloatingControls';
 import { AboutModal } from '@/components/UI/AboutModal';
 import { LayoutEditorDrawer } from '@/components/UI/LayoutEditorDrawer';
 import { TimeController } from '@/components/UI/TimeController';
-import { Building, NavigationRoute, RoadSegment } from '@/types/campus';
+import { Building, NavigationRoute, RoadSegment, TreeItem } from '@/types/campus';
 import buildingsData from '@/data/buildings.json';
 import roadsData from '@/data/roads.json';
+import treesData from '@/data/trees.json';
 import campusData from '@/data/campus.json';
 import tourData from '@/data/tour.json';
 import {
@@ -50,6 +51,10 @@ export default function Home() {
   // Dynamic roads state (editable in Studio Arrange Mode)
   const [roads, setRoads] = useState<RoadSegment[]>(roadsData as RoadSegment[]);
   const [selectedRoadId, setSelectedRoadId] = useState<string | null>(null);
+
+  // Dynamic trees state (editable & addable in Studio)
+  const [trees, setTrees] = useState<TreeItem[]>(treesData as TreeItem[]);
+  const [selectedTreeId, setSelectedTreeId] = useState<string | null>(null);
 
   // Erode Solar & Day/Night State
   const [isSyncWithErode, setIsSyncWithErode] = useState<boolean>(true);
@@ -159,6 +164,48 @@ export default function Home() {
   const handleResetRoads = useCallback(() => {
     if (confirm('Reset road allocations to initial defaults?')) {
       setRoads(roadsData as RoadSegment[]);
+    }
+  }, []);
+
+  // Layout Studio Callbacks for Trees
+  const handleUpdateTree = useCallback((updatedTree: TreeItem) => {
+    setTrees((prev) =>
+      prev.map((t) => (t.id === updatedTree.id ? updatedTree : t))
+    );
+  }, []);
+
+  const handleAddTree = useCallback(() => {
+    const newId = `tree-${Date.now().toString().slice(-5)}`;
+    const newTree: TreeItem = {
+      id: newId,
+      name: `Tree ${trees.length + 1}`,
+      position: [0, 0, 20],
+      scale: 1.2,
+      type: 'canopy',
+    };
+    setTrees((prev) => [...prev, newTree]);
+    setSelectedTreeId(newId);
+  }, [trees.length]);
+
+  const handleDeleteTree = useCallback((id: string) => {
+    setTrees((prev) => prev.filter((t) => t.id !== id));
+    setSelectedTreeId(null);
+  }, []);
+
+  const handleSaveTrees = useCallback(async () => {
+    const res = await fetch('/api/save-trees', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(trees),
+    });
+    if (!res.ok) {
+      throw new Error('Failed to save trees to server');
+    }
+  }, [trees]);
+
+  const handleResetTrees = useCallback(() => {
+    if (confirm('Reset trees to initial layout defaults?')) {
+      setTrees(treesData as TreeItem[]);
     }
   }, []);
 
@@ -297,6 +344,9 @@ export default function Home() {
         roads={roads}
         selectedRoadId={selectedRoadId}
         onSelectRoad={setSelectedRoadId}
+        trees={trees}
+        selectedTreeId={selectedTreeId}
+        onSelectTree={setSelectedTreeId}
         solarState={solarState}
         cameraTargetState={cameraTargetState}
         activeRoute={activeRoute}
@@ -331,7 +381,7 @@ export default function Home() {
         />
       )}
 
-      {/* Campus Layout Studio (Arrange Blocks & Roads) */}
+      {/* Campus Layout Studio (Arrange Blocks, Roads & Crosswalks, and Trees) */}
       {isEditorOpen && (
         <LayoutEditorDrawer
           buildings={buildings}
@@ -346,6 +396,14 @@ export default function Home() {
           onUpdateRoad={handleUpdateRoad}
           onSaveRoads={handleSaveRoads}
           onResetRoads={handleResetRoads}
+          trees={trees}
+          selectedTreeId={selectedTreeId}
+          onSelectTree={setSelectedTreeId}
+          onUpdateTree={handleUpdateTree}
+          onAddTree={handleAddTree}
+          onDeleteTree={handleDeleteTree}
+          onSaveTrees={handleSaveTrees}
+          onResetTrees={handleResetTrees}
           onClose={() => setIsEditorOpen(false)}
           onSetTopDownView={() => handleSetCameraPreset('topDown')}
         />

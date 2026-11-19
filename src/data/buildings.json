@@ -9,7 +9,7 @@
     "category": "Academic & Administrative",
     "status": "VERIFIED",
     "position": [
-      14,
+      24,
       0,
       -18
     ],
@@ -104,7 +104,7 @@
     "category": "Academic",
     "status": "VERIFIED",
     "position": [
-      -83,
+      -87,
       0,
       60
     ],
@@ -301,7 +301,7 @@
     "category": "Residential",
     "status": "VERIFIED",
     "position": [
-      3,
+      13,
       0,
       -161
     ],
@@ -531,9 +531,9 @@
     "category": "Academic",
     "status": "VERIFIED",
     "position": [
-      76,
+      80,
       0,
-      38
+      50
     ],
     "rotation": [
       0,
@@ -546,7 +546,8 @@
       "extWingWidth": 16,
       "extWingLength": 32,
       "height": 14,
-      "floors": 4
+      "floors": 4,
+      "outerWidth": 30
     },
     "gps": {
       "latitude": 11.32344,
@@ -598,9 +599,9 @@
     "category": "Amenities",
     "status": "VERIFIED",
     "position": [
-      64,
+      68,
       0,
-      69
+      77
     ],
     "rotation": [
       0,
@@ -608,9 +609,9 @@
       0
     ],
     "dimensions": {
-      "outerWidth": 44,
-      "outerLength": 22,
-      "height": 5.5,
+      "outerWidth": 30,
+      "outerLength": 13,
+      "height": 16.5,
       "floors": 1
     },
     "gps": {
@@ -742,11 +743,22 @@
   {
     "id": "vet-arts-science",
     "name": "VET Institute of Arts and Science (Neighbor)",
-    "alternateNames": ["VET Arts & Science College", "Arts and Science Wing"],
+    "alternateNames": [
+      "VET Arts & Science College",
+      "Arts and Science Wing"
+    ],
     "category": "Surrounding Context",
     "status": "ESTIMATED",
-    "position": [-125, 0, -30],
-    "rotation": [0, 0, 0],
+    "position": [
+      27,
+      0,
+      -80
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
       "outerWidth": 75,
       "outerLength": 35,
@@ -755,7 +767,7 @@
     },
     "gps": {
       "latitude": 11.32355,
-      "longitude": 77.67380
+      "longitude": 77.6738
     },
     "image": "/images/campus-overview.png",
     "description": "Neighboring arts and science institution located west of VCET with distinctive twin barrel roofs and athletics field. Fully movable in the Campus Layout Studio.",
@@ -775,30 +787,50 @@
       "Athletic Sports Complex"
     ],
     "floors": [
-      { "floor": "Ground Floor", "description": "Administrative offices, reception, lecture theaters." },
-      { "floor": "First to Third Floors", "description": "Arts & Science classrooms, staff quarters, laboratories." }
+      {
+        "floor": "Ground Floor",
+        "description": "Administrative offices, reception, lecture theaters."
+      },
+      {
+        "floor": "First to Third Floors",
+        "description": "Arts & Science classrooms, staff quarters, laboratories."
+      }
     ],
-    "nearbyLocations": ["vcet-sports-ground", "vcet-civil-mech-block"],
+    "nearbyLocations": [
+      "vcet-sports-ground",
+      "vcet-civil-mech-block"
+    ],
     "color": "#64748b",
     "roofColor": "#94a3b8"
   },
   {
     "id": "vcet-parking-cars",
     "name": "Gate 2 Shaded Parking & Cars",
-    "alternateNames": ["Student & Staff Parking", "Vehicular Parking Zone"],
+    "alternateNames": [
+      "Student & Staff Parking",
+      "Vehicular Parking Zone"
+    ],
     "category": "Infrastructure",
     "status": "VERIFIED",
-    "position": [-55, 0, 84],
-    "rotation": [0, 0, 0],
+    "position": [
+      -51,
+      0,
+      77
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "dimensions": {
-      "outerWidth": 32,
-      "outerLength": 12,
+      "outerWidth": 24,
+      "outerLength": 13,
       "height": 3.5,
       "floors": 0
     },
     "gps": {
       "latitude": 11.32255,
-      "longitude": 77.67460
+      "longitude": 77.6746
     },
     "image": "/images/labeled-drone-map.png",
     "description": "Dedicated student and faculty parking bay adjacent to Gate 2 featuring protective cantilever shades, designated bays, and parked multi-colored vehicles. Movable across campus.",
@@ -813,8 +845,121 @@
       "EV Charging Point Provision"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-gate-2", "vcet-it-park"],
+    "nearbyLocations": [
+      "vcet-gate-2",
+      "vcet-it-park"
+    ],
     "color": "#0284c7",
+    "roofColor": "#1e293b"
+  },
+  {
+    "id": "vcet-gate-3",
+    "name": "VCET Entrance Gate 3 (West Service Gate)",
+    "alternateNames": ["Gate 3 Entrance", "West Service Portal"],
+    "category": "Infrastructure",
+    "status": "VERIFIED",
+    "position": [-95, 0, 95],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 20,
+      "outerLength": 6,
+      "height": 6.5,
+      "floors": 1
+    },
+    "gps": {
+      "latitude": 11.32251,
+      "longitude": 77.67420
+    },
+    "image": "/images/campus-overview.png",
+    "description": "Third vehicular security portal and campus west service gateway providing direct access to the civil/mechanical laboratories and sports complex.",
+    "architecturalFeatures": [
+      "Heavy-duty stone security pillars and official 'VCET GATE 3' sign",
+      "Attached security checkpoint cabin",
+      "Vehicular boom barrier and pedestrian wicket gate"
+    ],
+    "departments": [],
+    "facilities": [
+      "Gate 3 Security Booth",
+      "Commercial Service Entry Access"
+    ],
+    "floors": [],
+    "nearbyLocations": ["vcet-gate-2", "vcet-civil-mech-block"],
+    "color": "#f8fafc",
+    "roofColor": "#0a2540"
+  },
+  {
+    "id": "vcet-campus-well",
+    "name": "VCET Historic Campus Water Well",
+    "alternateNames": ["Campus Well", "Stone Water Well"],
+    "category": "Amenities",
+    "status": "VERIFIED",
+    "position": [-45, 0, -10],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 7,
+      "outerLength": 7,
+      "height": 4.8,
+      "floors": 0
+    },
+    "gps": {
+      "latitude": 11.32360,
+      "longitude": 77.67470
+    },
+    "image": "/images/labeled-drone-map.png",
+    "description": "Historic traditional circular stone masonry water well with overhead wooden pulley crane and safety protective grill. Located adjacent to the central campus garden.",
+    "architecturalFeatures": [
+      "Circular stone masonry retaining parapet wall",
+      "Deep water reservoir with sky reflections",
+      "Overhead wooden pulley crane and safety mesh"
+    ],
+    "departments": [],
+    "facilities": [
+      "Rainwater Recharge & Ground Water Well"
+    ],
+    "floors": [],
+    "nearbyLocations": ["vcet-sports-ground", "vcet-main-block"],
+    "color": "#64748b",
+    "roofColor": "#78350f"
+  },
+  {
+    "id": "vcet-student-lounge",
+    "name": "VCET Student Activity & Recreation Lounge",
+    "alternateNames": ["Student Activity Lounge", "Recreation Pavilion"],
+    "category": "Amenities",
+    "status": "VERIFIED",
+    "position": [20, 0, 5],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 32,
+      "outerLength": 18,
+      "height": 6.5,
+      "floors": 1
+    },
+    "gps": {
+      "latitude": 11.32320,
+      "longitude": 77.67530
+    },
+    "image": "/images/main-block.jpg",
+    "description": "Modern contemporary student lounge and cultural activity center featuring panoramic glass walls, study and discussion pods, relaxation terrace, and indoor recreation spaces.",
+    "architecturalFeatures": [
+      "Floor-to-ceiling panoramic glass facade ribbons",
+      "Modern flat cantilever timber-clad roof with outdoor pergola terrace",
+      "Warm evening interior illumination"
+    ],
+    "departments": [
+      "Student Affairs Council",
+      "Clubs & Cultural Activities"
+    ],
+    "facilities": [
+      "Student Recreation & Group Discussion Pods",
+      "Café Corner & Relaxation Sofas",
+      "Wi-Fi Study Lounge"
+    ],
+    "floors": [
+      { "floor": "Ground Level", "description": "Lounge area, indoor games, group study tables, coffee counter." }
+    ],
+    "nearbyLocations": ["vcet-main-block", "vcet-l-block"],
+    "color": "#f8fafc",
     "roofColor": "#1e293b"
   }
 ]
