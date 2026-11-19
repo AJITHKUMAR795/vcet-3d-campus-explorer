@@ -28,6 +28,7 @@ interface CampusCanvasProps {
   } | null;
   activeRoute: NavigationRoute | null;
   isTouring: boolean;
+  isEditorOpen?: boolean;
 }
 
 export const CampusCanvas: React.FC<CampusCanvasProps> = ({
@@ -42,6 +43,7 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
   cameraTargetState,
   activeRoute,
   isTouring,
+  isEditorOpen = false,
 }) => {
   return (
     <div className="w-full h-full relative select-none">
@@ -62,6 +64,14 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
         <Suspense fallback={null}>
           {/* Dynamic Solar Lighting calculated for Erode */}
           <CampusLighting solarState={solarState} />
+
+          {/* Grid Helper when in Move/Arrange Mode */}
+          {isEditorOpen && (
+            <gridHelper
+              args={[400, 40, '#f59e0b', '#334155']}
+              position={[0, 0.08, 0]}
+            />
+          )}
 
           {/* Terrain, Roadways, and Crosswalks */}
           <GroundAndRoads roads={roads} />
