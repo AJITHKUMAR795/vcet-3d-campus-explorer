@@ -30,7 +30,6 @@
       "latitude": 11.3233,
       "longitude": 77.6751
     },
-    "image": "/images/main-block-official.jpg",
     "description": "The flagship 6-story architectural quadrangle and academic nucleus of VCET. Features a prominent white structural frame with warm terracotta/salmon vertical accent piers, light-blue standing-seam pitched roofs, a rooftop solar photovoltaic array, and an iconic white entrance portico bearing the institutional crest. Encloses an internal landscaped garden with curved pedestrian walkways and royal palms.",
     "architecturalFeatures": [
       "Six-story perimeter quadrangle enclosing a central landscaped open-air courtyard",
@@ -123,7 +122,6 @@
       "latitude": 11.32285,
       "longitude": 77.67441
     },
-    "image": "/images/campus-building-wide.jpg",
     "description": "Modern 5-story state-of-the-art technological block situated along the campus front road adjacent to Gate 2. Purpose-built for computing innovations, industry collaboration cells, incubation startups, and specialized software development labs.",
     "architecturalFeatures": [
       "Contemporary 5-story rectilinear concrete frame architecture",
@@ -190,7 +188,6 @@
       "latitude": 11.32335,
       "longitude": 77.67432
     },
-    "image": "/images/campus-banner-2.jpg",
     "description": "Dedicated 5-story multi-departmental block housing the Civil and Mechanical engineering branches. Prominently visible behind the IT Park, characterized by its distinctive dark terracotta/maroon upper facade and white lower levels.",
     "architecturalFeatures": [
       "Elongated 5-story structural block optimized for natural cross-ventilation",
@@ -259,7 +256,6 @@
       "latitude": 11.32335,
       "longitude": 77.67409
     },
-    "image": "/images/campus-journey.jpg",
     "description": "Dedicated 4-story on-campus residential facility accommodating male students. Situated on the western perimeter along the canal boundary, featuring well-furnished living rooms, dining mess, study halls, and 24/7 security oversight.",
     "architecturalFeatures": [
       "Four-story elongated residential block with continuous sunshade balconies",
@@ -322,7 +318,6 @@
       "latitude": 11.32456,
       "longitude": 77.67482
     },
-    "image": "/images/campus-banner-3.jpg",
     "description": "High-security multi-story residential complex for 420+ female students. Situated in the serene northern campus sector, accessed via the internal road passing the central playground. Encloses a peaceful private courtyard, attached dining mess, and solar water heating.",
     "architecturalFeatures": [
       "Enclosed quadrangle courtyard architecture ensuring total security and privacy",
@@ -385,7 +380,6 @@
       "latitude": 11.32398,
       "longitude": 77.67441
     },
-    "image": "/images/campus-building-wide.jpg",
     "description": "Modern covered sports complex located at the northern edge of the athletic playground. Equipped with tournament-grade indoor table tennis, badminton, carrom, chess tables, and a fully equipped student fitness gymnasium.",
     "architecturalFeatures": [
       "High-clearance insulated steel portal frame building",
@@ -444,7 +438,6 @@
       "latitude": 11.32362,
       "longitude": 77.67441
     },
-    "image": "/images/campus-banner-4.jpg",
     "description": "The expansive multi-acre central open playground prominently featured in the drone video. Used for annual sports meets, track and field championships, cricket tournaments, football matches, and student institutional assemblies.",
     "architecturalFeatures": [
       "Natural red-clay athletics surface with 200m running track perimeter",
@@ -497,7 +490,6 @@
       "latitude": 11.32317,
       "longitude": 77.67469
     },
-    "image": "/images/campus-banner-5.jpg",
     "description": "Regulation synthetic acrylic outdoor basketball and volleyball courts located directly between the Main Block and the Playground. Equipped with high-visibility line markings, professional acrylic backboards, and floodlights.",
     "architecturalFeatures": [
       "Regulation acrylic multi-layer court surface in signature blue and terracotta",
@@ -553,7 +545,6 @@
       "latitude": 11.32344,
       "longitude": 77.67563
     },
-    "image": "/images/main-block-official.jpg",
     "description": "Multi-story academic block arranged in an orthogonal L-shape on the eastern side of the campus. Accommodates postgraduate programs (MBA, MCA) and specialized laboratories, adjacent to the VCET Canteen.",
     "architecturalFeatures": [
       "Orthogonal L-shaped footprint with sun-shaded balconies",
@@ -618,7 +609,6 @@
       "latitude": 11.32348,
       "longitude": 77.67588
     },
-    "image": "/images/campus-banner-6.jpg",
     "description": "The primary campus food court and dining hall finished in clean architectural white matching L-Block, providing breakfast, lunch, fresh fruit juices, and refreshments for students, faculty, and visitors. Features large ventilated dining spaces and outdoor veranda seating.",
     "architecturalFeatures": [
       "Lightweight pitched metal roof with heat insulation",
@@ -673,7 +663,6 @@
       "latitude": 11.32251,
       "longitude": 77.6746
     },
-    "image": "/images/campus-banner-7.jpg",
     "description": "Secondary highway entrance and vehicular security gateway explicitly labeled in the reference drone footage. Accommodates student and faculty two-wheelers with protective cantilever metal roof shades.",
     "architecturalFeatures": [
       "Dual-lane entry/exit with security booth and boom barriers",
@@ -721,7 +710,6 @@
       "latitude": 11.32251,
       "longitude": 77.67533
     },
-    "image": "/images/campus-building-wide.jpg",
     "description": "The grand ceremonial primary entrance to VCET from the main road. Direct avenue connection lined with palm trees leading to the Main Block entrance portico.",
     "architecturalFeatures": [
       "Ceremonial arch with official college lettering and emblem",
@@ -769,7 +757,6 @@
       "latitude": 11.32355,
       "longitude": 77.6738
     },
-    "image": "/images/campus-building-wide.jpg",
     "description": "Vellalar Educational Trust institution block located west of VCET with distinctive twin barrel roofs and athletics field. Fully movable in the Campus Layout Studio.",
     "architecturalFeatures": [
       "Twin barrel curved vaulted roof design",
@@ -832,7 +819,6 @@
       "latitude": 11.32255,
       "longitude": 77.6746
     },
-    "image": "/images/campus-banner-8.jpg",
     "description": "Dedicated student and faculty parking bay adjacent to Gate 2 featuring protective cantilever shades, designated bays, and parked multi-colored vehicles. Movable across campus.",
     "architecturalFeatures": [
       "Protective cantilever blue metal roof canopy",
@@ -881,7 +867,6 @@
       "latitude": 11.32251,
       "longitude": 77.6742
     },
-    "image": "/images/campus-journey.jpg",
     "description": "Third vehicular security portal and campus west service gateway providing direct access to the civil/mechanical laboratories and sports complex.",
     "architecturalFeatures": [
       "Heavy-duty stone security pillars and official 'VCET GATE 3' sign",
@@ -930,7 +915,6 @@
       "latitude": 11.3236,
       "longitude": 77.6747
     },
-    "image": "/images/campus-gallery-7.jpg",
     "description": "Historic traditional circular stone masonry water well with overhead wooden pulley crane and safety protective grill. Located adjacent to the central campus garden.",
     "architecturalFeatures": [
       "Circular stone masonry retaining parapet wall",
@@ -978,7 +962,6 @@
       "latitude": 11.3232,
       "longitude": 77.6753
     },
-    "image": "/images/campus-gallery-10.jpg",
     "description": "Modern contemporary student lounge and cultural activity center featuring panoramic glass walls, study and discussion pods, relaxation terrace, and indoor recreation spaces.",
     "architecturalFeatures": [
       "Floor-to-ceiling panoramic glass facade ribbons",
@@ -991,7 +974,7 @@
     ],
     "facilities": [
       "Student Recreation & Group Discussion Pods",
-      "Café Corner & Relaxation Sofas",
+      "Caf\u00e9 Corner & Relaxation Sofas",
       "Wi-Fi Study Lounge"
     ],
     "floors": [
@@ -1038,7 +1021,6 @@
       "latitude": 11.3227,
       "longitude": 77.6745
     },
-    "image": "/images/campus-journey.jpg",
     "description": "Heavy-duty industrial campus generator powerhouse and electrical distribution substation providing continuous 24/7 backup power across all academic blocks, research labs, servers, and hostels.",
     "architecturalFeatures": [
       "Industrial acoustic enclosure with intake/exhaust acoustic louvers",

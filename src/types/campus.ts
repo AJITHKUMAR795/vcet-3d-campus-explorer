@@ -64,7 +64,7 @@ export interface Building {
   rotation: [number, number, number];
   dimensions: BuildingDimensions;
   gps: GPSCoordinates;
-  image: string;
+  image?: string;
   description: string;
   architecturalFeatures: string[];
   departments: string[];
@@ -120,6 +120,6 @@ export interface TourStop {
   cameraTarget: [number, number, number];
   headline: string;
   description: string;
-  image: string;
+  image?: string;
   highlights: string[];
 }
