@@ -49,9 +49,9 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
   const windowMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: isNight ? '#fed7aa' : '#1e3a5f',
+        color: isNight ? '#fef3c7' : '#1e3a5f',
         emissive: isNight ? '#f59e0b' : '#0f172a',
-        emissiveIntensity: isNight ? 0.8 : 0.05,
+        emissiveIntensity: isNight ? 1.25 : 0.05,
         roughness: 0.15,
         metalness: 0.85,
       }),
@@ -230,6 +230,16 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
               <cylinderGeometry args={[0.4, 0.45, 5.2, 16]} />
             </mesh>
           ))}
+          {/* Night Illumination under entrance portico */}
+          {isNight && (
+            <pointLight
+              position={[0, 4.2, 3.5]}
+              intensity={22}
+              distance={24}
+              color="#fef08a"
+              decay={2}
+            />
+          )}
         </group>
 
         {/* Courtyard Landscaped Garden with Grass & Central Island */}

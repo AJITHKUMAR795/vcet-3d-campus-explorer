@@ -247,9 +247,9 @@
       "properties": {
         "id": "node-lblock-entry",
         "name": "VCET L-Block Entrance",
-        "localX": 58,
+        "localX": 48,
         "localY": 0,
-        "localZ": -15,
+        "localZ": 48,
         "buildingId": "vcet-l-block",
         "type": "waypoint"
       }
@@ -259,16 +259,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.675879,
-          11.323481
+          77.675576,
+          11.322576
         ]
       },
       "properties": {
         "id": "node-canteen-entry",
         "name": "VCET Canteen & Food Court",
-        "localX": 85,
+        "localX": 52,
         "localY": 0,
-        "localZ": -20,
+        "localZ": 80,
         "buildingId": "vcet-canteen",
         "type": "waypoint"
       }
@@ -278,16 +278,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.674825,
-          11.324159
+          77.674962,
+          11.324340
         ]
       },
       "properties": {
         "id": "node-north-spine-road",
         "name": "North Campus Access Road",
-        "localX": -30,
+        "localX": -15,
         "localY": 0,
-        "localZ": -95,
+        "localZ": -85,
         "buildingId": null,
         "type": "waypoint"
       }
@@ -297,16 +297,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          77.674825,
-          11.324566
+          77.674962,
+          11.324611
         ]
       },
       "properties": {
         "id": "node-girls-hostel",
         "name": "Girls Hostel Security Gate",
-        "localX": -30,
+        "localX": -15,
         "localY": 0,
-        "localZ": -140,
+        "localZ": -115,
         "buildingId": "vcet-girls-hostel",
         "type": "waypoint"
       }
@@ -663,10 +663,10 @@
         ]
       },
       "properties": {
-        "id": "edge-node-main-quadrangle-node-lblock-entry",
-        "from": "node-main-quadrangle",
+        "id": "edge-node-main-portico-node-lblock-entry",
+        "from": "node-main-portico",
         "to": "node-lblock-entry",
-        "lengthMeters": 59.9,
+        "lengthMeters": 48.0,
         "type": "walkway",
         "accessible": true
       }
@@ -677,12 +677,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            77.675631,
-            11.323436
+            77.67554,
+            11.32286
           ],
           [
-            77.675879,
-            11.323481
+            77.67557,
+            11.32257
           ]
         ]
       },
@@ -690,7 +690,7 @@
         "id": "edge-node-lblock-entry-node-canteen-entry",
         "from": "node-lblock-entry",
         "to": "node-canteen-entry",
-        "lengthMeters": 27.5,
+        "lengthMeters": 32.2,
         "type": "walkway",
         "accessible": true
       }

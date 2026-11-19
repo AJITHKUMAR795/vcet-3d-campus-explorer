@@ -1,62 +1,97 @@
 'use client';
 
 import React from 'react';
-import { Sky } from '@react-three/drei';
+import { Sky, Stars } from '@react-three/drei';
+import { SolarState } from '@/utils/solarTime';
 
 interface CampusLightingProps {
-  isNight: boolean;
+  solarState: SolarState;
 }
 
-export const CampusLighting: React.FC<CampusLightingProps> = ({ isNight }) => {
+export const CampusLighting: React.FC<CampusLightingProps> = ({ solarState }) => {
+  const isNight = solarState.isNight;
+
   return (
     <>
-      {/* Dynamic Sky */}
-      <Sky
-        distance={450000}
-        sunPosition={isNight ? [0, -10, -50] : [80, 100, 60]}
-        inclination={isNight ? 0.95 : 0.49}
-        azimuth={isNight ? 0.25 : 0.25}
-        turbidity={isNight ? 10 : 3}
-        rayleigh={isNight ? 0.2 : 0.7}
-        mieCoefficient={0.005}
-        mieDirectionalG={0.8}
-      />
+      {/* Dynamic Sky when sun is up or twilight */}
+      {!isNight && (
+        <Sky
+          distance={450000}
+          sunPosition={solarState.sunPosition}
+          turbidity={solarState.skyTurbidity}
+          rayleigh={solarState.skyRayleigh}
+          mieCoefficient={0.005}
+          mieDirectionalG={0.8}
+        />
+      )}
+
+      {/* Atmospheric Starfield during Erode Night */}
+      {isNight && (
+        <Stars
+          radius={300}
+          depth={80}
+          count={5000}
+          factor={6}
+          saturation={0}
+          fade
+          speed={0.8}
+        />
+      )}
 
       {/* Atmospheric Fog */}
       <fog
         attach="fog"
-        args={[isNight ? '#0b132b' : '#cce5ff', 80, 520]}
+        args={[
+          solarState.phase === 'night'
+            ? '#030712'
+            : solarState.phase === 'golden_hour'
+            ? '#7c2d12'
+            : solarState.phase === 'dusk' || solarState.phase === 'dawn'
+            ? '#1e293b'
+            : '#cce5ff',
+          90,
+          650,
+        ]}
       />
 
-      {/* Ambient Light */}
+      {/* Ambient Lighting */}
       <ambientLight
-        intensity={isNight ? 0.22 : 0.65}
-        color={isNight ? '#3b82f6' : '#ffffff'}
+        intensity={solarState.ambientIntensity}
+        color={solarState.ambientColor}
       />
 
-      {/* Main Directional Sun / Moonlight */}
+      {/* Main Directional Light: Sun during day/dusk, Moon at night */}
       <directionalLight
-        position={isNight ? [40, 70, 40] : [80, 110, 60]}
-        intensity={isNight ? 0.35 : 1.4}
-        color={isNight ? '#93c5fd' : '#fffbeb'}
+        position={isNight ? [100, 180, -60] : solarState.sunPosition}
+        intensity={isNight ? 0.45 : solarState.sunIntensity}
+        color={isNight ? '#bfdbfe' : solarState.sunColor}
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
         shadow-camera-near={10}
-        shadow-camera-far={400}
-        shadow-camera-left={-160}
-        shadow-camera-right={160}
+        shadow-camera-far={450}
+        shadow-camera-left={-180}
+        shadow-camera-right={180}
         shadow-camera-top={180}
         shadow-camera-bottom={-180}
         shadow-bias={-0.0005}
       />
 
-      {/* Secondary Fill Hemisphere Light */}
+      {/* Secondary Fill Moonlight at Night for architectural depth */}
+      {isNight && (
+        <directionalLight
+          position={[-120, 140, 80]}
+          intensity={0.2}
+          color="#93c5fd"
+        />
+      )}
+
+      {/* Fill Hemisphere Light */}
       <hemisphereLight
         args={[
           isNight ? '#1e293b' : '#e0f2fe',
-          isNight ? '#020617' : '#14532d',
-          isNight ? 0.25 : 0.5,
+          isNight ? '#030712' : '#14532d',
+          isNight ? 0.35 : 0.5,
         ]}
       />
     </>

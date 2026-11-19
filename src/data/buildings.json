@@ -236,7 +236,7 @@
     "alternateNames": ["Ladies Hostel", "Women's Residential Complex"],
     "category": "Residential",
     "status": "VERIFIED",
-    "position": [-30, 0, -140],
+    "position": [-15, 0, -115],
     "rotation": [0, 0, 0],
     "dimensions": {
       "outerWidth": 54,
@@ -406,7 +406,7 @@
     "alternateNames": ["L-Shape Academic Wing", "Management & PG Block"],
     "category": "Academic",
     "status": "VERIFIED",
-    "position": [58, 0, -15],
+    "position": [48, 0, 48],
     "rotation": [0, 0, 0],
     "dimensions": {
       "mainWingWidth": 52,
@@ -450,7 +450,7 @@
     "alternateNames": ["Campus Cafeteria", "Student Food Court"],
     "category": "Amenities",
     "status": "VERIFIED",
-    "position": [85, 0, -20],
+    "position": [52, 0, 80],
     "rotation": [0, 0, 0],
     "dimensions": {
       "outerWidth": 44,

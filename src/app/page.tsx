@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { Navbar } from '@/components/UI/Navbar';
 import { BuildingDrawer } from '@/components/BuildingInfo/BuildingDrawer';
@@ -8,10 +8,17 @@ import { NavigationModal } from '@/components/Navigation/NavigationModal';
 import { TourOverlay } from '@/components/OrientationTour/TourOverlay';
 import { FloatingControls } from '@/components/UI/FloatingControls';
 import { AboutModal } from '@/components/UI/AboutModal';
+import { LayoutEditorDrawer } from '@/components/UI/LayoutEditorDrawer';
+import { TimeController } from '@/components/UI/TimeController';
 import { Building, NavigationRoute } from '@/types/campus';
 import buildingsData from '@/data/buildings.json';
 import campusData from '@/data/campus.json';
 import tourData from '@/data/tour.json';
+import {
+  getCurrentErodeTimeDecimal,
+  calculateSolarState,
+  SolarState,
+} from '@/utils/solarTime';
 
 // Dynamically import Canvas to disable SSR for WebGL
 const CampusCanvas = dynamic(
@@ -26,7 +33,7 @@ const CampusCanvas = dynamic(
           Loading VCET 3D Campus Digital Twin...
         </div>
         <div className="text-xs text-slate-400 mt-1">
-          Initializing WebGL Scene & Building Footprints
+          Initializing Erode Solar Lighting & Building Footprints
         </div>
       </div>
     ),
@@ -34,22 +41,41 @@ const CampusCanvas = dynamic(
 );
 
 export default function Home() {
-  const buildings = buildingsData as Building[];
+  // Dynamic buildings state (editable in Studio Arrange Mode)
+  const [buildings, setBuildings] = useState<Building[]>(buildingsData as Building[]);
 
   const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null);
   const [hoveredBuildingId, setHoveredBuildingId] = useState<string | null>(null);
-  const [isNight, setIsNight] = useState<boolean>(false);
 
-  // Virtual Tour State
+  // Erode Solar & Day/Night State
+  const [isSyncWithErode, setIsSyncWithErode] = useState<boolean>(true);
+  const [currentTimeDecimal, setCurrentTimeDecimal] = useState<number>(() =>
+    getCurrentErodeTimeDecimal()
+  );
+
+  // Sync clock with live Erode wall-clock time every 30 seconds if enabled
+  useEffect(() => {
+    if (!isSyncWithErode) return;
+    const updateErodeTime = () => {
+      setCurrentTimeDecimal(getCurrentErodeTimeDecimal());
+    };
+    updateErodeTime();
+    const interval = setInterval(updateErodeTime, 10000); // Check every 10s
+    return () => clearInterval(interval);
+  }, [isSyncWithErode]);
+
+  const solarState: SolarState = useMemo(() => {
+    return calculateSolarState(currentTimeDecimal);
+  }, [currentTimeDecimal]);
+
+  // UI Modal States
+  const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
+  const [isTimeOpen, setIsTimeOpen] = useState<boolean>(false);
   const [isTouring, setIsTouring] = useState<boolean>(false);
   const [currentTourStopIndex, setCurrentTourStopIndex] = useState<number>(0);
-
-  // Navigation State
   const [isNavigating, setIsNavigating] = useState<boolean>(false);
   const [navigationDestId, setNavigationDestId] = useState<string | null>(null);
   const [activeRoute, setActiveRoute] = useState<NavigationRoute | null>(null);
-
-  // About Modal
   const [isAboutOpen, setIsAboutOpen] = useState<boolean>(false);
 
   // Camera Target Animation State
@@ -64,13 +90,12 @@ export default function Home() {
     return buildings.find((b) => b.id === selectedBuildingId) || null;
   }, [buildings, selectedBuildingId]);
 
-  // Handle building selection (from 3D scene click or search result)
+  // Handle building selection
   const handleSelectBuilding = useCallback(
     (id: string) => {
       setSelectedBuildingId(id);
       const b = buildings.find((item) => item.id === id);
       if (b) {
-        // Compute smart camera angle to frame the building
         const camY = Math.max(b.dimensions.height + 25, 30);
         const camZ = b.position[2] + Math.max(b.dimensions.outerLength / 2 + 45, 55);
         const camX = b.position[0] + 15;
@@ -84,6 +109,36 @@ export default function Home() {
     },
     [buildings]
   );
+
+  // Layout Studio Callbacks
+  const handleUpdateBuilding = useCallback((updatedBuilding: Building) => {
+    setBuildings((prev) =>
+      prev.map((b) => (b.id === updatedBuilding.id ? updatedBuilding : b))
+    );
+  }, []);
+
+  const handleSaveLayout = useCallback(async () => {
+    const res = await fetch('/api/save-layout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(buildings),
+    });
+    if (!res.ok) {
+      throw new Error('Failed to save layout to server');
+    }
+  }, [buildings]);
+
+  const handleResetLayout = useCallback(() => {
+    if (confirm('Reset all building positions to initial defaults?')) {
+      setBuildings(buildingsData as Building[]);
+    }
+  }, []);
+
+  // Time Scrubbing Callback
+  const handleTimeChange = useCallback((newDecimalHour: number) => {
+    setIsSyncWithErode(false); // Switch to manual control when scrubbing
+    setCurrentTimeDecimal(newDecimalHour);
+  }, []);
 
   // Camera Presets
   const handleSetCameraPreset = useCallback(
@@ -115,7 +170,6 @@ export default function Home() {
 
   const handleFocusRoute = useCallback((route: NavigationRoute) => {
     if (route.pathNodes.length > 0) {
-      // Find bounding center of route
       let minX = Infinity,
         maxX = -Infinity,
         minZ = Infinity,
@@ -206,32 +260,63 @@ export default function Home() {
         hoveredBuildingId={hoveredBuildingId}
         onSelectBuilding={handleSelectBuilding}
         onHoverBuilding={setHoveredBuildingId}
-        isNight={isNight}
+        solarState={solarState}
         cameraTargetState={cameraTargetState}
         activeRoute={activeRoute}
         isTouring={isTouring}
+        isEditorOpen={isEditorOpen}
       />
 
       {/* Top Navigation Bar */}
       <Navbar
         buildings={buildings}
+        solarState={solarState}
         onSelectBuilding={handleSelectBuilding}
         onOpenNavigation={handleOpenNavigation}
         onStartTour={handleStartTour}
         onOpenAbout={() => setIsAboutOpen(true)}
+        onToggleEditor={() => setIsEditorOpen((prev) => !prev)}
+        onToggleTime={() => setIsTimeOpen((prev) => !prev)}
+        isEditorOpen={isEditorOpen}
       />
 
-      {/* Building Information Drawer */}
-      <BuildingDrawer
-        building={selectedBuilding}
-        onClose={() => setSelectedBuildingId(null)}
-        onStartNavigation={(destId) => {
-          handleOpenNavigation(destId);
-        }}
-        onSelectNearby={handleSelectBuilding}
+      {/* Building Information Drawer (shown when NOT in editor mode) */}
+      {!isEditorOpen && (
+        <BuildingDrawer
+          building={selectedBuilding}
+          onClose={() => setSelectedBuildingId(null)}
+          onStartNavigation={(destId) => {
+            handleOpenNavigation(destId);
+          }}
+          onSelectNearby={handleSelectBuilding}
+        />
+      )}
+
+      {/* Campus Layout Studio (Arrange Mode) */}
+      {isEditorOpen && (
+        <LayoutEditorDrawer
+          buildings={buildings}
+          selectedBuildingId={selectedBuildingId}
+          onSelectBuilding={handleSelectBuilding}
+          onUpdateBuilding={handleUpdateBuilding}
+          onSaveLayout={handleSaveLayout}
+          onResetLayout={handleResetLayout}
+          onClose={() => setIsEditorOpen(false)}
+          onSetTopDownView={() => handleSetCameraPreset('topDown')}
+        />
+      )}
+
+      {/* Erode Solar & Day/Night Controller */}
+      <TimeController
+        solarState={solarState}
+        isSyncWithErode={isSyncWithErode}
+        onToggleSync={() => setIsSyncWithErode((prev) => !prev)}
+        onTimeChange={handleTimeChange}
+        isOpen={isTimeOpen}
+        onClose={() => setIsTimeOpen(false)}
       />
 
-      {/* Campus Walking Navigation Modal */}
+      {/* Walking Navigation Modal */}
       {isNavigating && (
         <NavigationModal
           buildings={buildings}
@@ -256,16 +341,18 @@ export default function Home() {
         />
       )}
 
-      {/* Floating Controls (Day/Night, Presets, Tour CTA) */}
+      {/* Floating Controls */}
       <FloatingControls
-        isNight={isNight}
-        onToggleNight={() => setIsNight((prev) => !prev)}
+        solarState={solarState}
+        onToggleTime={() => setIsTimeOpen((prev) => !prev)}
         onResetCamera={handleResetCamera}
         onSetCameraPreset={handleSetCameraPreset}
         onStartTour={handleStartTour}
         onToggleNavigation={() => setIsNavigating((prev) => !prev)}
+        onToggleEditor={() => setIsEditorOpen((prev) => !prev)}
         onOpenAbout={() => setIsAboutOpen(true)}
         isTouring={isTouring}
+        isEditorOpen={isEditorOpen}
       />
 
       {/* Institutional About / Attribution Modal */}

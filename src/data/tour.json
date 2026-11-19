@@ -113,10 +113,10 @@
     "title": "VCET L-Block & Canteen",
     "buildingId": "vcet-l-block",
     "headline": "Management Studies & Campus Food Court",
-    "cameraPosition": [75, 30, 30],
-    "cameraTarget": [70, 8, -18],
+    "cameraPosition": [50, 32, 115],
+    "cameraTarget": [50, 8, 60],
     "image": "/images/labeled-drone-map.png",
-    "description": "Located on the eastern sector of the campus. Houses the MBA smart seminar theaters, MCA computing laboratories, and the central VCET Canteen with multi-wing dining spaces for 350+ diners.",
+    "description": "Located on the south-eastern sector of the campus beside the Main Block. Houses the MBA smart seminar theaters, MCA computing laboratories, and the central VCET Canteen with multi-wing dining spaces for 350+ diners.",
     "highlights": [
       "MBA Smart Case Study Lecture Theaters & MCA Labs",
       "VCET Canteen & Food Court with fresh juice and bakery counters"
@@ -128,8 +128,8 @@
     "title": "VCET Girls Hostel",
     "buildingId": "vcet-girls-hostel",
     "headline": "Secure Quadrangle Women's Residence",
-    "cameraPosition": [-30, 35, -85],
-    "cameraTarget": [-30, 8, -140],
+    "cameraPosition": [-15, 35, -60],
+    "cameraTarget": [-15, 8, -115],
     "image": "/images/campus-overview.png",
     "description": "Located in the quiet northern residential enclave, connected by the campus spine road. A secure 4-story quadrangle enclosing an inner courtyard, housing 420+ female students with resident wardens, private dining mess, and round-the-clock CCTV surveillance.",
     "highlights": [
