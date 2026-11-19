@@ -83,7 +83,7 @@ export const CameraController: React.FC<CameraControllerProps> = ({
       minDistance={15}
       maxDistance={420}
       maxPolarAngle={Math.PI / 2 - 0.05} // Prevent camera going below ground
-      target={[15, 0, 10]}
+      target={[-20, 5, 0]}
     />
   );
 };

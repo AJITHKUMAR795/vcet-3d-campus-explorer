@@ -80,24 +80,45 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
           </button>
         </div>
 
-        {/* Building Graphic Card / Photo Placeholder */}
-        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-800 p-4 shadow-inner">
-          <div className="flex items-center justify-between mb-3 text-xs text-slate-400">
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-blue-400" />
-              GPS: {building.gps.latitude.toFixed(5)}° N, {building.gps.longitude.toFixed(5)}° E
-            </span>
-            <span>{building.dimensions.floors} Floors ({building.dimensions.height}m)</span>
-          </div>
-          <div className="h-32 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center justify-center text-center p-3">
-            <BuildingIcon className="w-10 h-10 text-blue-400/80 mb-2 animate-pulse" />
-            <div className="text-xs font-medium text-slate-300">
-              VCET 3D Campus Architectural Twin
+        {/* Building Photo / 3D Twin Preview */}
+        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-800 shadow-inner group">
+          {building.image ? (
+            <div className="relative h-44 w-full overflow-hidden bg-slate-950">
+              <img
+                src={building.image}
+                alt={building.name}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                onError={(e) => {
+                  // Fallback if image path fails
+                  (e.target as HTMLElement).style.display = 'none';
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
+              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-slate-200">
+                <span className="flex items-center gap-1 font-semibold text-white drop-shadow">
+                  <MapPin className="w-3.5 h-3.5 text-blue-400" />
+                  {building.dimensions.floors > 0
+                    ? `${building.dimensions.floors} Floors (${building.dimensions.height}m)`
+                    : 'Ground Level Facility'}
+                </span>
+                <span className="bg-slate-900/80 px-2 py-0.5 rounded-full border border-slate-700/60 font-mono text-[10px]">
+                  {building.dimensions.outerWidth}m × {building.dimensions.outerLength}m
+                </span>
+              </div>
             </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
-              Verified Footprint: {building.dimensions.outerWidth}m × {building.dimensions.outerLength}m
+          ) : (
+            <div className="p-4">
+              <div className="h-28 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center justify-center text-center p-3">
+                <BuildingIcon className="w-8 h-8 text-blue-400/80 mb-2 animate-pulse" />
+                <div className="text-xs font-medium text-slate-300">
+                  VCET 3D Campus Architectural Twin
+                </div>
+                <div className="text-[11px] text-slate-500 mt-0.5">
+                  Footprint: {building.dimensions.outerWidth}m × {building.dimensions.outerLength}m
+                </div>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Description */}

@@ -76,13 +76,38 @@ export const TourOverlay: React.FC<TourOverlayProps> = ({
       </div>
 
       {/* Tour Content */}
-      <div className="mt-3.5 space-y-2">
-        <div className="flex items-center justify-between">
-          <h4 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-blue-400" />
-            {currentStop.title}
-          </h4>
-        </div>
+      <div className="mt-3.5 space-y-2.5">
+        {currentStop.image && (
+          <div className="relative h-28 w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
+            <img
+              src={currentStop.image}
+              alt={currentStop.title}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                (e.target as HTMLElement).style.display = 'none';
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
+            <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-xs">
+              <span className="font-bold text-white drop-shadow flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-blue-400" />
+                {currentStop.title}
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-slate-900/80 text-[10px] text-amber-300 border border-amber-400/40">
+                Stop {currentStopIndex + 1}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {!currentStop.image && (
+          <div className="flex items-center justify-between">
+            <h4 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-blue-400" />
+              {currentStop.title}
+            </h4>
+          </div>
+        )}
 
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
           {currentStop.description}

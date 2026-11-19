@@ -1,8 +1,8 @@
 [
   {
-    "id": "vcet-square-block",
-    "name": "VCET Square Block",
-    "alternateNames": ["Main Academic Block", "Administrative Block", "Central Quadrangle"],
+    "id": "vcet-main-block",
+    "name": "VCET Main Block (Square Block)",
+    "alternateNames": ["Administrative & Academic Block", "Central Quadrangle"],
     "category": "Academic & Administrative",
     "status": "VERIFIED",
     "position": [0, 0, 0],
@@ -12,20 +12,21 @@
       "outerLength": 74,
       "courtyardWidth": 28,
       "courtyardLength": 34,
-      "height": 14,
-      "floors": 4
+      "height": 21,
+      "floors": 6
     },
     "gps": {
       "latitude": 11.323300,
       "longitude": 77.675100
     },
-    "image": "/images/square-block.jpg",
-    "description": "The iconic four-story quadrangle structure serving as the nucleus of academic and administrative operations at VCET. Encloses an expansive open-air central quadrangle with landscaped greenery. Houses executive offices, central library, and core engineering departments.",
+    "image": "/images/main-block.jpg",
+    "description": "The flagship 6-story architectural quadrangle and academic nucleus of VCET. Features a prominent white structural frame with warm terracotta/salmon vertical accent piers, light-blue standing-seam pitched roofs, a rooftop solar photovoltaic array, and an iconic white entrance portico bearing the institutional crest. Encloses an internal landscaped garden with curved pedestrian walkways and royal palms.",
     "architecturalFeatures": [
-      "Four-story perimeter quadrangle enclosing a central landscaped courtyard",
-      "Rooftop solar photovoltaic power generation array on West wing",
-      "Covered colonnaded pedestrian corridors along internal perimeter",
-      "Dual entry portals on South and North elevations"
+      "Six-story perimeter quadrangle enclosing a central landscaped open-air courtyard",
+      "Light-blue pitched roofs with standing seams and solar photovoltaic energy array",
+      "Signature terracotta/salmon vertical accent piers between window columns",
+      "Grand white entrance portico with structural columns and 'VELALAR' lettering",
+      "Interior colonnaded walkways and cross-ventilated corridors"
     ],
     "departments": [
       "Computer Science and Engineering (CSE)",
@@ -36,243 +37,206 @@
       "Artificial Intelligence & Machine Learning (AI&ML)",
       "Biomedical Engineering (BME)",
       "Medical Electronics",
-      "Department of Science and Humanities"
+      "Science and Humanities"
     ],
     "facilities": [
       "Principal's Secretariat & Administrative Chambers",
       "Office of the Controller of Examinations (Autonomous Cell)",
-      "Central Library & Digital Information Resource Hub",
-      "Central Computing Center & High-Performance Server Lab",
-      "IoT & Embedded Systems Incubation Center",
+      "Central Library & Digital Knowledge Resource Hub",
+      "High-Performance Computing Center & Server Room",
+      "IoT & Embedded Systems Innovation Lab",
       "Faculty Conference & Board Meeting Hall",
-      "Smart Interactive Classrooms (Floors 1-3)"
+      "Smart Interactive Digital Classrooms"
     ],
     "floors": [
       {
         "floor": "Ground Floor",
-        "description": "Principal Office, Administrative Wing, Accounts Section, Central Library, Examination Center, Main Reception."
+        "description": "Principal Secretariat, Main Reception, Administrative Offices, Accounts, Autonomous COE Cell, Central Library Entrance."
       },
       {
         "floor": "First Floor",
-        "description": "Department of Computer Science & Engineering, Advanced Software Labs, Department of Information Technology."
+        "description": "Department of Computer Science & Engineering (CSE), Software Engineering Labs, IT Department Staff Rooms."
       },
       {
         "floor": "Second Floor",
-        "description": "Department of Electronics & Communication Engineering, DSP & VLSI Labs, Embedded Systems Center."
+        "description": "Department of Electronics & Communication Engineering (ECE), VLSI Design Lab, DSP Simulation Center."
       },
       {
         "floor": "Third Floor",
-        "description": "AI & Data Science, AI & ML Wings, Electrical & Electronics Labs, Science & Humanities Classrooms."
+        "description": "Department of Electrical & Electronics Engineering (EEE), Power Electronics & Drives Lab, Control Systems."
+      },
+      {
+        "floor": "Fourth Floor",
+        "description": "AI & Data Science, AI & Machine Learning Wings, Deep Learning GPU Cluster, Biomedical Engineering Labs."
+      },
+      {
+        "floor": "Fifth Floor",
+        "description": "Department of Science and Humanities, Language Laboratory, Physics and Chemistry Research Laboratories."
       }
     ],
-    "nearbyLocations": ["vcet-workshops", "vcet-l-block", "vcet-auditorium", "vcet-sports-ground"],
-    "color": "#e2e8f0",
-    "roofColor": "#3b82f6"
+    "nearbyLocations": ["vcet-it-park", "vcet-sports-courts", "vcet-l-block", "vcet-main-gate"],
+    "color": "#f8fafc",
+    "roofColor": "#38bdf8"
   },
   {
-    "id": "vcet-l-block",
-    "name": "VCET L-Block",
-    "alternateNames": ["L-Shape Academic Wing", "Management & Core Engineering Block"],
+    "id": "vcet-it-park",
+    "name": "VCET IT Park",
+    "alternateNames": ["Information Technology Complex", "Innovation & Software Hub"],
     "category": "Academic",
     "status": "VERIFIED",
-    "position": [68, 0, 92],
+    "position": [-75, 0, 60],
     "rotation": [0, 0, 0],
     "dimensions": {
-      "mainWingWidth": 58,
-      "mainWingLength": 16,
-      "extWingWidth": 16,
-      "extWingLength": 36,
+      "outerWidth": 46,
+      "outerLength": 26,
+      "height": 17,
+      "floors": 5
+    },
+    "gps": {
+      "latitude": 11.322850,
+      "longitude": 77.674410
+    },
+    "image": "/images/campus-overview.png",
+    "description": "Modern 5-story state-of-the-art technological block situated along the campus front road adjacent to Gate 2. Purpose-built for computing innovations, industry collaboration cells, incubation startups, and specialized software development labs.",
+    "architecturalFeatures": [
+      "Contemporary 5-story rectilinear concrete frame architecture",
+      "Floor-to-ceiling tinted glass window ribbons with energy-efficient sun shading",
+      "Flat roof terrace designed for future solar panel expansion",
+      "Direct pedestrian connection to Gate 2 and campus shaded parking"
+    ],
+    "departments": [
+      "Department of Information Technology (Advanced Labs)",
+      "Industry Innovation & Incubation Cell",
+      "Software Development & Project Center"
+    ],
+    "facilities": [
+      "Cloud Computing & Full-Stack Development Center",
+      "Corporate Recruitment & Interview Suites",
+      "Start-up Incubation Workspace",
+      "High-Speed Fiber Optic Data Center"
+    ],
+    "floors": [
+      {
+        "floor": "Ground Floor",
+        "description": "Reception, Industry Incubation Center, Corporate Meeting Lounge."
+      },
+      {
+        "floor": "First to Fourth Floors",
+        "description": "Advanced Computing Laboratories, Project Development Hubs, Smart Seminar Theaters."
+      }
+    ],
+    "nearbyLocations": ["vcet-civil-mech-block", "vcet-gate-2", "vcet-sports-courts", "vcet-main-block"],
+    "color": "#cbd5e1",
+    "roofColor": "#475569"
+  },
+  {
+    "id": "vcet-civil-mech-block",
+    "name": "VCET Civil and Mechanical Block",
+    "alternateNames": ["Mechanical & Civil Academic Wing", "Core Engineering Block"],
+    "category": "Academic",
+    "status": "VERIFIED",
+    "position": [-85, 0, 5],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 56,
+      "outerLength": 16,
+      "height": 17,
+      "floors": 5
+    },
+    "gps": {
+      "latitude": 11.323350,
+      "longitude": 77.674320
+    },
+    "image": "/images/labeled-drone-map.png",
+    "description": "Dedicated 5-story multi-departmental block housing the Civil and Mechanical engineering branches. Prominently visible behind the IT Park, characterized by its distinctive dark terracotta/maroon upper facade and white lower levels.",
+    "architecturalFeatures": [
+      "Elongated 5-story structural block optimized for natural cross-ventilation",
+      "Deep terracotta/maroon finish on upper levels with contrast white spandrels",
+      "Heavy load-bearing floor slabs accommodating departmental equipment"
+    ],
+    "departments": [
+      "Department of Mechanical Engineering",
+      "Department of Civil Engineering"
+    ],
+    "facilities": [
+      "CAD/CAM Simulation & Modeling Center",
+      "Strength of Materials Laboratory",
+      "Fluid Mechanics and Machinery Lab",
+      "Surveying & Geotechnical Testing Center",
+      "Thermal Engineering Laboratory"
+    ],
+    "floors": [
+      {
+        "floor": "Ground Floor",
+        "description": "Heavy testing labs, concrete testing, hydraulic machines."
+      },
+      {
+        "floor": "First & Second Floors",
+        "description": "Department of Mechanical Engineering classrooms, CAD/CAM labs, faculty rooms."
+      },
+      {
+        "floor": "Third & Fourth Floors",
+        "description": "Department of Civil Engineering classrooms, GIS/Survey lab, seminar hall."
+      }
+    ],
+    "nearbyLocations": ["vcet-it-park", "vcet-mens-hostel", "vcet-sports-ground"],
+    "color": "#e2e8f0",
+    "roofColor": "#991b1b"
+  },
+  {
+    "id": "vcet-mens-hostel",
+    "name": "VCET Men's Hostel",
+    "alternateNames": ["Boys Hostel", "Men's Residential Block"],
+    "category": "Residential",
+    "status": "VERIFIED",
+    "position": [-110, 0, 5],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 52,
+      "outerLength": 15,
       "height": 14,
       "floors": 4
     },
     "gps": {
-      "latitude": 11.322470,
-      "longitude": 77.675723
+      "latitude": 11.323350,
+      "longitude": 77.674090
     },
-    "image": "/images/l-block.jpg",
-    "description": "Prominent multi-story academic block arranged in a distinct L-shaped architectural footprint. Directly accessible from the main campus avenue and adjacent to the VCET Canteen. Accommodates postgraduate programs, management studies, and core civil and mechanical engineering classrooms.",
+    "image": "/images/labeled-drone-map.png",
+    "description": "Dedicated 4-story on-campus residential facility accommodating male students. Situated on the western perimeter along the canal boundary, featuring well-furnished living rooms, dining mess, study halls, and 24/7 security oversight.",
     "architecturalFeatures": [
-      "Distinctive orthogonal L-shaped structure framing a south-facing entrance plaza",
-      "Wide sun-shaded balconies and cross-ventilated classroom facades",
-      "Direct pedestrian link to the VCET Canteen and central sports courts"
+      "Four-story elongated residential block with continuous sunshade balconies",
+      "Attached dining hall and steam cooking mess on ground floor",
+      "Rooftop solar water heating units and emergency power generator"
     ],
-    "departments": [
-      "Master of Business Administration (MBA)",
-      "Master of Computer Applications (MCA)",
-      "Department of Civil Engineering",
-      "Department of Mechanical Engineering (Academic Section)"
-    ],
+    "departments": [],
     "facilities": [
-      "MBA Smart Seminar & Case Study Hall",
-      "MCA Computing & Simulation Laboratory",
-      "CAD/CAM Structural Modeling Center",
-      "Departmental Faculty Rooms",
-      "Reverse Osmosis (RO) Drinking Water Treatment Hub"
+      "Furnished student quarters with cots, study desks, and wardrobes",
+      "Hostel Dining Hall with vegetarian and non-vegetarian mess",
+      "Resident Deputy Warden Office",
+      "Indoor games recreation room & TV lounge",
+      "High-speed campus Wi-Fi network"
     ],
     "floors": [
       {
         "floor": "Ground Floor",
-        "description": "Civil Engineering Laboratories, Survey Store, Faculty Chambers."
+        "description": "Warden Office, Reception, Dining Hall & Kitchen, Recreation Room."
       },
       {
-        "floor": "First Floor",
-        "description": "Department of Mechanical Engineering classrooms, Drawing Hall."
-      },
-      {
-        "floor": "Second Floor",
-        "description": "Department of Management Studies (MBA), Case Study Rooms."
-      },
-      {
-        "floor": "Third Floor",
-        "description": "Master of Computer Applications (MCA) labs and lecture halls."
+        "floor": "First to Third Floors",
+        "description": "Student living quarters, study rooms, common facilities."
       }
     ],
-    "nearbyLocations": ["vcet-canteen", "vcet-auditorium", "vcet-square-block", "vcet-parking"],
-    "color": "#f1f5f9",
-    "roofColor": "#475569"
-  },
-  {
-    "id": "vcet-canteen",
-    "name": "VCET Canteen & Food Court",
-    "alternateNames": ["Campus Cafeteria", "Student Food Court"],
-    "category": "Amenities",
-    "status": "VERIFIED",
-    "position": [45, 0, 118],
-    "rotation": [0, 0, 0],
-    "dimensions": {
-      "outerWidth": 46,
-      "outerLength": 22,
-      "height": 5.5,
-      "floors": 1
-    },
-    "gps": {
-      "latitude": 11.322235,
-      "longitude": 77.675512
-    },
-    "image": "/images/canteen.jpg",
-    "description": "The central culinary and dining facility for students, faculty, and campus visitors. Located just south of the L-Block along the primary entrance promenade. Offers breakfast, lunch, fresh fruit juices, hot beverages, and snacks in a spacious ventilated dining hall.",
-    "architecturalFeatures": [
-      "Wide span lightweight truss roof with thermal heat insulation",
-      "Dual dining wings (Student Common Dining and Staff Dining Wing)",
-      "Open outdoor veranda seating shaded by trees"
-    ],
-    "departments": [],
-    "facilities": [
-      "Student Dining Hall (Seating capacity: 350+)",
-      "Dedicated Faculty & Staff Dining Room",
-      "Fresh Juice & Beverage Bar",
-      "Modern Commercial Kitchen & Bakery",
-      "RO Purified Water Station"
-    ],
-    "floors": [
-      {
-        "floor": "Ground Level",
-        "description": "Dining halls, serving counters, express payment counter, kitchen."
-      }
-    ],
-    "nearbyLocations": ["vcet-l-block", "vcet-parking", "vcet-main-gate", "vcet-square-block"],
+    "nearbyLocations": ["vcet-civil-mech-block", "vcet-sports-ground"],
     "color": "#fed7aa",
-    "roofColor": "#ea580c"
-  },
-  {
-    "id": "vcet-workshops",
-    "name": "Mechanical & Civil Engineering Workshops",
-    "alternateNames": ["Central Workshops", "Engineering Labs Complex"],
-    "category": "Laboratories",
-    "status": "VERIFIED",
-    "position": [-4, 0, -62],
-    "rotation": [0, 0, 0],
-    "dimensions": {
-      "outerWidth": 44,
-      "outerLength": 38,
-      "height": 7,
-      "floors": 1
-    },
-    "gps": {
-      "latitude": 11.323860,
-      "longitude": 77.675063
-    },
-    "image": "/images/workshops.jpg",
-    "description": "Twin industrial lab sheds located directly to the north of the Square Block. Features high-clearance arched/barrel roofing with natural north-light ventilation. Houses heavy machinery, industrial test rigs, and foundational engineering experimental setups.",
-    "architecturalFeatures": [
-      "Vaulted industrial arched roofs designed for thermal release",
-      "Heavy load-bearing reinforced concrete flooring for heavy machinery",
-      "High bay gantry crane provisions and 3-phase industrial power grid"
-    ],
-    "departments": [
-      "Mechanical Engineering",
-      "Civil Engineering"
-    ],
-    "facilities": [
-      "Machine Shop with Precision Lathes, Shapers & Milling Machines",
-      "Thermal Engineering & IC Engines Testing Laboratory",
-      "Fluid Mechanics & Hydraulic Machinery Lab",
-      "Foundry, Welding & Sheet Metal Work Center",
-      "Strength of Materials & Concrete Testing Laboratory"
-    ],
-    "floors": [
-      {
-        "floor": "Ground Floor",
-        "description": "Heavy machinery bays, machine tool testing beds, welding booths."
-      }
-    ],
-    "nearbyLocations": ["vcet-square-block", "vcet-girls-hostel", "vcet-sports-ground"],
-    "color": "#cbd5e1",
-    "roofColor": "#64748b"
-  },
-  {
-    "id": "vcet-auditorium",
-    "name": "VCET Auditorium & Seminar Complex",
-    "alternateNames": ["Kasthurba Auditorium", "Main Conference Hall"],
-    "category": "Events & Cultural",
-    "status": "VERIFIED",
-    "position": [64, 0, 40],
-    "rotation": [0, 0, 0],
-    "dimensions": {
-      "outerWidth": 48,
-      "outerLength": 26,
-      "height": 9,
-      "floors": 2
-    },
-    "gps": {
-      "latitude": 11.322938,
-      "longitude": 77.675686
-    },
-    "image": "/images/auditorium.jpg",
-    "description": "The premier cultural and ceremonial venue of VCET. Hosts annual graduation ceremonies, national technical symposiums (including Yugantra), industry conferences, and cultural celebrations. Equipped with acoustic paneling and advanced stage lighting.",
-    "architecturalFeatures": [
-      "Acoustically isolated auditorium hall seating 1,200 attendees",
-      "Elevated performance stage with motorized projection screen",
-      "Adjoining VIP green rooms and audio-visual control booth"
-    ],
-    "departments": [],
-    "facilities": [
-      "1,200-seat Main Hall with stepped viewing sightlines",
-      "Digital High-Definition Projector & Dolby Surround Audio",
-      "Central Air Conditioning System",
-      "VIP Reception Lounge & Dignitary Waiting Suite"
-    ],
-    "floors": [
-      {
-        "floor": "Ground Floor",
-        "description": "Main auditorium seating, main stage, VIP lounge, green rooms."
-      },
-      {
-        "floor": "First Floor Balcony",
-        "description": "Balcony tiered seating and audio-visual projection booth."
-      }
-    ],
-    "nearbyLocations": ["vcet-sports-courts", "vcet-square-block", "vcet-l-block"],
-    "color": "#e2e8f0",
-    "roofColor": "#1e293b"
+    "roofColor": "#475569"
   },
   {
     "id": "vcet-girls-hostel",
     "name": "VCET Girls Hostel",
-    "alternateNames": ["Ladies Hostel", "Women's Residential Block"],
+    "alternateNames": ["Ladies Hostel", "Women's Residential Complex"],
     "category": "Residential",
     "status": "VERIFIED",
-    "position": [12, 0, -145],
+    "position": [-30, 0, -140],
     "rotation": [0, 0, 0],
     "dimensions": {
       "outerWidth": 54,
@@ -283,86 +247,128 @@
       "floors": 4
     },
     "gps": {
-      "latitude": 11.324610,
-      "longitude": 77.675210
+      "latitude": 11.324560,
+      "longitude": 77.674820
     },
-    "image": "/images/girls-hostel.jpg",
-    "description": "Secure, comprehensive residential complex providing a safe 'home away from home' for over 420 female students. Geographically situated at the northern sector of the campus, accessed by the dedicated campus spine road. Features an enclosed courtyard, attached dining hall, and round-the-clock security.",
+    "image": "/images/campus-overview.png",
+    "description": "High-security multi-story residential complex for 420+ female students. Situated in the serene northern campus sector, accessed via the internal road passing the central playground. Encloses a peaceful private courtyard, attached dining mess, and solar water heating.",
     "architecturalFeatures": [
-      "Enclosed security-controlled quadrangle courtyard architecture",
-      "Dedicated eastern wing housing the resident mess and kitchen",
-      "Rooftop solar water heating system and backup power generators",
-      "Protected security checkpoint and visitor greeting parlor at entrance"
+      "Enclosed quadrangle courtyard architecture ensuring total security and privacy",
+      "Attached eastern dining wing with commercial steam kitchen",
+      "Gated security booth with CCTV coverage and biometric attendance system",
+      "Solar thermal water heating systems on rooftop"
     ],
     "departments": [],
     "facilities": [
-      "Spacious Furnished Rooms (Cot, Study Desk, Cupboards)",
-      "Hostel Dining Hall with Hygienic Steam Cooking Mess",
-      "Resident Deputy Warden Quarters & Medical Room",
-      "24/7 CCTV Campus Surveillance & Security Desk",
-      "High-Speed Wi-Fi & Study Rooms",
-      "Indoor Games, Reading Room & Recreation Lounge"
+      "Furnished rooms with study desks and wardrobes",
+      "Hygienic Resident Mess and Dining Hall",
+      "24/7 CCTV surveillance & Resident Warden Office",
+      "Medical first-aid clinic room",
+      "Recreation room, reading room, and Wi-Fi"
     ],
     "floors": [
       {
         "floor": "Ground Floor",
-        "description": "Warden Office, Security Desk, Visitor Parlor, Mess & Dining Hall, Medical First Aid Unit."
+        "description": "Warden Office, Security Parlor, Dining Mess & Kitchen, Clinic."
       },
       {
         "floor": "First to Third Floors",
-        "description": "Student living quarters, study halls, common washroom complexes, recreation rooms."
+        "description": "Student rooms, study lounges, indoor recreation."
       }
     ],
-    "nearbyLocations": ["vcet-workshops", "vcet-square-block"],
+    "nearbyLocations": ["vcet-sports-ground", "vcet-indoor-games", "vcet-main-block"],
     "color": "#fef3c7",
     "roofColor": "#b45309"
   },
   {
-    "id": "vcet-sports-ground",
-    "name": "VCET Sports Ground & Athletic Field",
-    "alternateNames": ["College Playground", "Athletic Track"],
+    "id": "vcet-indoor-games",
+    "name": "VCET Indoor Games & Gym Complex",
+    "alternateNames": ["Sports Complex", "Indoor Arena"],
     "category": "Sports",
     "status": "VERIFIED",
-    "position": [-85, 0, -20],
+    "position": [-75, 0, -75],
     "rotation": [0, 0, 0],
     "dimensions": {
-      "outerWidth": 110,
-      "outerLength": 75,
-      "height": 0.2,
-      "floors": 0
+      "outerWidth": 38,
+      "outerLength": 18,
+      "height": 7,
+      "floors": 1
     },
     "gps": {
-      "latitude": 11.323480,
-      "longitude": 77.674320
+      "latitude": 11.323980,
+      "longitude": 77.674410
     },
-    "image": "/images/sports-ground.jpg",
-    "description": "Sprawling multi-acre natural turf sports arena located on the western boundary of the campus. Utilized for annual sports meets, inter-collegiate tournaments, and regular student physical education activities.",
+    "image": "/images/labeled-drone-map.png",
+    "description": "Modern covered sports complex located at the northern edge of the athletic playground. Equipped with tournament-grade indoor table tennis, badminton, carrom, chess tables, and a fully equipped student fitness gymnasium.",
     "architecturalFeatures": [
-      "Standard 200m athletic running track perimeter",
-      "Full-sized cricket pitch and football field",
-      "Peripheral shade trees and player dugouts"
+      "High-clearance insulated steel portal frame building",
+      "Shock-absorbent wooden sports flooring",
+      "High-output LED sports arena illumination"
     ],
     "departments": [
       "Department of Physical Education"
     ],
     "facilities": [
-      "Football & Cricket Match Pitch",
-      "Athletic Running Track",
-      "Volleyball and Kabaddi Courts",
-      "Sports Equipment Room"
+      "Modern Fitness Gym with cardio and weight machines",
+      "Indoor Badminton Courts",
+      "Table Tennis Arena (4 tables)",
+      "Chess and Carrom Sports Room"
+    ],
+    "floors": [
+      {
+        "floor": "Ground Floor",
+        "description": "Fitness gym, badminton courts, table tennis zone, sports storage."
+      }
+    ],
+    "nearbyLocations": ["vcet-sports-ground", "vcet-girls-hostel", "vcet-civil-mech-block"],
+    "color": "#cbd5e1",
+    "roofColor": "#15803d"
+  },
+  {
+    "id": "vcet-sports-ground",
+    "name": "VCET Play Ground & Athletic Field",
+    "alternateNames": ["College Playground", "Athletic Field"],
+    "category": "Sports",
+    "status": "VERIFIED",
+    "position": [-75, 0, -35],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 90,
+      "outerLength": 65,
+      "height": 0.2,
+      "floors": 0
+    },
+    "gps": {
+      "latitude": 11.323620,
+      "longitude": 77.674410
+    },
+    "image": "/images/labeled-drone-map.png",
+    "description": "The expansive multi-acre central open playground prominently featured in the drone video. Used for annual sports meets, track and field championships, cricket tournaments, football matches, and student institutional assemblies.",
+    "architecturalFeatures": [
+      "Natural red-clay athletics surface with 200m running track perimeter",
+      "Full cricket pitch and football match field",
+      "Perimeter tree line and college bus staging area"
+    ],
+    "departments": [
+      "Department of Physical Education"
+    ],
+    "facilities": [
+      "Football & Cricket grounds",
+      "200m running track",
+      "Volleyball and Kabaddi arenas"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-square-block", "vcet-workshops"],
-    "color": "#86efac",
-    "roofColor": "#22c55e"
+    "nearbyLocations": ["vcet-sports-courts", "vcet-indoor-games", "vcet-civil-mech-block"],
+    "color": "#b45309",
+    "roofColor": "#ea580c"
   },
   {
     "id": "vcet-sports-courts",
-    "name": "Outdoor Basketball & Badminton Courts",
+    "name": "Basketball Ground & Synthetic Courts",
     "alternateNames": ["Basketball Arena", "Outdoor Courts"],
     "category": "Sports",
     "status": "VERIFIED",
-    "position": [68, 0, 5],
+    "position": [-45, 0, 15],
     "rotation": [0, 0, 0],
     "dimensions": {
       "outerWidth": 32,
@@ -371,36 +377,152 @@
       "floors": 0
     },
     "gps": {
-      "latitude": 11.323255,
-      "longitude": 77.675723
+      "latitude": 11.323170,
+      "longitude": 77.674690
     },
-    "image": "/images/sports-court.jpg",
-    "description": "Modern outdoor sports facility featuring synthetic surfaced basketball court with regulation acrylic backboards and badminton courts, equipped with high-mast LED floodlights for evening games.",
+    "image": "/images/main-block-drone.png",
+    "description": "Regulation synthetic acrylic outdoor basketball and volleyball courts located directly between the Main Block and the Playground. Equipped with high-visibility line markings, professional acrylic backboards, and floodlights.",
     "architecturalFeatures": [
-      "Synthetic shock-absorbent sport coating with international line markings",
-      "Perimeter chain-link ball security fencing",
-      "Quad high-mast floodlight towers for evening matches"
+      "Regulation acrylic multi-layer court surface in signature blue and terracotta",
+      "Heavy-duty steel basketball hoop stanchions with shatterproof acrylic boards",
+      "High-mast LED floodlights for evening games"
     ],
     "departments": [
       "Department of Physical Education"
     ],
     "facilities": [
       "Regulation Basketball Court",
-      "Outdoor Badminton Courts",
-      "Spectator Seating Benches"
+      "Volleyball Arena",
+      "Spectator Benches"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-auditorium", "vcet-square-block", "vcet-l-block"],
-    "color": "#fdba74",
-    "roofColor": "#f97316"
+    "nearbyLocations": ["vcet-main-block", "vcet-sports-ground", "vcet-it-park"],
+    "color": "#0284c7",
+    "roofColor": "#ea580c"
+  },
+  {
+    "id": "vcet-l-block",
+    "name": "VCET L-Block",
+    "alternateNames": ["L-Shape Academic Wing", "Management & PG Block"],
+    "category": "Academic",
+    "status": "VERIFIED",
+    "position": [58, 0, -15],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "mainWingWidth": 52,
+      "mainWingLength": 16,
+      "extWingWidth": 16,
+      "extWingLength": 32,
+      "height": 14,
+      "floors": 4
+    },
+    "gps": {
+      "latitude": 11.323440,
+      "longitude": 77.675630
+    },
+    "image": "/images/labeled-drone-map.png",
+    "description": "Multi-story academic block arranged in an orthogonal L-shape on the eastern side of the campus. Accommodates postgraduate programs (MBA, MCA) and specialized laboratories, adjacent to the VCET Canteen.",
+    "architecturalFeatures": [
+      "Orthogonal L-shaped footprint with sun-shaded balconies",
+      "Direct covered walkway connecting to the Canteen and Auditorium"
+    ],
+    "departments": [
+      "Master of Business Administration (MBA)",
+      "Master of Computer Applications (MCA)"
+    ],
+    "facilities": [
+      "MBA Smart Seminar & Case Study Hall",
+      "MCA Computing Laboratory",
+      "Reverse Osmosis (RO) Drinking Water Plant"
+    ],
+    "floors": [
+      { "floor": "Ground Floor", "description": "Lecture Halls, Faculty Rooms, RO Treatment Hub." },
+      { "floor": "First Floor", "description": "MBA Seminar Halls, Case Study Discussion Rooms." },
+      { "floor": "Second & Third Floors", "description": "MCA Advanced Computer Centers and Classrooms." }
+    ],
+    "nearbyLocations": ["vcet-canteen", "vcet-main-block"],
+    "color": "#f1f5f9",
+    "roofColor": "#475569"
+  },
+  {
+    "id": "vcet-canteen",
+    "name": "VCET Canteen & Food Court",
+    "alternateNames": ["Campus Cafeteria", "Student Food Court"],
+    "category": "Amenities",
+    "status": "VERIFIED",
+    "position": [85, 0, -20],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 44,
+      "outerLength": 22,
+      "height": 5.5,
+      "floors": 1
+    },
+    "gps": {
+      "latitude": 11.323480,
+      "longitude": 77.675880
+    },
+    "image": "/images/labeled-drone-map.png",
+    "description": "The primary campus food court and dining hall providing breakfast, lunch, fresh fruit juices, and refreshments for students, faculty, and visitors. Features large ventilated dining spaces and outdoor veranda seating.",
+    "architecturalFeatures": [
+      "Lightweight pitched metal roof with heat insulation",
+      "Separate student and faculty dining wings (350+ seating)"
+    ],
+    "departments": [],
+    "facilities": [
+      "Student Dining Hall",
+      "Faculty Dining Wing",
+      "Fresh Juice & Snack Counter",
+      "Commercial Hygienic Kitchen"
+    ],
+    "floors": [
+      { "floor": "Ground Level", "description": "Serving counters, dining halls, kitchen, juice bar." }
+    ],
+    "nearbyLocations": ["vcet-l-block", "vcet-main-block"],
+    "color": "#fed7aa",
+    "roofColor": "#ea580c"
+  },
+  {
+    "id": "vcet-gate-2",
+    "name": "VCET Entrance Gate 2 & Shaded Parking",
+    "alternateNames": ["Gate 2 Entrance", "West Portal"],
+    "category": "Infrastructure",
+    "status": "VERIFIED",
+    "position": [-55, 0, 88],
+    "rotation": [0, 0, 0],
+    "dimensions": {
+      "outerWidth": 40,
+      "outerLength": 18,
+      "height": 6,
+      "floors": 1
+    },
+    "gps": {
+      "latitude": 11.322510,
+      "longitude": 77.674600
+    },
+    "image": "/images/labeled-drone-map.png",
+    "description": "Secondary highway entrance and vehicular security gateway explicitly labeled in the reference drone footage. Accommodates student and faculty two-wheelers with protective cantilever metal roof shades.",
+    "architecturalFeatures": [
+      "Dual-lane entry/exit with security booth and boom barriers",
+      "Blue cantilever metal parking sheds for 200+ bikes and cars"
+    ],
+    "departments": [],
+    "facilities": [
+      "Security Checkpoint 2",
+      "Shaded Vehicle Parking Bays"
+    ],
+    "floors": [],
+    "nearbyLocations": ["vcet-it-park", "vcet-main-gate"],
+    "color": "#e2e8f0",
+    "roofColor": "#0284c7"
   },
   {
     "id": "vcet-main-gate",
-    "name": "VCET Main Entrance & Security Gate",
-    "alternateNames": ["Campus Portal", "South Entrance Arch"],
+    "name": "VCET Main Entrance (Gate 1)",
+    "alternateNames": ["Main Campus Portal", "Front Entrance Arch"],
     "category": "Infrastructure",
     "status": "VERIFIED",
-    "position": [40, 0, 165],
+    "position": [25, 0, 88],
     "rotation": [0, 0, 0],
     "dimensions": {
       "outerWidth": 26,
@@ -409,61 +531,23 @@
       "floors": 1
     },
     "gps": {
-      "latitude": 11.321810,
-      "longitude": 77.675466
+      "latitude": 11.322510,
+      "longitude": 77.675330
     },
-    "image": "/images/main-gate.jpg",
-    "description": "The grand southern ceremonial entryway and security checkpoint of VCET from Maruthi Nagar, Thindal. Features institutional signage, automated boom barriers, and dedicated pedestrian turnstiles.",
+    "image": "/images/main-block.jpg",
+    "description": "The grand ceremonial primary entrance to VCET from the main road. Direct avenue connection lined with palm trees leading to the Main Block entrance portico.",
     "architecturalFeatures": [
-      "Reinforced entrance portal arch with official college crest and lettering",
-      "Dual lane entry/exit with security boom barriers",
-      "Weather-protected security kiosk with visitor pass issuance terminal"
+      "Ceremonial arch with official college lettering and emblem",
+      "Security gatehouse and visitor sign-in terminal"
     ],
     "departments": [],
     "facilities": [
-      "Campus Security & Surveillance Post",
-      "Visitor Sign-In & ID Verification Desk",
-      "Campus Information Map Directory"
+      "Main Campus Security Post",
+      "Visitor Sign-In Desk"
     ],
     "floors": [],
-    "nearbyLocations": ["vcet-parking", "vcet-canteen", "vcet-l-block"],
-    "color": "#e2e8f0",
+    "nearbyLocations": ["vcet-main-block", "vcet-gate-2"],
+    "color": "#f8fafc",
     "roofColor": "#0a2540"
-  },
-  {
-    "id": "vcet-parking",
-    "name": "Campus Parking Zone",
-    "alternateNames": ["Vehicle Parking", "Two-Wheeler & Car Bays"],
-    "category": "Infrastructure",
-    "status": "VERIFIED",
-    "position": [-10, 0, 135],
-    "rotation": [0, 0, 0],
-    "dimensions": {
-      "outerWidth": 50,
-      "outerLength": 30,
-      "height": 3.5,
-      "floors": 1
-    },
-    "gps": {
-      "latitude": 11.322080,
-      "longitude": 77.675008
-    },
-    "image": "/images/parking.jpg",
-    "description": "Designated vehicular parking facility providing shaded spaces for faculty automobiles, student two-wheelers, and college transport buses.",
-    "architecturalFeatures": [
-      "Galvanized steel cantilever roof sheds providing sun protection",
-      "Asphalt paved surface with clear lane markings",
-      "Direct pedestrian connection to Square Block and Canteen"
-    ],
-    "departments": [],
-    "facilities": [
-      "Staff Car Parking Bays (30+ cars)",
-      "Student Two-Wheeler Shed (300+ bikes)",
-      "College Bus Staging Area"
-    ],
-    "floors": [],
-    "nearbyLocations": ["vcet-main-gate", "vcet-canteen", "vcet-square-block"],
-    "color": "#94a3b8",
-    "roofColor": "#475569"
   }
 ]

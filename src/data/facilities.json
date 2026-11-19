@@ -1,10 +1,10 @@
 [
   {
     "id": "fac-admin-office",
-    "name": "Principal's Office & Administration",
+    "name": "Principal's Office & Executive Administration",
     "category": "Administration",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
     "floor": "Ground Floor",
     "keywords": ["principal", "admin", "office", "registrar", "accounts", "admission", "reception", "director"]
   },
@@ -12,82 +12,145 @@
     "id": "fac-exam-cell",
     "name": "Controller of Examinations (Autonomous Cell)",
     "category": "Administration",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
     "floor": "Ground Floor",
     "keywords": ["coe", "exam", "examination", "results", "marks", "grade", "controller", "hall ticket"]
   },
   {
     "id": "fac-central-library",
-    "name": "Central Library & Digital Resource Hub",
+    "name": "Central Library & Digital Knowledge Resource Hub",
     "category": "Library",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "Ground Floor (South Wing)",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "Ground Floor",
     "keywords": ["library", "books", "reading", "digital library", "journals", "research", "study hall"]
   },
   {
     "id": "fac-dept-cse",
     "name": "Department of Computer Science & Engineering (CSE)",
     "category": "Department",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "First Floor (West Wing)",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "First Floor",
     "keywords": ["cse", "computer science", "programming", "software", "coding", "computing"]
   },
   {
     "id": "fac-dept-it",
     "name": "Department of Information Technology (IT)",
     "category": "Department",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "First Floor (North Wing)",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "First Floor",
     "keywords": ["it", "information technology", "cloud", "networking", "web development"]
+  },
+  {
+    "id": "fac-it-park",
+    "name": "VCET IT Park & Innovation Center",
+    "category": "Department",
+    "buildingId": "vcet-it-park",
+    "buildingName": "VCET IT Park",
+    "floor": "All Floors (Floors 1-5)",
+    "keywords": ["it park", "software hub", "incubation", "cloud center", "startup", "recruitment", "interview"]
   },
   {
     "id": "fac-dept-ece",
     "name": "Department of Electronics & Communication Engineering (ECE)",
     "category": "Department",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "Second Floor (East Wing)",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "Second Floor",
     "keywords": ["ece", "electronics", "communication", "vlsi", "embedded", "circuits", "signal"]
   },
   {
     "id": "fac-dept-eee",
     "name": "Department of Electrical & Electronics Engineering (EEE)",
     "category": "Department",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "Second Floor (North Wing)",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "Third Floor",
     "keywords": ["eee", "electrical", "power systems", "circuits", "machines", "control systems"]
   },
   {
     "id": "fac-dept-aids",
     "name": "Department of Artificial Intelligence & Data Science (AI&DS)",
     "category": "Department",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "Third Floor (South Wing)",
-    "keywords": ["ai", "data science", "aids", "machine learning", "analytics", "deep learning", "big data"]
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "Fourth Floor",
+    "keywords": ["ai", "data science", "aids", "machine learning", "analytics", "deep learning", "big data", "gpu"]
   },
   {
     "id": "fac-dept-aiml",
     "name": "Department of Artificial Intelligence & Machine Learning (AI&ML)",
     "category": "Department",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "Third Floor (South Wing)",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "Fourth Floor",
     "keywords": ["aiml", "artificial intelligence", "machine learning", "neural networks", "robotics"]
   },
   {
     "id": "fac-dept-bme",
     "name": "Department of Biomedical Engineering (BME)",
     "category": "Department",
-    "buildingId": "vcet-square-block",
-    "buildingName": "VCET Square Block",
-    "floor": "Third Floor (East Wing)",
+    "buildingId": "vcet-main-block",
+    "buildingName": "VCET Main Block (Square Block)",
+    "floor": "Fourth Floor",
     "keywords": ["bme", "biomedical", "medical devices", "bio instrumentation", "healthcare"]
+  },
+  {
+    "id": "fac-dept-civil-mech",
+    "name": "Civil and Mechanical Engineering Block",
+    "category": "Department",
+    "buildingId": "vcet-civil-mech-block",
+    "buildingName": "VCET Civil and Mechanical Block",
+    "floor": "Ground to 4th Floor",
+    "keywords": ["civil", "mech", "mechanical", "civil engineering", "mechanical engineering", "cad", "cam", "survey"]
+  },
+  {
+    "id": "fac-mens-hostel",
+    "name": "VCET Men's Hostel & Dining Mess",
+    "category": "Residential",
+    "buildingId": "vcet-mens-hostel",
+    "buildingName": "VCET Men's Hostel",
+    "floor": "All Floors",
+    "keywords": ["mens hostel", "men hostel", "boys hostel", "hostel", "mess", "dining", "boys residence", "warden"]
+  },
+  {
+    "id": "fac-girls-hostel",
+    "name": "VCET Girls Hostel & Dining Mess",
+    "category": "Residential",
+    "buildingId": "vcet-girls-hostel",
+    "buildingName": "VCET Girls Hostel",
+    "floor": "All Floors",
+    "keywords": ["girls hostel", "ladies hostel", "women hostel", "women residence", "mess", "dining", "warden"]
+  },
+  {
+    "id": "fac-indoor-games",
+    "name": "VCET Indoor Games Complex & Gymnasium",
+    "category": "Sports",
+    "buildingId": "vcet-indoor-games",
+    "buildingName": "VCET Indoor Games & Gym Complex",
+    "floor": "Ground Floor",
+    "keywords": ["indoor games", "gym", "gymnasium", "badminton", "table tennis", "tt", "carrom", "chess", "fitness"]
+  },
+  {
+    "id": "fac-sports-ground",
+    "name": "VCET Play Ground & Athletic Track",
+    "category": "Sports",
+    "buildingId": "vcet-sports-ground",
+    "buildingName": "VCET Play Ground & Athletic Field",
+    "floor": "Outdoor",
+    "keywords": ["play ground", "playground", "sports", "cricket", "football", "track", "running", "athletics"]
+  },
+  {
+    "id": "fac-courts-bb",
+    "name": "Basketball Ground (Synthetic Floodlit Arena)",
+    "category": "Sports",
+    "buildingId": "vcet-sports-courts",
+    "buildingName": "Basketball Ground & Synthetic Courts",
+    "floor": "Outdoor",
+    "keywords": ["basketball", "basketball ground", "court", "floodlights", "outdoor games", "volleyball"]
   },
   {
     "id": "fac-dept-mba",
@@ -95,8 +158,8 @@
     "category": "Department",
     "buildingId": "vcet-l-block",
     "buildingName": "VCET L-Block",
-    "floor": "Second Floor",
-    "keywords": ["mba", "management", "business", "finance", "marketing", "hr", "case study"]
+    "floor": "First Floor",
+    "keywords": ["mba", "management", "business", "finance", "marketing", "hr"]
   },
   {
     "id": "fac-dept-mca",
@@ -104,26 +167,8 @@
     "category": "Department",
     "buildingId": "vcet-l-block",
     "buildingName": "VCET L-Block",
-    "floor": "Third Floor",
-    "keywords": ["mca", "master of computer applications", "software development", "database"]
-  },
-  {
-    "id": "fac-dept-civil",
-    "name": "Department of Civil Engineering",
-    "category": "Department",
-    "buildingId": "vcet-l-block",
-    "buildingName": "VCET L-Block",
-    "floor": "Ground Floor",
-    "keywords": ["civil", "construction", "structures", "surveying", "geotechnical", "cad"]
-  },
-  {
-    "id": "fac-dept-mech",
-    "name": "Department of Mechanical Engineering",
-    "category": "Department",
-    "buildingId": "vcet-l-block",
-    "buildingName": "VCET L-Block",
-    "floor": "First Floor",
-    "keywords": ["mech", "mechanical", "thermodynamics", "manufacturing", "design", "cad"]
+    "floor": "Second & Third Floor",
+    "keywords": ["mca", "master of computer applications", "software", "database"]
   },
   {
     "id": "fac-canteen-dining",
@@ -135,84 +180,21 @@
     "keywords": ["canteen", "cafeteria", "food", "lunch", "breakfast", "coffee", "juice", "tea", "snacks", "meals"]
   },
   {
-    "id": "fac-workshop-machine",
-    "name": "Machine Shop & Precision Tool Laboratory",
-    "category": "Laboratories",
-    "buildingId": "vcet-workshops",
-    "buildingName": "Mechanical & Civil Engineering Workshops",
-    "floor": "Ground Floor",
-    "keywords": ["machine shop", "lathe", "milling", "shaper", "workshop", "tools", "machining"]
-  },
-  {
-    "id": "fac-workshop-thermal",
-    "name": "Thermal Engineering & IC Engines Lab",
-    "category": "Laboratories",
-    "buildingId": "vcet-workshops",
-    "buildingName": "Mechanical & Civil Engineering Workshops",
-    "floor": "Ground Floor",
-    "keywords": ["thermal", "ic engine", "heat transfer", "refrigeration", "diesel engine", "petrol engine"]
-  },
-  {
-    "id": "fac-workshop-fluid",
-    "name": "Fluid Mechanics & Hydraulic Machinery Lab",
-    "category": "Laboratories",
-    "buildingId": "vcet-workshops",
-    "buildingName": "Mechanical & Civil Engineering Workshops",
-    "floor": "Ground Floor",
-    "keywords": ["fluid", "hydraulics", "pumps", "turbines", "flow", "orificemeter", "venturimeter"]
-  },
-  {
-    "id": "fac-auditorium-main",
-    "name": "Kasthurba Main Auditorium Hall",
-    "category": "Events & Cultural",
-    "buildingId": "vcet-auditorium",
-    "buildingName": "VCET Auditorium & Seminar Complex",
-    "floor": "Ground & First Floor",
-    "keywords": ["auditorium", "seminar", "stage", "symposium", "conference", "cultural", "annual day", "yugantra", "hall"]
-  },
-  {
-    "id": "fac-hostel-girls",
-    "name": "VCET Girls Hostel & Dining Mess",
-    "category": "Residential",
-    "buildingId": "vcet-girls-hostel",
-    "buildingName": "VCET Girls Hostel",
-    "floor": "All Floors",
-    "keywords": ["girls hostel", "ladies hostel", "women hostel", "hostel", "mess", "dining", "residence", "dormitory", "warden"]
-  },
-  {
-    "id": "fac-sports-field",
-    "name": "Sports Field & Running Track",
-    "category": "Sports",
-    "buildingId": "vcet-sports-ground",
-    "buildingName": "VCET Sports Ground & Athletic Field",
-    "floor": "Outdoor",
-    "keywords": ["sports", "ground", "cricket", "football", "track", "running", "athletics", "volleyball"]
-  },
-  {
-    "id": "fac-courts-bb",
-    "name": "Basketball & Badminton Floodlit Courts",
-    "category": "Sports",
-    "buildingId": "vcet-sports-courts",
-    "buildingName": "Outdoor Basketball & Badminton Courts",
-    "floor": "Outdoor",
-    "keywords": ["basketball", "badminton", "court", "floodlights", "outdoor games", "synthetic court"]
-  },
-  {
-    "id": "fac-parking-zone",
-    "name": "Vehicle Parking Area (Two-Wheelers & Four-Wheelers)",
+    "id": "fac-gate-2",
+    "name": "Gate 2 Entrance & Campus Parking",
     "category": "Infrastructure",
-    "buildingId": "vcet-parking",
-    "buildingName": "Campus Parking Zone",
-    "floor": "Outdoor Shaded Bays",
-    "keywords": ["parking", "bikes", "cars", "scooter", "bus", "vehicle", "parking bay"]
+    "buildingId": "vcet-gate-2",
+    "buildingName": "VCET Entrance Gate 2 & Shaded Parking",
+    "floor": "Ground Level",
+    "keywords": ["gate 2", "entrance", "parking", "bike parking", "car parking", "west gate"]
   },
   {
-    "id": "fac-main-entrance",
-    "name": "South Campus Security Portal & Main Gate",
+    "id": "fac-main-gate",
+    "name": "VCET Main Entrance (Gate 1)",
     "category": "Infrastructure",
     "buildingId": "vcet-main-gate",
-    "buildingName": "VCET Main Entrance & Security Gate",
+    "buildingName": "VCET Main Entrance (Gate 1)",
     "floor": "Entry Portal",
-    "keywords": ["gate", "entrance", "security", "visitor", "pass", "portal", "arch", "maruthi nagar"]
+    "keywords": ["main gate", "entrance", "gate 1", "security", "visitor", "portal", "arch"]
   }
 ]

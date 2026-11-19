@@ -8,72 +8,68 @@ interface VegetationAndPropsProps {
 }
 
 export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight }) => {
-  // Tree locations around avenues, courtyards, and campus perimeters
-  const treePositions: [number, number, number, number][] = useMemo(() => [
-    // [x, y, z, scale]
-    // Along Main Spine Road
-    [16, 0, 140, 1.1],
-    [32, 0, 140, 1.0],
-    [16, 0, 100, 1.2],
-    [32, 0, 100, 1.1],
-    [16, 0, 60, 1.0],
-    [32, 0, 60, 1.3],
-    [16, 0, 20, 1.2],
-    [32, 0, 20, 1.1],
-    [16, 0, -20, 1.1],
-    [32, 0, -20, 1.0],
-    [16, 0, -60, 1.2],
-    [32, 0, -60, 1.1],
-    [5, 0, -100, 1.0],
-    [20, 0, -100, 1.2],
-    [5, 0, -135, 1.1],
-    [28, 0, -135, 1.0],
+  // Trees along avenues, courtyards, and perimeters
+  const treePositions: [number, number, number, number][] = useMemo(
+    () => [
+      // Along Main Entrance Avenue (Royal Palms & Shade Trees)
+      [18, 0, 75, 1.2],
+      [32, 0, 75, 1.1],
+      [18, 0, 55, 1.2],
+      [32, 0, 55, 1.3],
+      [18, 0, 35, 1.1],
+      [32, 0, 35, 1.2],
+      [10, 0, 25, 1.0],
 
-    // Around Canteen Plaza & L-Block
-    [35, 0, 130, 0.9],
-    [65, 0, 125, 1.0],
-    [75, 0, 120, 1.1],
-    [95, 0, 110, 1.0],
-    [95, 0, 80, 1.2],
+      // In Front of Main Block & Courtyard
+      [-10, 0, 35, 1.2],
+      [-22, 0, 35, 1.1],
+      [0, 0, -2, 1.3],
+      [10, 0, -5, 1.1],
+      [-10, 0, -5, 1.2],
 
-    // Around Square Block
-    [-38, 0, 30, 1.2],
-    [-38, 0, 0, 1.3],
-    [-38, 0, -30, 1.1],
-    [0, 0, 48, 1.0],
-    [25, 0, 48, 1.1],
-    [-25, 0, 48, 1.2],
+      // Around IT Park & Front Parking
+      [-42, 0, 75, 1.1],
+      [-42, 0, 55, 1.2],
+      [-95, 0, 70, 1.0],
+      [-95, 0, 50, 1.1],
 
-    // Around Sports Ground perimeter
-    [-35, 0, -50, 1.3],
-    [-35, 0, 10, 1.2],
-    [-135, 0, -50, 1.1],
-    [-135, 0, 10, 1.2],
+      // Around Basketball Court & Playground perimeter
+      [-32, 0, 15, 1.1],
+      [-32, 0, -5, 1.2],
+      [-32, 0, -25, 1.3],
+      [-32, 0, -55, 1.2],
+      [-115, 0, -20, 1.3],
+      [-115, 0, -50, 1.2],
+      [-100, 0, -75, 1.1],
 
-    // Girls Hostel perimeter
-    [-20, 0, -145, 1.1],
-    [45, 0, -145, 1.2],
-    [12, 0, -180, 1.3],
-    [-15, 0, -170, 1.1],
-    [35, 0, -170, 1.0],
-  ], []);
+      // Girls Hostel perimeter
+      [-55, 0, -140, 1.2],
+      [5, 0, -140, 1.1],
+      [-30, 0, -170, 1.3],
+      [10, 0, -170, 1.1],
+    ],
+    []
+  );
 
-  // Lamppost locations along roads
-  const lampPositions: [number, number, number][] = useMemo(() => [
-    [22, 0, 150],
-    [22, 0, 110],
-    [22, 0, 70],
-    [22, 0, 30],
-    [22, 0, -10],
-    [22, 0, -50],
-    [14, 0, -90],
-    [14, 0, -130],
-    [42, 0, 130],
-    [68, 0, 115],
-    [50, 0, 40],
-  ], []);
+  // Streetlights
+  const lampPositions: [number, number, number][] = useMemo(
+    () => [
+      [22, 0, 80],
+      [22, 0, 45],
+      [-50, 0, 80],
+      [-75, 0, 45],
+      [-25, 0, 30],
+      [-25, 0, -15],
+      [-25, 0, -60],
+      [-85, 0, 30],
+      [-85, 0, -20],
+      [-30, 0, -110],
+      [55, 0, 0],
+    ],
+    []
+  );
 
-  // Shared geometries and materials for performance
+  // Shared geometries
   const trunkGeo = useMemo(() => new THREE.CylinderGeometry(0.35, 0.5, 4.5, 7), []);
   const trunkMat = useMemo(
     () => new THREE.MeshStandardMaterial({ color: '#5c3a21', roughness: 0.9 }),
@@ -111,11 +107,8 @@ export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight 
       {/* 1. Campus Trees */}
       {treePositions.map(([x, y, z, scale], idx) => (
         <group key={`tree-${idx}`} position={[x, y, z]} scale={[scale, scale, scale]}>
-          {/* Trunk */}
           <mesh position={[0, 2.2, 0]} geometry={trunkGeo} material={trunkMat} castShadow />
-          {/* Foliage Cluster 1 */}
           <mesh position={[0, 5, 0]} geometry={foliageGeo1} material={foliageMat1} castShadow />
-          {/* Foliage Cluster 2 */}
           <mesh position={[0.4, 6.4, 0.2]} geometry={foliageGeo2} material={foliageMat2} castShadow />
         </group>
       ))}
@@ -123,9 +116,7 @@ export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight 
       {/* 2. Campus Streetlights */}
       {lampPositions.map(([lx, ly, lz], lidx) => (
         <group key={`lamp-${lidx}`} position={[lx, ly, lz]}>
-          {/* Post */}
           <mesh position={[0, 2.75, 0]} geometry={lampPoleGeo} material={lampPoleMat} castShadow />
-          {/* Arm & Fixture */}
           <mesh position={[0.4, 5.4, 0]} castShadow>
             <boxGeometry args={[0.9, 0.15, 0.15]} />
             <meshStandardMaterial color="#1e293b" />
@@ -133,33 +124,44 @@ export const VegetationAndProps: React.FC<VegetationAndPropsProps> = ({ isNight 
           <mesh position={[0.8, 5.25, 0]} material={lampFixtureMat}>
             <sphereGeometry args={[0.3, 10, 10]} />
           </mesh>
-
-          {/* Night Point Light */}
           {isNight && (
-            <pointLight
-              position={[0.8, 5.0, 0]}
-              intensity={25}
-              distance={28}
-              color="#fef08a"
-              decay={2}
-            />
+            <pointLight position={[0.8, 5.0, 0]} intensity={25} distance={28} color="#fef08a" decay={2} />
           )}
         </group>
       ))}
 
-      {/* 3. Parked Vehicles in Parking Area */}
-      <group position={[-10, 0, 135]}>
-        {[-18, -10, -2, 6, 14].map((vx, i) => (
-          <group key={`car-${i}`} position={[vx, 0.7, -7]}>
-            <mesh castShadow>
-              <boxGeometry args={[2.2, 1.2, 4.4]} />
-              <meshStandardMaterial
-                color={['#f8fafc', '#334155', '#dc2626', '#2563eb', '#475569'][i % 5]}
-                metalness={0.7}
-                roughness={0.3}
-              />
-            </mesh>
-          </group>
+      {/* 3. Parked College Buses along Playground Perimeter (as seen in drone video) */}
+      {[
+        [-40, 1.6, -60, 0.3],
+        [-48, 1.6, -65, 0.2],
+        [-56, 1.6, -70, 0.1],
+        [-64, 1.6, -72, 0],
+      ].map(([bx, by, bz, rotY], bidx) => (
+        <group key={`bus-${bidx}`} position={[bx, by, bz]} rotation={[0, rotY, 0]}>
+          {/* Yellow Bus Body */}
+          <mesh castShadow>
+            <boxGeometry args={[3, 2.8, 8.5]} />
+            <meshStandardMaterial color="#eab308" roughness={0.4} metalness={0.2} />
+          </mesh>
+          {/* Dark Glass Windows */}
+          <mesh position={[0, 0.4, 0]}>
+            <boxGeometry args={[3.1, 1.2, 7.8]} />
+            <meshStandardMaterial color="#0f172a" roughness={0.1} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* 4. Parked Student & Staff Vehicles at Gate 2 Parking */}
+      <group position={[-55, 0, 84]}>
+        {[-14, -8, -2, 4, 10].map((vx, i) => (
+          <mesh key={`car-${i}`} position={[vx, 0.7, 0]} castShadow>
+            <boxGeometry args={[2.1, 1.2, 4.2]} />
+            <meshStandardMaterial
+              color={['#f8fafc', '#1e293b', '#dc2626', '#2563eb', '#64748b'][i % 5]}
+              metalness={0.7}
+              roughness={0.3}
+            />
+          </mesh>
         ))}
       </group>
     </group>

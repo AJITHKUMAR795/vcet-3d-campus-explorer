@@ -25,44 +25,64 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
   const [localHover, setLocalHover] = useState(false);
   const activeHover = isHovered || localHover;
 
-  // Wall materials
-  const wallMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
-      color: building.color || '#e2e8f0',
-      roughness: 0.65,
-      metalness: 0.1,
-    });
-  }, [building.color]);
+  // Materials
+  const wallWhiteMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.6, metalness: 0.1 }),
+    []
+  );
 
-  // Window material with day reflection / night warm glow
-  const windowMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
-      color: isNight ? '#fed7aa' : '#1e3a5f',
-      emissive: isNight ? '#f59e0b' : '#0f172a',
-      emissiveIntensity: isNight ? 0.75 : 0.05,
-      roughness: 0.2,
-      metalness: 0.8,
-    });
-  }, [isNight]);
+  const wallTerracottaMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#c2410c', roughness: 0.7, metalness: 0.1 }), // Warm terracotta/salmon
+    []
+  );
 
-  // Roof material
-  const roofMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
-      color: building.roofColor || '#475569',
-      roughness: 0.7,
-      metalness: 0.2,
-    });
-  }, [building.roofColor]);
+  const wallMaroonMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#991b1b', roughness: 0.7, metalness: 0.1 }),
+    []
+  );
 
-  // Highlight outline / halo material
-  const highlightMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
-      color: isSelected ? '#fbbf24' : '#60a5fa',
-      emissive: isSelected ? '#f59e0b' : '#3b82f6',
-      emissiveIntensity: isSelected ? 0.9 : 0.4,
-      wireframe: true,
-    });
-  }, [isSelected]);
+  const wallCreamMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.7, metalness: 0.05 }),
+    []
+  );
+
+  const windowMaterial = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: isNight ? '#fed7aa' : '#1e3a5f',
+        emissive: isNight ? '#f59e0b' : '#0f172a',
+        emissiveIntensity: isNight ? 0.8 : 0.05,
+        roughness: 0.15,
+        metalness: 0.85,
+      }),
+    [isNight]
+  );
+
+  const blueRoofMaterial = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.4, metalness: 0.3 }),
+    []
+  );
+
+  const slateRoofMaterial = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.7, metalness: 0.2 }),
+    []
+  );
+
+  const solarMaterial = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.2, metalness: 0.9 }),
+    []
+  );
+
+  const highlightMaterial = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: isSelected ? '#fbbf24' : '#60a5fa',
+        emissive: isSelected ? '#f59e0b' : '#3b82f6',
+        emissiveIntensity: isSelected ? 0.9 : 0.4,
+        wireframe: true,
+      }),
+    [isSelected]
+  );
 
   const handlePointerOver = (e: any) => {
     e.stopPropagation();
@@ -81,299 +101,257 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
     onSelect(building.id);
   };
 
-  // Render specific geometries based on building id
+  // Render specific building geometries
   const renderGeometry = () => {
     switch (building.id) {
-      case 'vcet-square-block':
-        return renderSquareBlock();
-      case 'vcet-l-block':
-        return renderLBlock();
-      case 'vcet-canteen':
-        return renderCanteen();
-      case 'vcet-workshops':
-        return renderWorkshops();
-      case 'vcet-auditorium':
-        return renderAuditorium();
+      case 'vcet-main-block':
+        return renderMainBlock();
+      case 'vcet-it-park':
+        return renderITPark();
+      case 'vcet-civil-mech-block':
+        return renderCivilMechBlock();
+      case 'vcet-mens-hostel':
+        return renderMensHostel();
       case 'vcet-girls-hostel':
         return renderGirlsHostel();
+      case 'vcet-indoor-games':
+        return renderIndoorGames();
       case 'vcet-sports-ground':
         return renderSportsGround();
       case 'vcet-sports-courts':
         return renderSportsCourts();
+      case 'vcet-l-block':
+        return renderLBlock();
+      case 'vcet-canteen':
+        return renderCanteen();
+      case 'vcet-gate-2':
+        return renderGate2();
       case 'vcet-main-gate':
         return renderMainGate();
-      case 'vcet-parking':
-        return renderParking();
       default:
         return renderDefaultBox();
     }
   };
 
-  // 1. VCET Square Block (Quadrangle with central courtyard & solar panels)
-  const renderSquareBlock = () => {
-    const H = 14; // height
-    const W = 68; // outer width (E-W)
-    const L = 74; // outer length (N-S)
-    const cw = 28; // courtyard width
-    const cl = 34; // courtyard length
-    const wingEW = (W - cw) / 2; // ~20m
-    const wingNS = (L - cl) / 2; // ~20m
+  // 1. VCET Main Block (Square Block: 6-story Quadrangle with blue pitched roof & terracotta accents)
+  const renderMainBlock = () => {
+    const H = 21; // 6 floors
+    const W = 68;
+    const L = 74;
+    const cw = 28;
+    const cl = 34;
+    const wingEW = (W - cw) / 2; // 20m
+    const wingNS = (L - cl) / 2; // 20m
 
     return (
       <group>
         {/* North Wing */}
-        <mesh position={[0, H / 2, -(L / 2 - wingNS / 2)]} castShadow receiveShadow material={wallMaterial}>
+        <mesh position={[0, H / 2, -(L / 2 - wingNS / 2)]} castShadow receiveShadow material={wallWhiteMat}>
           <boxGeometry args={[W, H, wingNS]} />
         </mesh>
-        {/* South Wing */}
-        <mesh position={[0, H / 2, L / 2 - wingNS / 2]} castShadow receiveShadow material={wallMaterial}>
+        {/* South Wing (Front Facade) */}
+        <mesh position={[0, H / 2, L / 2 - wingNS / 2]} castShadow receiveShadow material={wallWhiteMat}>
           <boxGeometry args={[W, H, wingNS]} />
         </mesh>
         {/* West Wing */}
-        <mesh position={[-(W / 2 - wingEW / 2), H / 2, 0]} castShadow receiveShadow material={wallMaterial}>
+        <mesh position={[-(W / 2 - wingEW / 2), H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
           <boxGeometry args={[wingEW, H, cl]} />
         </mesh>
         {/* East Wing */}
-        <mesh position={[W / 2 - wingEW / 2, H / 2, 0]} castShadow receiveShadow material={wallMaterial}>
+        <mesh position={[W / 2 - wingEW / 2, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
           <boxGeometry args={[wingEW, H, cl]} />
         </mesh>
 
-        {/* Windows bands on exterior North & South */}
-        {[1, 2, 3].map((floor) => (
-          <React.Fragment key={`win-${floor}`}>
-            <mesh position={[0, floor * 3.5, -(L / 2 + 0.1)]} material={windowMaterial}>
-              <boxGeometry args={[W - 8, 1.4, 0.2]} />
+        {/* Terracotta/Salmon Vertical Accent Piers on Front Facade */}
+        {[-26, -18, -10, 10, 18, 26].map((xOff, i) => (
+          <mesh key={`pier-${i}`} position={[xOff, H / 2, L / 2 + 0.2]} castShadow material={wallTerracottaMat}>
+            <boxGeometry args={[3.2, H - 2, 0.4]} />
+          </mesh>
+        ))}
+
+        {/* Window bands across 6 floors */}
+        {[1, 2, 3, 4, 5].map((fl) => (
+          <React.Fragment key={`win-${fl}`}>
+            <mesh position={[0, fl * 3.4, L / 2 + 0.1]} material={windowMaterial}>
+              <boxGeometry args={[W - 6, 1.4, 0.2]} />
             </mesh>
-            <mesh position={[0, floor * 3.5, L / 2 + 0.1]} material={windowMaterial}>
-              <boxGeometry args={[W - 8, 1.4, 0.2]} />
+            <mesh position={[0, fl * 3.4, -(L / 2 + 0.1)]} material={windowMaterial}>
+              <boxGeometry args={[W - 6, 1.4, 0.2]} />
             </mesh>
-            <mesh position={[-(W / 2 + 0.1), floor * 3.5, 0]} material={windowMaterial}>
+            <mesh position={[-(W / 2 + 0.1), fl * 3.4, 0]} material={windowMaterial}>
               <boxGeometry args={[0.2, 1.4, cl - 4]} />
             </mesh>
-            <mesh position={[W / 2 + 0.1, floor * 3.5, 0]} material={windowMaterial}>
+            <mesh position={[W / 2 + 0.1, fl * 3.4, 0]} material={windowMaterial}>
               <boxGeometry args={[0.2, 1.4, cl - 4]} />
             </mesh>
           </React.Fragment>
         ))}
 
-        {/* Solar panels on West wing roof */}
-        <group position={[-(W / 2 - wingEW / 2), H + 0.4, 0]}>
-          <mesh castShadow>
-            <boxGeometry args={[wingEW - 2, 0.2, cl - 4]} />
-            <meshStandardMaterial color="#1e3a8a" roughness={0.3} metalness={0.9} />
+        {/* Signature Light-Blue Standing-Seam Pitched Roof on Front Wing */}
+        <group position={[0, H + 1.8, L / 2 - wingNS / 2]}>
+          <mesh castShadow material={blueRoofMaterial}>
+            <boxGeometry args={[W + 2, 3.6, wingNS + 2]} />
+          </mesh>
+          {/* Standing seam ridges */}
+          {[-30, -20, -10, 0, 10, 20, 30].map((rx, idx) => (
+            <mesh key={`ridge-${idx}`} position={[rx, 1.9, 0]}>
+              <boxGeometry args={[0.3, 0.4, wingNS + 2]} />
+              <meshBasicMaterial color="#ffffff" />
+            </mesh>
+          ))}
+          {/* Solar Photovoltaic Panels on roof */}
+          <mesh position={[0, 2.0, 0]}>
+            <boxGeometry args={[W - 12, 0.2, wingNS - 4]} />
+            <primitive object={solarMaterial} attach="material" />
           </mesh>
         </group>
 
-        {/* Roof Parapet */}
-        <mesh position={[0, H + 0.5, -(L / 2 - wingNS / 2)]} material={roofMaterial}>
-          <boxGeometry args={[W + 0.4, 0.8, wingNS + 0.4]} />
-        </mesh>
-        <mesh position={[0, H + 0.5, L / 2 - wingNS / 2]} material={roofMaterial}>
-          <boxGeometry args={[W + 0.4, 0.8, wingNS + 0.4]} />
-        </mesh>
-
-        {/* Courtyard Lawn & Center Green */}
-        <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[cw, cl]} />
-          <meshStandardMaterial color="#34d399" roughness={0.9} />
-        </mesh>
-
-        {/* Entrance Portico with Columns on South */}
-        <group position={[0, 0, L / 2 + 3]}>
-          <mesh position={[0, 4, 0]} material={roofMaterial} castShadow>
-            <boxGeometry args={[14, 0.8, 6]} />
+        {/* Pitched Blue Roof on West Wing */}
+        <group position={[-(W / 2 - wingEW / 2), H + 1.2, 0]}>
+          <mesh castShadow material={blueRoofMaterial}>
+            <boxGeometry args={[wingEW + 1, 2.4, cl + 2]} />
           </mesh>
-          {[-5, -1.8, 1.8, 5].map((xOffset, i) => (
-            <mesh key={`col-${i}`} position={[xOffset, 2, 2]} material={wallMaterial} castShadow>
-              <cylinderGeometry args={[0.3, 0.35, 4, 16]} />
+        </group>
+
+        {/* Grand White Entrance Portico with Columns and "VELALAR" Canopy */}
+        <group position={[0, 0, L / 2 + 4.5]}>
+          {/* Canopy Roof */}
+          <mesh position={[0, 5.2, 0]} castShadow material={wallWhiteMat}>
+            <boxGeometry args={[18, 0.9, 8]} />
+          </mesh>
+          {/* Institutional Crest / Signage Board */}
+          <mesh position={[0, 6.2, 3.9]}>
+            <boxGeometry args={[16, 1.2, 0.2]} />
+            <meshStandardMaterial color="#0a2540" />
+          </mesh>
+          {/* Structural Portico Columns */}
+          {[-7, -2.5, 2.5, 7].map((colX, i) => (
+            <mesh key={`pcol-${i}`} position={[colX, 2.6, 3.2]} castShadow material={wallWhiteMat}>
+              <cylinderGeometry args={[0.4, 0.45, 5.2, 16]} />
             </mesh>
           ))}
         </group>
+
+        {/* Courtyard Landscaped Garden with Grass & Central Island */}
+        <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[cw, cl]} />
+          <meshStandardMaterial color="#15803d" roughness={0.8} />
+        </mesh>
       </group>
     );
   };
 
-  // 2. VCET L-Block (Orthogonal L-shape structure)
-  const renderLBlock = () => {
-    const H = 14;
-    const mainW = 58;
-    const mainL = 16;
-    const extW = 16;
-    const extL = 36;
+  // 2. VCET IT Park (5 stories, modern rectilinear architecture with glazed ribbons)
+  const renderITPark = () => {
+    const W = 46;
+    const L = 26;
+    const H = 17;
 
     return (
       <group>
-        {/* Main Horizontal Wing (East-West) */}
-        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallMaterial}>
-          <boxGeometry args={[mainW, H, mainL]} />
+        {/* Main Structural Frame */}
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[W, H, L]} />
         </mesh>
 
-        {/* Southern Extension Wing */}
-        <mesh
-          position={[mainW / 2 - extW / 2, H / 2, mainL / 2 + extL / 2]}
-          castShadow
-          receiveShadow
-          material={wallMaterial}
-        >
-          <boxGeometry args={[extW, H, extL]} />
+        {/* Continuous Horizontal Glazed Ribbon Windows */}
+        {[1, 2, 3, 4].map((fl) => (
+          <React.Fragment key={`itwin-${fl}`}>
+            <mesh position={[0, fl * 3.4, L / 2 + 0.1]} material={windowMaterial}>
+              <boxGeometry args={[W - 4, 1.6, 0.2]} />
+            </mesh>
+            <mesh position={[0, fl * 3.4, -(L / 2 + 0.1)]} material={windowMaterial}>
+              <boxGeometry args={[W - 4, 1.6, 0.2]} />
+            </mesh>
+            <mesh position={[-(W / 2 + 0.1), fl * 3.4, 0]} material={windowMaterial}>
+              <boxGeometry args={[0.2, 1.6, L - 4]} />
+            </mesh>
+            <mesh position={[W / 2 + 0.1, fl * 3.4, 0]} material={windowMaterial}>
+              <boxGeometry args={[0.2, 1.6, L - 4]} />
+            </mesh>
+          </React.Fragment>
+        ))}
+
+        {/* Flat Roof Terrace Parapet */}
+        <mesh position={[0, H + 0.4, 0]} material={slateRoofMaterial}>
+          <boxGeometry args={[W + 0.4, 0.8, L + 0.4]} />
+        </mesh>
+        {/* Rooftop Penthouse & HVAC plant */}
+        <mesh position={[0, H + 1.8, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[14, 2.8, 10]} />
+        </mesh>
+      </group>
+    );
+  };
+
+  // 3. Civil & Mechanical Block (5 stories, terracotta & white bands)
+  const renderCivilMechBlock = () => {
+    const W = 56;
+    const L = 16;
+    const H = 17;
+
+    return (
+      <group>
+        {/* Lower levels (White) */}
+        <mesh position={[0, 4, 0]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[W, 8, L]} />
+        </mesh>
+        {/* Upper levels (Terracotta / Maroon) */}
+        <mesh position={[0, 12.5, 0]} castShadow receiveShadow material={wallMaroonMat}>
+          <boxGeometry args={[W, 9, L]} />
         </mesh>
 
         {/* Window bands */}
-        {[1, 2, 3].map((f) => (
-          <React.Fragment key={`lwin-${f}`}>
-            <mesh position={[0, f * 3.5, -(mainL / 2 + 0.1)]} material={windowMaterial}>
-              <boxGeometry args={[mainW - 6, 1.4, 0.2]} />
+        {[1, 2, 3, 4].map((fl) => (
+          <mesh key={`cmwin-${fl}`} position={[0, fl * 3.4, L / 2 + 0.1]} material={windowMaterial}>
+            <boxGeometry args={[W - 4, 1.4, 0.2]} />
+          </mesh>
+        ))}
+
+        {/* Parapet */}
+        <mesh position={[0, H + 0.4, 0]} material={slateRoofMaterial}>
+          <boxGeometry args={[W + 0.4, 0.8, L + 0.4]} />
+        </mesh>
+      </group>
+    );
+  };
+
+  // 4. Men's Hostel (4 stories, residential balcony grid along canal)
+  const renderMensHostel = () => {
+    const W = 52;
+    const L = 15;
+    const H = 14;
+
+    return (
+      <group>
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallCreamMat}>
+          <boxGeometry args={[W, H, L]} />
+        </mesh>
+
+        {/* Balcony / Window Grids */}
+        {[1, 2, 3].map((fl) => (
+          <React.Fragment key={`mhwin-${fl}`}>
+            <mesh position={[0, fl * 3.2, L / 2 + 0.1]} material={windowMaterial}>
+              <boxGeometry args={[W - 4, 1.2, 0.2]} />
             </mesh>
-            <mesh
-              position={[mainW / 2 + 0.1, f * 3.5, mainL / 2 + extL / 2]}
-              material={windowMaterial}
-            >
-              <boxGeometry args={[0.2, 1.4, extL - 4]} />
+            <mesh position={[0, fl * 3.2, -(L / 2 + 0.1)]} material={windowMaterial}>
+              <boxGeometry args={[W - 4, 1.2, 0.2]} />
             </mesh>
           </React.Fragment>
         ))}
 
-        {/* Roof structures & water tank penthouse */}
-        <mesh position={[0, H + 0.4, 0]} material={roofMaterial}>
-          <boxGeometry args={[mainW + 0.4, 0.6, mainL + 0.4]} />
-        </mesh>
-        <mesh
-          position={[mainW / 2 - extW / 2, H + 0.4, mainL / 2 + extL / 2]}
-          material={roofMaterial}
-        >
-          <boxGeometry args={[extW + 0.4, 0.6, extL + 0.4]} />
-        </mesh>
-
-        <mesh position={[mainW / 2 - extW / 2, H + 2, 0]} castShadow material={wallMaterial}>
-          <boxGeometry args={[6, 3, 6]} />
-        </mesh>
+        {/* Rooftop Solar Water Heaters */}
+        {[-16, 0, 16].map((sx, i) => (
+          <mesh key={`swh-${i}`} position={[sx, H + 0.8, 0]} castShadow>
+            <cylinderGeometry args={[0.6, 0.6, 4, 12]} />
+            <meshStandardMaterial color="#94a3b8" metalness={0.8} />
+          </mesh>
+        ))}
       </group>
     );
   };
 
-  // 3. VCET Canteen (Light metal pitched roof & glass veranda)
-  const renderCanteen = () => {
-    const W = 46;
-    const L = 22;
-    const H = 5.5;
-
-    return (
-      <group>
-        {/* Dining Hall Main Body */}
-        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallMaterial}>
-          <boxGeometry args={[W, H, L]} />
-        </mesh>
-
-        {/* Glass Front & Service Windows */}
-        <mesh position={[0, 2.5, -(L / 2 + 0.1)]} material={windowMaterial}>
-          <boxGeometry args={[W - 8, 3, 0.2]} />
-        </mesh>
-
-        {/* Pitched Roof */}
-        <mesh position={[0, H + 1.2, 0]} rotation={[0, 0, 0]} castShadow material={roofMaterial}>
-          <coneGeometry args={[W * 0.55, 2.2, 4]} />
-        </mesh>
-
-        {/* Outdoor Pergola Canopy */}
-        <group position={[0, 0, -(L / 2 + 3)]}>
-          <mesh position={[0, 3.2, 0]} castShadow>
-            <boxGeometry args={[W - 4, 0.3, 4]} />
-            <meshStandardMaterial color="#f97316" roughness={0.4} />
-          </mesh>
-          {[-W / 2 + 4, 0, W / 2 - 4].map((px, i) => (
-            <mesh key={`per-${i}`} position={[px, 1.6, 1.8]} material={wallMaterial} castShadow>
-              <cylinderGeometry args={[0.2, 0.2, 3.2, 8]} />
-            </mesh>
-          ))}
-        </group>
-      </group>
-    );
-  };
-
-  // 4. Workshops (Twin industrial barrel/arched sheds)
-  const renderWorkshops = () => {
-    const shedW = 18;
-    const shedL = 38;
-    const wallH = 5;
-
-    return (
-      <group>
-        {/* West Shed */}
-        <group position={[-11, 0, 0]}>
-          <mesh position={[0, wallH / 2, 0]} castShadow receiveShadow material={wallMaterial}>
-            <boxGeometry args={[shedW, wallH, shedL]} />
-          </mesh>
-          {/* Arched Barrel Roof */}
-          <mesh
-            position={[0, wallH + 1.5, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            castShadow
-            material={roofMaterial}
-          >
-            <cylinderGeometry args={[shedW / 2, shedW / 2, shedL, 16, 1, false, 0, Math.PI]} />
-          </mesh>
-          {/* Industrial Rolling Shutter Doors */}
-          <mesh position={[0, 2, shedL / 2 + 0.1]}>
-            <boxGeometry args={[6, 3.8, 0.2]} />
-            <meshStandardMaterial color="#334155" metalness={0.7} roughness={0.3} />
-          </mesh>
-        </group>
-
-        {/* East Shed */}
-        <group position={[11, 0, 0]}>
-          <mesh position={[0, wallH / 2, 0]} castShadow receiveShadow material={wallMaterial}>
-            <boxGeometry args={[shedW, wallH, shedL]} />
-          </mesh>
-          {/* Arched Barrel Roof */}
-          <mesh
-            position={[0, wallH + 1.5, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            castShadow
-            material={roofMaterial}
-          >
-            <cylinderGeometry args={[shedW / 2, shedW / 2, shedL, 16, 1, false, 0, Math.PI]} />
-          </mesh>
-          <mesh position={[0, 2, shedL / 2 + 0.1]}>
-            <boxGeometry args={[6, 3.8, 0.2]} />
-            <meshStandardMaterial color="#334155" metalness={0.7} roughness={0.3} />
-          </mesh>
-        </group>
-      </group>
-    );
-  };
-
-  // 5. Auditorium & Seminar Complex
-  const renderAuditorium = () => {
-    const W = 48;
-    const L = 26;
-    const H = 9;
-
-    return (
-      <group>
-        {/* Main Auditorium Mass */}
-        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallMaterial}>
-          <boxGeometry args={[W, H, L]} />
-        </mesh>
-
-        {/* Stepped Roof Profile */}
-        <mesh position={[0, H + 1.2, 0]} castShadow material={roofMaterial}>
-          <boxGeometry args={[W - 4, 2, L - 4]} />
-        </mesh>
-
-        {/* Grand Front Glass Atrium (West-facing entrance) */}
-        <mesh position={[-(W / 2 + 0.2), H / 2, 0]} material={windowMaterial}>
-          <boxGeometry args={[0.4, H - 2, L - 6]} />
-        </mesh>
-
-        {/* Entrance Canopy */}
-        <mesh position={[-(W / 2 + 3), 4, 0]} castShadow material={roofMaterial}>
-          <boxGeometry args={[5, 0.6, 12]} />
-        </mesh>
-      </group>
-    );
-  };
-
-  // 6. VCET Girls Hostel (Quadrangle residential block + East Mess Wing)
+  // 5. Girls Hostel (Quadrangle with central courtyard & attached mess)
   const renderGirlsHostel = () => {
     const H = 15;
     const W = 54;
@@ -385,109 +363,100 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
 
     return (
       <group>
-        {/* North Residential Wing */}
-        <mesh position={[0, H / 2, -(L / 2 - wingNS / 2)]} castShadow receiveShadow material={wallMaterial}>
+        <mesh position={[0, H / 2, -(L / 2 - wingNS / 2)]} castShadow receiveShadow material={wallCreamMat}>
           <boxGeometry args={[W, H, wingNS]} />
         </mesh>
-        {/* South Residential Wing */}
-        <mesh position={[0, H / 2, L / 2 - wingNS / 2]} castShadow receiveShadow material={wallMaterial}>
+        <mesh position={[0, H / 2, L / 2 - wingNS / 2]} castShadow receiveShadow material={wallCreamMat}>
           <boxGeometry args={[W, H, wingNS]} />
         </mesh>
-        {/* West Residential Wing */}
-        <mesh position={[-(W / 2 - wingEW / 2), H / 2, 0]} castShadow receiveShadow material={wallMaterial}>
+        <mesh position={[-(W / 2 - wingEW / 2), H / 2, 0]} castShadow receiveShadow material={wallCreamMat}>
           <boxGeometry args={[wingEW, H, cl]} />
         </mesh>
-        {/* East Residential Wing */}
-        <mesh position={[W / 2 - wingEW / 2, H / 2, 0]} castShadow receiveShadow material={wallMaterial}>
+        <mesh position={[W / 2 - wingEW / 2, H / 2, 0]} castShadow receiveShadow material={wallCreamMat}>
           <boxGeometry args={[wingEW, H, cl]} />
         </mesh>
 
-        {/* Multi-story room window grids */}
-        {[1, 2, 3, 4].map((floor) => (
-          <React.Fragment key={`hwin-${floor}`}>
-            <mesh position={[0, floor * 3.2, L / 2 + 0.1]} material={windowMaterial}>
-              <boxGeometry args={[W - 8, 1.2, 0.2]} />
-            </mesh>
-            <mesh position={[0, floor * 3.2, -(L / 2 + 0.1)]} material={windowMaterial}>
-              <boxGeometry args={[W - 8, 1.2, 0.2]} />
-            </mesh>
-            <mesh position={[-(W / 2 + 0.1), floor * 3.2, 0]} material={windowMaterial}>
-              <boxGeometry args={[0.2, 1.2, cl - 2]} />
-            </mesh>
-          </React.Fragment>
-        ))}
-
-        {/* Attached Eastern Dining & Mess Block */}
-        <group position={[W / 2 + 16, 0, 0]}>
-          <mesh position={[0, 3, 0]} castShadow receiveShadow material={wallMaterial}>
-            <boxGeometry args={[26, 6, 16]} />
+        {/* Attached Eastern Dining Mess Block */}
+        <group position={[W / 2 + 14, 0, 0]}>
+          <mesh position={[0, 3, 0]} castShadow receiveShadow material={wallWhiteMat}>
+            <boxGeometry args={[22, 6, 16]} />
           </mesh>
-          <mesh position={[0, 6.3, 0]} castShadow material={roofMaterial}>
-            <boxGeometry args={[26.4, 0.6, 16.4]} />
+          <mesh position={[0, 6.3, 0]} castShadow material={slateRoofMaterial}>
+            <boxGeometry args={[22.4, 0.6, 16.4]} />
           </mesh>
         </group>
 
-        {/* Solar water heating units on roof */}
-        {[ -10, 0, 10 ].map((xOff, i) => (
-          <mesh key={`sol-${i}`} position={[xOff, H + 0.8, -L / 2 + 5]} castShadow>
-            <cylinderGeometry args={[0.6, 0.6, 3, 12]} />
-            <meshStandardMaterial color="#94a3b8" metalness={0.8} />
-          </mesh>
-        ))}
-
-        {/* Hostel Inner Courtyard Lawn */}
+        {/* Inner Courtyard Garden */}
         <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[cw, cl]} />
-          <meshStandardMaterial color="#6ee7b7" roughness={0.8} />
+          <meshStandardMaterial color="#15803d" roughness={0.8} />
         </mesh>
       </group>
     );
   };
 
-  // 7. Sports Ground (200m track + football/cricket turf)
+  // 6. Indoor Games & Gym Complex (High-clearance insulated sports arena)
+  const renderIndoorGames = () => {
+    const W = 38;
+    const L = 18;
+    const H = 7;
+
+    return (
+      <group>
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[W, H, L]} />
+        </mesh>
+        {/* Curved / Pitched Green Roof */}
+        <mesh position={[0, H + 1.5, 0]} castShadow>
+          <coneGeometry args={[W * 0.55, 3, 4]} />
+          <meshStandardMaterial color="#15803d" roughness={0.5} />
+        </mesh>
+      </group>
+    );
+  };
+
+  // 7. VCET Play Ground & 200m Athletic Track
   const renderSportsGround = () => {
+    const W = 90;
+    const L = 65;
+
     return (
       <group position={[0, 0.05, 0]}>
-        {/* Red Clay Track Perimeter */}
+        {/* Red Clay Track & Field Surface */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <ringGeometry args={[28, 38, 32]} />
-          <meshStandardMaterial color="#b91c1c" roughness={0.9} />
+          <planeGeometry args={[W, L]} />
+          <meshStandardMaterial color="#b45309" roughness={0.9} />
         </mesh>
-        {/* Inner Natural Grass Pitch */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <circleGeometry args={[28, 32]} />
-          <meshStandardMaterial color="#22c55e" roughness={0.8} />
-        </mesh>
-        {/* Pitch Crease line */}
+        {/* Center Cricket Pitch / Football Area */}
         <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[4, 18]} />
-          <meshStandardMaterial color="#fef08a" roughness={0.9} />
+          <planeGeometry args={[20, 36]} />
+          <meshStandardMaterial color="#84cc16" roughness={0.85} />
         </mesh>
       </group>
     );
   };
 
-  // 8. Sports Courts (Synthetic basketball & badminton)
+  // 8. Basketball Ground & Synthetic Courts (Regulation Blue & Terracotta)
   const renderSportsCourts = () => {
     const W = 32;
     const L = 22;
 
     return (
       <group position={[0, 0.05, 0]}>
-        {/* Synthetic Court Base */}
+        {/* Synthetic Blue Perimeter */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[W, L]} />
           <meshStandardMaterial color="#0284c7" roughness={0.6} />
         </mesh>
-        {/* Court markings */}
+        {/* Terracotta / Orange Court Markings */}
         <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[W - 2, L - 2]} />
-          <meshStandardMaterial color="#ea580c" roughness={0.6} />
+          <meshStandardMaterial color="#c2410c" roughness={0.6} />
         </mesh>
 
         {/* Basketball Hoops */}
         {[-W / 2 + 2, W / 2 - 2].map((xPos, idx) => (
-          <group key={`hoop-${idx}`} position={[xPos, 0, 0]}>
+          <group key={`bhoop-${idx}`} position={[xPos, 0, 0]}>
             <mesh position={[0, 2.5, 0]} castShadow>
               <cylinderGeometry args={[0.1, 0.1, 5, 8]} />
               <meshStandardMaterial color="#475569" metalness={0.7} />
@@ -499,73 +468,105 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
           </group>
         ))}
 
-        {/* Floodlight Towers */}
+        {/* High-Mast Floodlight Towers */}
         {[
           [-W / 2, -L / 2],
           [W / 2, -L / 2],
           [-W / 2, L / 2],
           [W / 2, L / 2],
         ].map(([px, pz], i) => (
-          <mesh key={`fl-${i}`} position={[px, 4, pz]} castShadow>
+          <mesh key={`bfl-${i}`} position={[px, 4, pz]} castShadow>
             <cylinderGeometry args={[0.15, 0.25, 8, 8]} />
-            <meshStandardMaterial color="#334155" />
+            <meshStandardMaterial color="#1e293b" />
           </mesh>
         ))}
       </group>
     );
   };
 
-  // 9. Main Entrance Portal & Security Gate
-  const renderMainGate = () => {
+  // 9. VCET L-Block
+  const renderLBlock = () => {
+    const H = 14;
+    const mainW = 52;
+    const mainL = 16;
+    const extW = 16;
+    const extL = 32;
+
     return (
       <group>
-        {/* Left Portal Pillar */}
-        <mesh position={[-9, 3.5, 0]} castShadow material={wallMaterial}>
-          <boxGeometry args={[2.5, 7, 2.5]} />
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[mainW, H, mainL]} />
         </mesh>
-        {/* Right Portal Pillar */}
-        <mesh position={[9, 3.5, 0]} castShadow material={wallMaterial}>
-          <boxGeometry args={[2.5, 7, 2.5]} />
+        <mesh position={[mainW / 2 - extW / 2, H / 2, mainL / 2 + extL / 2]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[extW, H, extL]} />
         </mesh>
-        {/* Overhead Archway Beam */}
-        <mesh position={[0, 6.8, 0]} castShadow material={roofMaterial}>
-          <boxGeometry args={[21, 1.2, 3]} />
-        </mesh>
+        {[1, 2, 3].map((f) => (
+          <mesh key={`lw-${f}`} position={[0, f * 3.4, -(mainL / 2 + 0.1)]} material={windowMaterial}>
+            <boxGeometry args={[mainW - 6, 1.4, 0.2]} />
+          </mesh>
+        ))}
+      </group>
+    );
+  };
 
-        {/* Security Cabin */}
-        <mesh position={[12, 1.8, 0]} castShadow material={wallMaterial}>
-          <boxGeometry args={[4, 3.6, 5]} />
+  // 10. VCET Canteen
+  const renderCanteen = () => {
+    const W = 44;
+    const L = 22;
+    const H = 5.5;
+
+    return (
+      <group>
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[W, H, L]} />
         </mesh>
-        <mesh position={[10, 1.8, 0]} material={windowMaterial}>
-          <boxGeometry args={[0.2, 1.8, 3]} />
+        <mesh position={[0, H + 1.2, 0]} castShadow material={slateRoofMaterial}>
+          <coneGeometry args={[W * 0.55, 2.2, 4]} />
         </mesh>
       </group>
     );
   };
 
-  // 10. Shaded Vehicle Parking
-  const renderParking = () => {
-    const W = 50;
-    const L = 30;
+  // 11. Entrance Gate 2 & Shaded Parking
+  const renderGate2 = () => {
+    const W = 40;
+    const L = 18;
 
     return (
       <group>
-        {/* Asphalt Parking Bay Base */}
+        {/* Asphalt Bay */}
         <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[W, L]} />
           <meshStandardMaterial color="#334155" roughness={0.9} />
         </mesh>
-
-        {/* Canopy Shed 1 */}
-        <mesh position={[0, 2.8, -7]} castShadow>
-          <boxGeometry args={[W - 4, 0.2, 10]} />
-          <meshStandardMaterial color="#0284c7" metalness={0.5} roughness={0.3} />
+        {/* Blue Cantilever Parking Sheds */}
+        <mesh position={[0, 2.8, -4]} castShadow>
+          <boxGeometry args={[W - 4, 0.2, 8]} />
+          <meshStandardMaterial color="#0284c7" metalness={0.6} roughness={0.3} />
         </mesh>
+        {/* Security Booth */}
+        <mesh position={[-16, 1.8, 6]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[3.5, 3.6, 4]} />
+        </mesh>
+      </group>
+    );
+  };
 
-        {/* Canopy Shed 2 */}
-        <mesh position={[0, 2.8, 7]} castShadow>
-          <boxGeometry args={[W - 4, 0.2, 10]} />
-          <meshStandardMaterial color="#0284c7" metalness={0.5} roughness={0.3} />
+  // 12. Main Entrance Gate (Gate 1)
+  const renderMainGate = () => {
+    return (
+      <group>
+        <mesh position={[-9, 3.5, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[2.5, 7, 2.5]} />
+        </mesh>
+        <mesh position={[9, 3.5, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[2.5, 7, 2.5]} />
+        </mesh>
+        <mesh position={[0, 6.8, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[21, 1.2, 3]} />
+        </mesh>
+        <mesh position={[12, 1.8, 0]} castShadow material={wallWhiteMat}>
+          <boxGeometry args={[4, 3.6, 5]} />
         </mesh>
       </group>
     );
@@ -574,12 +575,7 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
   const renderDefaultBox = () => {
     const dim = building.dimensions;
     return (
-      <mesh
-        position={[0, dim.height / 2, 0]}
-        castShadow
-        receiveShadow
-        material={wallMaterial}
-      >
+      <mesh position={[0, dim.height / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
         <boxGeometry args={[dim.outerWidth, dim.height, dim.outerLength]} />
       </mesh>
     );
@@ -595,7 +591,6 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
       onPointerOut={handlePointerOut}
       onClick={handleClick}
     >
-      {/* Real Geometry */}
       {renderGeometry()}
 
       {/* Selected / Hover Halo */}
@@ -603,9 +598,9 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
         <mesh position={[0, building.dimensions.height / 2, 0]} material={highlightMaterial}>
           <boxGeometry
             args={[
-              building.dimensions.outerWidth + 1.2,
-              building.dimensions.height + 1.2,
-              building.dimensions.outerLength + 1.2,
+              building.dimensions.outerWidth + 1.5,
+              building.dimensions.height + 1.5,
+              building.dimensions.outerLength + 1.5,
             ]}
           />
         </mesh>
@@ -634,13 +629,7 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
               : 'bg-slate-900/85 text-slate-200 border border-slate-700/60'
           }`}
         >
-          <span
-            className={`w-2 h-2 rounded-full ${
-              building.status === 'VERIFIED'
-                ? 'bg-emerald-400'
-                : 'bg-amber-400'
-            }`}
-          />
+          <span className="w-2 h-2 rounded-full bg-emerald-400" />
           {building.name}
         </div>
       </Html>

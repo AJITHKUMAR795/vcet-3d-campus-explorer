@@ -43,7 +43,7 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
       <Canvas
         shadows
         camera={{
-          position: [0, 180, 260],
+          position: [-20, 160, 220],
           fov: 45,
           near: 1,
           far: 2000,
