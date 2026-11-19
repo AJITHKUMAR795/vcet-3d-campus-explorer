@@ -153,9 +153,13 @@
     "id": "crosswalk-gate1",
     "name": "Gate 1 Zebra Crosswalk",
     "category": "crosswalk",
-    "position": [25, 0.045, 88],
-    "width": 7,
-    "length": 12,
+    "position": [
+      108,
+      0.045,
+      99
+    ],
+    "width": 5,
+    "length": 14,
     "rotationY": 0,
     "color": "#ffffff",
     "isPedestrian": true
@@ -164,9 +168,13 @@
     "id": "crosswalk-gate2",
     "name": "Gate 2 Zebra Crosswalk",
     "category": "crosswalk",
-    "position": [-55, 0.045, 88],
-    "width": 7,
-    "length": 12,
+    "position": [
+      -9,
+      0.045,
+      102
+    ],
+    "width": 6,
+    "length": 8,
     "rotationY": 0,
     "color": "#ffffff",
     "isPedestrian": true
@@ -175,7 +183,11 @@
     "id": "crosswalk-gate3",
     "name": "Gate 3 Zebra Crosswalk",
     "category": "crosswalk",
-    "position": [-95, 0.045, 88],
+    "position": [
+      -125,
+      0.045,
+      98
+    ],
     "width": 7,
     "length": 12,
     "rotationY": 0,

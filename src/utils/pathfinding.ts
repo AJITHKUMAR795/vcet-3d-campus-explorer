@@ -1,5 +1,6 @@
-import { NavigationNode, NavigationEdge, NavigationRoute } from '@/types/campus';
+import { NavigationNode, NavigationEdge, NavigationRoute, Building } from '@/types/campus';
 import pathsData from '@/data/paths.json';
+import buildingsData from '@/data/buildings.json';
 import { getDistanceMeters, getBearing, getTurnInstruction } from './geoUtils';
 
 interface GeoJSONFeature {
@@ -73,15 +74,43 @@ export function findShortestPath(
 ): NavigationRoute | null {
   const { nodes, adjList, buildingNodeMap } = loadCampusGraph();
 
-  // Resolve start node
+  // Resolve start node (with automatic proximity fallback for new buildings)
   let startNodeId = nodes.has(startIdentifier)
     ? startIdentifier
     : buildingNodeMap.get(startIdentifier);
 
-  // Resolve end node
+  if (!startNodeId) {
+    const b = (buildingsData as Building[]).find((x) => x.id === startIdentifier);
+    if (b) {
+      let minDist = Infinity;
+      nodes.forEach((n, nid) => {
+        const d = getDistanceMeters([n.localX, n.localZ], [b.position[0], b.position[2]]);
+        if (d < minDist) {
+          minDist = d;
+          startNodeId = nid;
+        }
+      });
+    }
+  }
+
+  // Resolve end node (with automatic proximity fallback for new buildings)
   let endNodeId = nodes.has(endIdentifier)
     ? endIdentifier
     : buildingNodeMap.get(endIdentifier);
+
+  if (!endNodeId) {
+    const b = (buildingsData as Building[]).find((x) => x.id === endIdentifier);
+    if (b) {
+      let minDist = Infinity;
+      nodes.forEach((n, nid) => {
+        const d = getDistanceMeters([n.localX, n.localZ], [b.position[0], b.position[2]]);
+        if (d < minDist) {
+          minDist = d;
+          endNodeId = nid;
+        }
+      });
+    }
+  }
 
   if (!startNodeId || !endNodeId || !nodes.has(startNodeId) || !nodes.has(endNodeId)) {
     console.error(`Invalid navigation endpoints: start=${startIdentifier}, end=${endIdentifier}`);

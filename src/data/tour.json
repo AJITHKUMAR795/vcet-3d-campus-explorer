@@ -5,9 +5,17 @@
     "title": "VCET Main Entrance & Gate 1",
     "buildingId": "vcet-main-gate",
     "headline": "Welcome to Velalar College of Engineering and Technology",
-    "cameraPosition": [25, 25, 140],
-    "cameraTarget": [25, 5, 88],
-    "image": "/images/main-block.jpg",
+    "cameraPosition": [
+      25,
+      25,
+      140
+    ],
+    "cameraTarget": [
+      25,
+      5,
+      88
+    ],
+    "image": "/images/campus-building-wide.jpg",
     "description": "Welcome to VCET, Thindal, Erode! The college was founded in 2001 by the Vellalar Educational Trust. The main ceremonial entrance leads directly into the central palm-lined avenue connecting all engineering departments.",
     "highlights": [
       "24/7 Security checkpoint with visitor sign-in",
@@ -21,9 +29,17 @@
     "title": "VCET Main Block (Square Block)",
     "buildingId": "vcet-main-block",
     "headline": "Academic & Administrative Flagship Quadrangle",
-    "cameraPosition": [0, 45, 75],
-    "cameraTarget": [0, 10, 0],
-    "image": "/images/main-block.jpg",
+    "cameraPosition": [
+      0,
+      45,
+      75
+    ],
+    "cameraTarget": [
+      0,
+      10,
+      0
+    ],
+    "image": "/images/main-block-official.jpg",
     "description": "The centerpiece 6-story architectural quadrangle of VCET. Features a distinct white structural frame with warm terracotta accent piers, signature light-blue standing-seam pitched roofs, rooftop solar photovoltaic array, and an iconic white entrance portico.",
     "highlights": [
       "Six-story perimeter quadrangle enclosing a lush landscaped garden",
@@ -37,9 +53,17 @@
     "title": "VCET IT Park",
     "buildingId": "vcet-it-park",
     "headline": "5-Story State-of-the-Art Software Innovation Hub",
-    "cameraPosition": [-75, 32, 110],
-    "cameraTarget": [-75, 10, 60],
-    "image": "/images/campus-overview.png",
+    "cameraPosition": [
+      -75,
+      32,
+      110
+    ],
+    "cameraTarget": [
+      -75,
+      10,
+      60
+    ],
+    "image": "/images/campus-building-wide.jpg",
     "description": "Located along the highway front road beside Gate 2. This 5-story contemporary facility houses specialized software development centers, cloud computing labs, incubation cells, and corporate interview suites.",
     "highlights": [
       "Five-story contemporary rectilinear architecture with glass ribbons",
@@ -53,9 +77,17 @@
     "title": "Civil and Mechanical Engineering Block",
     "buildingId": "vcet-civil-mech-block",
     "headline": "Core Engineering Academic Facility",
-    "cameraPosition": [-85, 32, 55],
-    "cameraTarget": [-85, 10, 5],
-    "image": "/images/labeled-drone-map.png",
+    "cameraPosition": [
+      -85,
+      32,
+      55
+    ],
+    "cameraTarget": [
+      -85,
+      10,
+      5
+    ],
+    "image": "/images/campus-banner-2.jpg",
     "description": "Situated directly behind the IT Park. This 5-story block features a distinctive terracotta upper facade and houses the Mechanical and Civil Engineering lecture theaters, CAD/CAM centers, and structural design studios.",
     "highlights": [
       "Department of Mechanical Engineering & CAD/CAM Simulation Center",
@@ -68,9 +100,17 @@
     "title": "VCET Men's Hostel",
     "buildingId": "vcet-mens-hostel",
     "headline": "On-Campus Male Student Residence",
-    "cameraPosition": [-110, 28, 55],
-    "cameraTarget": [-110, 8, 5],
-    "image": "/images/labeled-drone-map.png",
+    "cameraPosition": [
+      -110,
+      28,
+      55
+    ],
+    "cameraTarget": [
+      -110,
+      8,
+      5
+    ],
+    "image": "/images/campus-journey.jpg",
     "description": "Located along the scenic canal perimeter west of the Civil & Mech block. A 4-story dedicated residential hall offering safe accommodation, steam-cooking mess dining, recreation lounges, and high-speed Wi-Fi.",
     "highlights": [
       "Four-story residential block with solar water heating",
@@ -83,9 +123,17 @@
     "title": "Basketball Ground & Sports Courts",
     "buildingId": "vcet-sports-courts",
     "headline": "Regulation Synthetic Floodlit Court",
-    "cameraPosition": [-45, 24, 55],
-    "cameraTarget": [-45, 3, 15],
-    "image": "/images/main-block-drone.png",
+    "cameraPosition": [
+      -45,
+      24,
+      55
+    ],
+    "cameraTarget": [
+      -45,
+      3,
+      15
+    ],
+    "image": "/images/campus-banner-5.jpg",
     "description": "Located between the Main Block and the Play Ground. Features professional multi-layered synthetic acrylic basketball and volleyball courts equipped with quad high-mast LED floodlights for evening games.",
     "highlights": [
       "Regulation synthetic acrylic court in blue and terracotta",
@@ -98,9 +146,17 @@
     "title": "VCET Play Ground & Indoor Games Complex",
     "buildingId": "vcet-sports-ground",
     "headline": "Multi-Acre Athletic Arena & Fitness Gym",
-    "cameraPosition": [-75, 45, 30],
-    "cameraTarget": [-75, 5, -55],
-    "image": "/images/labeled-drone-map.png",
+    "cameraPosition": [
+      -75,
+      45,
+      30
+    ],
+    "cameraTarget": [
+      -75,
+      5,
+      -55
+    ],
+    "image": "/images/campus-banner-4.jpg",
     "description": "The expansive open athletic ground featured in the campus drone video. Accommodates a 200m running track, football field, cricket pitch, and an indoor sports complex with a fitness gymnasium and badminton courts.",
     "highlights": [
       "200-meter clay athletic track and cricket/football grounds",
@@ -113,9 +169,17 @@
     "title": "VCET L-Block & Canteen",
     "buildingId": "vcet-l-block",
     "headline": "Management Studies & Campus Food Court",
-    "cameraPosition": [50, 32, 115],
-    "cameraTarget": [50, 8, 60],
-    "image": "/images/labeled-drone-map.png",
+    "cameraPosition": [
+      50,
+      32,
+      115
+    ],
+    "cameraTarget": [
+      50,
+      8,
+      60
+    ],
+    "image": "/images/campus-banner-6.jpg",
     "description": "Located on the south-eastern sector of the campus beside the Main Block. Houses the MBA smart seminar theaters, MCA computing laboratories, and the central VCET Canteen with multi-wing dining spaces for 350+ diners.",
     "highlights": [
       "MBA Smart Case Study Lecture Theaters & MCA Labs",
@@ -128,9 +192,17 @@
     "title": "VCET Girls Hostel",
     "buildingId": "vcet-girls-hostel",
     "headline": "Secure Quadrangle Women's Residence",
-    "cameraPosition": [-15, 35, -60],
-    "cameraTarget": [-15, 8, -115],
-    "image": "/images/campus-overview.png",
+    "cameraPosition": [
+      -15,
+      35,
+      -60
+    ],
+    "cameraTarget": [
+      -15,
+      8,
+      -115
+    ],
+    "image": "/images/campus-banner-3.jpg",
     "description": "Located in the quiet northern residential enclave, connected by the campus spine road. A secure 4-story quadrangle enclosing an inner courtyard, housing 420+ female students with resident wardens, private dining mess, and round-the-clock CCTV surveillance.",
     "highlights": [
       "Enclosed quadrangle residential architecture with private courtyard",

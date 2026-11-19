@@ -138,6 +138,8 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
         return renderCampusWell();
       case 'vcet-student-lounge':
         return renderStudentLounge();
+      case 'vcet-generator-room':
+        return renderGeneratorRoom();
       default:
         return renderDefaultBox();
     }
@@ -223,30 +225,84 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
           </mesh>
         </group>
 
-        {/* Grand White Entrance Portico with Columns and "VELALAR" Canopy */}
-        <group position={[0, 0, L / 2 + 4.5]}>
-          {/* Canopy Roof */}
-          <mesh position={[0, 5.2, 0]} castShadow material={wallWhiteMat}>
-            <boxGeometry args={[18, 0.9, 8]} />
+        {/* 1. FRONT SOUTH ENTRANCE: Modern Highway / Gate 2 Portal & Glass Atrium */}
+        <group position={[0, 0, L / 2 + 3.8]}>
+          {/* Glass Atrium Entrance Curtain Wall */}
+          <mesh position={[0, 4.2, -3.5]}>
+            <boxGeometry args={[14, 8, 0.4]} />
+            <primitive object={windowMaterial} attach="material" />
           </mesh>
-          {/* Institutional Crest / Signage Board */}
-          <mesh position={[0, 6.2, 3.9]}>
-            <boxGeometry args={[16, 1.2, 0.2]} />
+          {/* Double Glass Doors */}
+          <mesh position={[0, 1.6, -3.2]}>
+            <boxGeometry args={[4.2, 3.2, 0.1]} />
+            <meshStandardMaterial color="#38bdf8" transparent opacity={0.7} roughness={0.1} />
+          </mesh>
+          {/* Sweeping Cantilever Canopy Roof */}
+          <mesh position={[0, 5.2, 0]} castShadow material={wallWhiteMat}>
+            <boxGeometry args={[18, 0.9, 7.5]} />
+          </mesh>
+          {/* Institutional Signage Board */}
+          <mesh position={[0, 6.1, 3.7]}>
+            <boxGeometry args={[16, 1.1, 0.2]} />
             <meshStandardMaterial color="#0a2540" />
           </mesh>
-          {/* Structural Portico Columns */}
+          {/* Front Entrance Structural Columns */}
           {[-7, -2.5, 2.5, 7].map((colX, i) => (
-            <mesh key={`pcol-${i}`} position={[colX, 2.6, 3.2]} castShadow material={wallWhiteMat}>
-              <cylinderGeometry args={[0.4, 0.45, 5.2, 16]} />
+            <mesh key={`front-pcol-${i}`} position={[colX, 2.6, 3.2]} castShadow material={wallWhiteMat}>
+              <cylinderGeometry args={[0.38, 0.42, 5.2, 16]} />
             </mesh>
           ))}
-          {/* Night Illumination under entrance portico */}
+          {/* Wide Entrance Staircase */}
+          <mesh position={[0, 0.3, 2.0]} receiveShadow>
+            <boxGeometry args={[16, 0.6, 5]} />
+            <meshStandardMaterial color="#cbd5e1" roughness={0.7} />
+          </mesh>
+          {/* Night Illumination under front entrance */}
           {isNight && (
             <pointLight
-              position={[0, 4.2, 3.5]}
+              position={[0, 4.2, 2.5]}
               intensity={22}
               distance={24}
               color="#fef08a"
+              decay={2}
+            />
+          )}
+        </group>
+
+        {/* 2. WEST WING ENTRANCE PORTICO: Iconic "VELALAR" Colonnaded Porch facing Basketball Ground / Driveway */}
+        <group position={[-(W / 2 + 3.8), 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+          {/* Elevated Portico Canopy */}
+          <mesh position={[0, 5.4, 0]} castShadow material={wallWhiteMat}>
+            <boxGeometry args={[16, 1.0, 7.5]} />
+          </mesh>
+          {/* "VELALAR" Arched Institutional Marquee */}
+          <mesh position={[0, 6.4, 3.6]}>
+            <boxGeometry args={[15, 1.3, 0.3]} />
+            <meshStandardMaterial color="#0a2540" />
+          </mesh>
+          {/* Four Classical White Structural Columns */}
+          {[-6, -2, 2, 6].map((colX, i) => (
+            <mesh key={`west-pcol-${i}`} position={[colX, 2.7, 3.2]} castShadow material={wallWhiteMat}>
+              <cylinderGeometry args={[0.42, 0.48, 5.4, 16]} />
+            </mesh>
+          ))}
+          {/* Portico Entrance Steps & Drop-off Apron */}
+          <mesh position={[0, 0.25, 2.2]} receiveShadow>
+            <boxGeometry args={[14, 0.5, 5.5]} />
+            <meshStandardMaterial color="#e2e8f0" roughness={0.6} />
+          </mesh>
+          {/* Direct Ground-Floor Lobby Passage */}
+          <mesh position={[0, 2.2, -3.5]}>
+            <boxGeometry args={[5, 4.2, 0.3]} />
+            <meshStandardMaterial color="#0f172a" roughness={0.9} />
+          </mesh>
+          {/* Night Illumination under West Portico */}
+          {isNight && (
+            <pointLight
+              position={[0, 4.4, 2.5]}
+              intensity={24}
+              distance={25}
+              color="#fed7aa"
               decay={2}
             />
           )}
@@ -538,7 +594,7 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
     );
   };
 
-  // 10. VCET Canteen & Dining Food Court
+  // 10. VCET Canteen & Dining Food Court (Finished in white matching L-Block)
   const renderCanteen = () => {
     const W = building.dimensions.outerWidth || 44;
     const L = building.dimensions.outerLength || 22;
@@ -546,18 +602,18 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
 
     return (
       <group>
-        {/* Main dining hall body */}
-        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallCreamMat}>
+        {/* Main dining hall body in pure white matching L-Block */}
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
           <boxGeometry args={[W, H, L]} />
         </mesh>
-        {/* Clean rectangular dining hall roof with overhang eaves (no square pyramid) */}
+        {/* Clean rectangular dining hall roof with overhang eaves matching L-Block slate */}
         <mesh position={[0, H + 0.45, 0]} castShadow material={slateRoofMaterial}>
           <boxGeometry args={[W + 2.5, 0.7, L + 2.5]} />
         </mesh>
         {/* Raised central industrial ventilation clerestory monitor */}
         <mesh position={[0, H + 1.1, 0]} castShadow>
           <boxGeometry args={[W * 0.6, 0.8, L * 0.45]} />
-          <meshStandardMaterial color="#ea580c" roughness={0.4} />
+          <meshStandardMaterial color="#475569" roughness={0.4} />
         </mesh>
         {/* Large dining veranda glass windows */}
         {[-L * 0.25, L * 0.25].map((zPos, zi) => (
@@ -566,6 +622,17 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
             <primitive object={windowMaterial} attach="material" />
           </mesh>
         ))}
+        {/* Front outdoor dining veranda with white perimeter pillars */}
+        <group position={[0, 0, L / 2 + 2.5]}>
+          <mesh position={[0, H * 0.85, 0]} castShadow material={wallWhiteMat}>
+            <boxGeometry args={[W - 6, 0.4, 4.5]} />
+          </mesh>
+          {[-W / 3, 0, W / 3].map((vx, vi) => (
+            <mesh key={`cant-vcol-${vi}`} position={[vx, (H * 0.85) / 2, 1.8]} castShadow material={wallWhiteMat}>
+              <cylinderGeometry args={[0.25, 0.25, H * 0.85, 12]} />
+            </mesh>
+          ))}
+        </group>
       </group>
     );
   };
@@ -827,6 +894,97 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
         {/* Warm Interior Lighting at Night */}
         {isNight && (
           <pointLight position={[0, 3.5, 0]} intensity={25} distance={25} color="#fed7aa" decay={2} />
+        )}
+      </group>
+    );
+  };
+
+  // 18. VCET Campus Generator Room & Power Substation
+  const renderGeneratorRoom = () => {
+    const W = building.dimensions.outerWidth || 16;
+    const L = building.dimensions.outerLength || 10;
+    const H = building.dimensions.height || 4.8;
+
+    return (
+      <group>
+        {/* Main Industrial Powerhouse Concrete Building */}
+        <mesh position={[0, H / 2, 0]} castShadow receiveShadow material={wallWhiteMat}>
+          <boxGeometry args={[W, H, L]} />
+        </mesh>
+
+        {/* Industrial Concrete Slab Roof with Overhang */}
+        <mesh position={[0, H + 0.3, 0]} castShadow material={slateRoofMaterial}>
+          <boxGeometry args={[W + 1.5, 0.6, L + 1.5]} />
+        </mesh>
+
+        {/* Industrial Metal Shutter Doors */}
+        <mesh position={[-W * 0.25, H * 0.4, L / 2 + 0.05]}>
+          <boxGeometry args={[4.5, H * 0.75, 0.1]} />
+          <meshStandardMaterial color="#334155" metalness={0.8} roughness={0.3} />
+        </mesh>
+        <mesh position={[W * 0.25, H * 0.4, L / 2 + 0.05]}>
+          <boxGeometry args={[4.5, H * 0.75, 0.1]} />
+          <meshStandardMaterial color="#334155" metalness={0.8} roughness={0.3} />
+        </mesh>
+
+        {/* Acoustic Ventilation Louver Panels on Sides */}
+        {[-W / 2 - 0.05, W / 2 + 0.05].map((lx, li) => (
+          <mesh key={`gen-louver-${li}`} position={[lx, H * 0.55, 0]}>
+            <boxGeometry args={[0.1, H * 0.5, L * 0.6]} />
+            <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.5} />
+          </mesh>
+        ))}
+
+        {/* Yellow-and-Black Hazard Safety Warning Stripe */}
+        <mesh position={[0, 0.2, L / 2 + 0.06]}>
+          <boxGeometry args={[W - 0.5, 0.35, 0.05]} />
+          <meshStandardMaterial color="#eab308" roughness={0.5} />
+        </mesh>
+
+        {/* Electrical Caution / Danger Board */}
+        <mesh position={[0, H * 0.78, L / 2 + 0.08]}>
+          <boxGeometry args={[3.2, 0.9, 0.05]} />
+          <meshStandardMaterial color="#dc2626" />
+        </mesh>
+
+        {/* Twin Exterior Heavy-Duty Diesel Generator (DG) Acoustic Units */}
+        {[-3.5, 3.5].map((gx, gi) => (
+          <group key={`dg-unit-${gi}`} position={[gx, 1.4, -L / 2 - 2.8]}>
+            {/* DG Enclosure Body (Industrial Green / Slate) */}
+            <mesh castShadow receiveShadow position={[0, 0, 0]}>
+              <boxGeometry args={[3.2, 2.6, 4.2]} />
+              <meshStandardMaterial color="#15803d" metalness={0.6} roughness={0.4} />
+            </mesh>
+            {/* Intake Air Grill */}
+            <mesh position={[0, 0.3, -2.15]}>
+              <boxGeometry args={[2.4, 1.6, 0.1]} />
+              <meshStandardMaterial color="#0f172a" />
+            </mesh>
+            {/* Vertical Chrome/Dark Silencer Exhaust Stack */}
+            <mesh position={[0.8, 2.4, 0.8]} castShadow>
+              <cylinderGeometry args={[0.15, 0.15, 2.2, 16]} />
+              <meshStandardMaterial color="#475569" metalness={0.85} roughness={0.2} />
+            </mesh>
+            {/* Rain Cap on exhaust stack */}
+            <mesh position={[0.8, 3.5, 0.8]}>
+              <coneGeometry args={[0.3, 0.3, 16]} />
+              <meshStandardMaterial color="#1e293b" metalness={0.8} />
+            </mesh>
+          </group>
+        ))}
+
+        {/* Transformer Enclosure Safety Fencing */}
+        <mesh position={[0, 1.2, -L / 2 - 5.5]} receiveShadow>
+          <boxGeometry args={[W + 2, 2.4, 0.1]} />
+          <meshStandardMaterial color="#475569" wireframe={true} />
+        </mesh>
+
+        {/* Night Security / Hazard Floodlights */}
+        {isNight && (
+          <>
+            <pointLight position={[0, H + 0.8, L / 2 + 1]} intensity={18} distance={20} color="#fef08a" decay={2} />
+            <pointLight position={[0, 3.5, -L / 2 - 3]} intensity={14} distance={18} color="#38bdf8" decay={2} />
+          </>
         )}
       </group>
     );

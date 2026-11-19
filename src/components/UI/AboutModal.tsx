@@ -88,7 +88,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 <strong className="text-emerald-300">Verified:</strong> Square Block, L-Block, VCET Canteen, Workshops, Auditorium, Sports Grounds, and the northern VCET Girls Hostel.
               </li>
               <li>
-                <strong className="text-sky-300">Campus Boundaries:</strong> Neighboring institutions (Vellalar College for Women, VET Institute of Arts & Science, and Bharathi Vidya Bhavan School) are strictly rendered as simplified context masses.
+                <strong className="text-sky-300">Campus Boundaries:</strong> Vellalar Educational Trust educational institutions including VCET and VET Institute of Arts & Science are represented, with neighboring context (Vellalar College for Women and Bharathi Vidya Bhavan School) rendered as simplified footprints.
               </li>
               <li>
                 <strong className="text-amber-300">Girls Hostel Road:</strong> Mapped along the verified internal north campus access spine road.
