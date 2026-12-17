@@ -11,6 +11,13 @@ import { LivingCampus } from './LivingCampus';
 import { exploreSound } from './soundEngine';
 import { publishExploreTelemetry } from './telemetryStore';
 import {
+  getActiveTrafficCount,
+  getDrivableCarOBB,
+  getTrafficOBB,
+  resolveCircleAgainstOBB,
+  setDrivableCarOBB,
+} from './vehicleCollision';
+import {
   ExplorePhase,
   ExploreSettings,
   NearbyPrompt,
@@ -46,6 +53,37 @@ function computeGear(speedKmh: number, reverse: boolean): string {
   if (speedKmh < 54) return '3';
   if (speedKmh < 72) return '4';
   return '5';
+}
+
+function resolvePersonAgainstAllVehicles(
+  px: number,
+  pz: number,
+  radius: number
+): [number, number] {
+  let x = px;
+  let z = pz;
+  [x, z] = resolveCircleAgainstOBB(x, z, radius, getDrivableCarOBB());
+  const tCount = getActiveTrafficCount();
+  for (let i = 0; i < tCount; i++) {
+    [x, z] = resolveCircleAgainstOBB(x, z, radius, getTrafficOBB(i));
+  }
+  return [x, z];
+}
+
+function resolveCarAgainstTraffic(px: number, pz: number, radius: number): [number, number, boolean] {
+  let x = px;
+  let z = pz;
+  let hit = false;
+  const tCount = getActiveTrafficCount();
+  for (let i = 0; i < tCount; i++) {
+    const [nx, nz, didHit] = resolveCircleAgainstOBB(x, z, radius, getTrafficOBB(i));
+    if (didHit) {
+      x = nx;
+      z = nz;
+      hit = true;
+    }
+  }
+  return [x, z, hit];
 }
 
 function detectCurrentZone(x: number, z: number, buildings: Building[]): string {
@@ -381,84 +419,106 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
         const targetX = carPos.current.x - Math.sin(carYaw.current) * carSpeed.current * dt;
         const targetZ = carPos.current.z - Math.cos(carYaw.current) * carSpeed.current * dt;
 
-        if (collider) {
-          const totalDx = targetX - carPos.current.x;
-          const totalDz = targetZ - carPos.current.z;
-          const dist = Math.hypot(totalDx, totalDz);
-          const steps = Math.max(1, Math.ceil(dist / 0.18));
-          let rx = carPos.current.x;
-          let rz = carPos.current.z;
-          for (let s = 0; s < steps; s++) {
-            [rx, rz] = collider.resolveHorizontal(
-              rx + totalDx / steps,
-              0.1,
-              rz + totalDz / steps,
-              1.45,
-              1.5,
-              0.65
-            );
-          }
-          if (Math.hypot(rx - targetX, rz - targetZ) > 0.25) {
-            carSpeed.current *= 0.6;
-          }
-          carPos.current.x = rx;
-          carPos.current.z = rz;
-          carPos.current.y = Math.min(0.45, collider.sampleGroundY(rx, rz, 0.8));
-        } else {
-          carPos.current.x = targetX;
-          carPos.current.z = targetZ;
-        }
-
-        playerPos.current.copy(carPos.current);
-        playerYaw.current = carYaw.current;
-        playerSpeed.current = Math.abs(carSpeed.current);
-      } else {
-        // ---- ON-FOOT AVATAR PHYSICS ----
-        const sprinting = Boolean(keys['ShiftLeft'] || keys['ShiftRight'] || touch.sprint);
-        const moveMag = Math.hypot(clampedFwd, clampedRight);
-
-        if (moveMag > 0.05) {
-          const moveSpeed = sprinting ? 11.2 : 6.4;
-          const normFwd = clampedFwd / Math.max(1, moveMag);
-          const normRight = clampedRight / Math.max(1, moveMag);
-
-          // Forward vector in world along camYaw: (-sin(yaw), -cos(yaw))
-          // Right vector in world along camYaw: (cos(yaw), -sin(yaw))
-          const dx = (-Math.sin(camYaw.current) * normFwd + Math.cos(camYaw.current) * normRight) * moveSpeed * dt;
-          const dz = (-Math.cos(camYaw.current) * normFwd - Math.sin(camYaw.current) * normRight) * moveSpeed * dt;
-
           if (collider) {
-            // Sub-step horizontal collision in <= 0.12m steps so fast sprinting never tunnels through thin walls
-            const stepDist = Math.hypot(dx, dz);
-            const steps = Math.max(1, Math.ceil(stepDist / 0.12));
-            let rx = playerPos.current.x;
-            let rz = playerPos.current.z;
+            const totalDx = targetX - carPos.current.x;
+            const totalDz = targetZ - carPos.current.z;
+            const dist = Math.hypot(totalDx, totalDz);
+            const steps = Math.max(1, Math.ceil(dist / 0.18));
+            let rx = carPos.current.x;
+            let rz = carPos.current.z;
+            let hitTraffic = false;
             for (let s = 0; s < steps; s++) {
               [rx, rz] = collider.resolveHorizontal(
-                rx + dx / steps,
-                playerPos.current.y,
-                rz + dz / steps,
-                0.48,
-                1.72,
-                0.46
+                rx + totalDx / steps,
+                0.1,
+                rz + totalDz / steps,
+                1.45,
+                1.5,
+                0.65
               );
+              const [vx, vz, didHitTraffic] = resolveCarAgainstTraffic(rx, rz, 1.32);
+              rx = vx;
+              rz = vz;
+              if (didHitTraffic) hitTraffic = true;
             }
-            playerPos.current.x = rx;
-            playerPos.current.z = rz;
+            if (hitTraffic || Math.hypot(rx - targetX, rz - targetZ) > 0.25) {
+              carSpeed.current *= hitTraffic ? 0.45 : 0.6;
+            }
+            carPos.current.x = rx;
+            carPos.current.z = rz;
+            carPos.current.y = Math.min(0.45, collider.sampleGroundY(rx, rz, 0.8));
           } else {
-            playerPos.current.x += dx;
-            playerPos.current.z += dz;
+            const [vx, vz, hitTraffic] = resolveCarAgainstTraffic(targetX, targetZ, 1.32);
+            if (hitTraffic) carSpeed.current *= 0.45;
+            carPos.current.x = vx;
+            carPos.current.z = vz;
           }
 
-          const targetAvatarYaw = Math.atan2(-dx, -dz);
-          let yawDiff = targetAvatarYaw - playerYaw.current;
-          while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
-          while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
-          playerYaw.current += yawDiff * Math.min(1, dt * 12);
-          playerSpeed.current = moveSpeed * Math.min(1, moveMag);
+          setDrivableCarOBB(carPos.current.x, carPos.current.z, carYaw.current);
+          playerPos.current.copy(carPos.current);
+          playerYaw.current = carYaw.current;
+          playerSpeed.current = Math.abs(carSpeed.current);
         } else {
-          playerSpeed.current = THREE.MathUtils.lerp(playerSpeed.current, 0, Math.min(1, dt * 12));
-        }
+          setDrivableCarOBB(carPos.current.x, carPos.current.z, carYaw.current);
+          // ---- ON-FOOT AVATAR PHYSICS ----
+          const sprinting = Boolean(keys['ShiftLeft'] || keys['ShiftRight'] || touch.sprint);
+          const moveMag = Math.hypot(clampedFwd, clampedRight);
+
+          if (moveMag > 0.05) {
+            const moveSpeed = sprinting ? 11.2 : 6.4;
+            const normFwd = clampedFwd / Math.max(1, moveMag);
+            const normRight = clampedRight / Math.max(1, moveMag);
+
+            // Forward vector in world along camYaw: (-sin(yaw), -cos(yaw))
+            // Right vector in world along camYaw: (cos(yaw), -sin(yaw))
+            const dx = (-Math.sin(camYaw.current) * normFwd + Math.cos(camYaw.current) * normRight) * moveSpeed * dt;
+            const dz = (-Math.cos(camYaw.current) * normFwd - Math.sin(camYaw.current) * normRight) * moveSpeed * dt;
+
+            if (collider) {
+              // Sub-step horizontal collision in <= 0.12m steps so fast sprinting never tunnels through walls or vehicles
+              const stepDist = Math.hypot(dx, dz);
+              const steps = Math.max(1, Math.ceil(stepDist / 0.12));
+              let rx = playerPos.current.x;
+              let rz = playerPos.current.z;
+              for (let s = 0; s < steps; s++) {
+                [rx, rz] = collider.resolveHorizontal(
+                  rx + dx / steps,
+                  playerPos.current.y,
+                  rz + dz / steps,
+                  0.48,
+                  1.72,
+                  0.46
+                );
+                if (playerPos.current.y < 2.2) {
+                  [rx, rz] = resolvePersonAgainstAllVehicles(rx, rz, 0.48);
+                }
+              }
+              playerPos.current.x = rx;
+              playerPos.current.z = rz;
+            } else {
+              let [rx, rz] = [playerPos.current.x + dx, playerPos.current.z + dz];
+              if (playerPos.current.y < 2.2) {
+                [rx, rz] = resolvePersonAgainstAllVehicles(rx, rz, 0.48);
+              }
+              playerPos.current.x = rx;
+              playerPos.current.z = rz;
+            }
+
+            const targetAvatarYaw = Math.atan2(-dx, -dz);
+            let yawDiff = targetAvatarYaw - playerYaw.current;
+            while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
+            while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
+            playerYaw.current += yawDiff * Math.min(1, dt * 12);
+            playerSpeed.current = moveSpeed * Math.min(1, moveMag);
+          } else {
+            playerSpeed.current = THREE.MathUtils.lerp(playerSpeed.current, 0, Math.min(1, dt * 12));
+            // Push standing avatar cleanly aside if an approaching vehicle contacts them
+            if (playerPos.current.y < 2.2) {
+              const [rx, rz] = resolvePersonAgainstAllVehicles(playerPos.current.x, playerPos.current.z, 0.48);
+              playerPos.current.x = rx;
+              playerPos.current.z = rz;
+            }
+          }
 
         // Jump & Gravity
         const wantJump = Boolean(keys['Space']) || touch.jumpPressed;

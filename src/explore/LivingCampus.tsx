@@ -4,6 +4,13 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { WaypointTarget } from './types';
+import {
+  getDrivableCarOBB,
+  getTrafficOBB,
+  resolveCircleAgainstOBB,
+  setActiveTrafficCount,
+  setTrafficOBB,
+} from './vehicleCollision';
 
 interface LivingCampusProps {
   crowdDensity: number;
@@ -37,12 +44,12 @@ const MAX_CROWD = 36;
 const MAX_TRAFFIC = 10;
 
 const WALK_LANES: Array<[number, number, number, number]> = [
-  [-21.5, 76, -21.5, -42], // Central Promenade N-S (clear of Main Block Portico & Gate 2)
-  [-21.5, -48, -21.5, -120], // Aligned North Spine Road to Girls Hostel
+  [-26.2, 76, -26.2, -42], // Central Promenade West Sidewalk (off active road lane)
+  [-26.2, -48, -26.2, -120], // North Spine West Sidewalk to Girls Hostel
   [-102, 86, -36, 86], // West Campus Front Sidewalk (between Gate 3 and Gate 2)
   [-2, 86, 50, 86], // East Front Sidewalk (between Gate 2 and Canteen)
   [-110, 42, -26, 42], // West Spine Road (IT Park / Mech)
-  [-16, 33, 108, 33], // Front Connector Avenue (Main Block / L-Block)
+  [-16, 27.2, 108, 27.2], // Front Connector North Sidewalk (off active road lane)
   [52, 70, 52, 36], // Open Plaza between Student Lounge and Canteen / L-Block
   [-82, 36, -34, 36], // Basketball Court South Walkway
   [18, -10, 38, -10], // Inside Main Block Open Courtyard Garden
@@ -207,7 +214,50 @@ export const LivingCampus: React.FC<LivingCampusProps> = ({
     const dt = Math.min(delta, 0.033);
     const elapsed = clock.getElapsedTime();
 
-    // Animate Articulated Grounded Pedestrian Crowd
+    // Animate AI Traffic Cars & VCET Shuttle Buses FIRST so OBBs are fresh for crowd avoidance
+    setActiveTrafficCount(activeTraffic);
+    for (let i = 0; i < activeTraffic; i++) {
+      const t = traffic[i];
+      const grp = vehicleRefs.current[i];
+
+      let x = 0;
+      let z = 0;
+      let yaw = 0;
+
+      if (t.lane === 'highway-eb') {
+        t.pos += t.speed * dt;
+        if (t.pos > 142) t.pos = -168;
+        x = t.pos;
+        z = 101.5;
+        yaw = Math.PI / 2;
+      } else if (t.lane === 'highway-wb') {
+        t.pos -= t.speed * dt;
+        if (t.pos < -168) t.pos = 142;
+        x = t.pos;
+        z = 94.5;
+        yaw = -Math.PI / 2;
+      } else if (t.lane === 'promenade') {
+        t.pos += t.speed * 0.65 * dt;
+        if (t.pos > 72) t.pos = -35;
+        x = -21;
+        z = t.pos;
+        yaw = 0;
+      } else {
+        t.pos += t.speed * 0.65 * dt;
+        if (t.pos > 110) t.pos = -12;
+        x = t.pos;
+        z = 33;
+        yaw = Math.PI / 2;
+      }
+
+      setTrafficOBB(i, x, z, yaw, t.isBus ? 1.28 : 1.04, t.isBus ? 3.92 : 2.28);
+      if (grp) {
+        grp.position.set(x, 0, z);
+        grp.rotation.set(0, yaw, 0);
+      }
+    }
+
+    // Animate Articulated Grounded Pedestrian Crowd (with strict vehicle OBB collision/yield)
     if (
       activeCrowd > 0 &&
       pedTorsoRef.current &&
@@ -218,24 +268,49 @@ export const LivingCampus: React.FC<LivingCampusProps> = ({
       pedHeadRef.current &&
       pedHairRef.current
     ) {
+      const drivableOBB = getDrivableCarOBB();
       for (let i = 0; i < activeCrowd; i++) {
         const p = peds[i];
         const dist = Math.hypot(p.x1 - p.x0, p.z1 - p.z0) || 1;
-        p.progress += (p.speed * dt * p.dir) / dist;
-        if (p.progress > 1) {
-          p.progress = 1;
-          p.dir = -1;
-        } else if (p.progress < 0) {
-          p.progress = 0;
-          p.dir = 1;
+        const nextProgress = p.progress + (p.speed * dt * p.dir) / dist;
+        const clampedNext = Math.max(0, Math.min(1, nextProgress));
+        let px = p.x0 + (p.x1 - p.x0) * clampedNext;
+        let pz = p.z0 + (p.z1 - p.z0) * clampedNext;
+
+        // Check if next position contacts drivable car or any live AI vehicle
+        let blockedByVehicle = false;
+        [px, pz, blockedByVehicle] = resolveCircleAgainstOBB(px, pz, 0.48, drivableOBB);
+        for (let ti = 0; ti < activeTraffic; ti++) {
+          const [vx, vz, hit] = resolveCircleAgainstOBB(px, pz, 0.48, getTrafficOBB(ti));
+          if (hit) {
+            px = vx;
+            pz = vz;
+            blockedByVehicle = true;
+          }
         }
 
-        const px = p.x0 + (p.x1 - p.x0) * p.progress;
-        const pz = p.z0 + (p.z1 - p.z0) * p.progress;
+        let isWalking = !blockedByVehicle;
+        if (!blockedByVehicle) {
+          p.progress = nextProgress;
+          if (p.progress > 1) {
+            p.progress = 1;
+            p.dir = -1;
+          } else if (p.progress < 0) {
+            p.progress = 0;
+            p.dir = 1;
+          }
+          px = p.x0 + (p.x1 - p.x0) * p.progress;
+          pz = p.z0 + (p.z1 - p.z0) * p.progress;
+        } else {
+          // Reverse cleanly away from parked vehicles so crowd never gets stuck pushing a bumper
+          p.dir = p.dir === 1 ? -1 : 1;
+          isWalking = false;
+        }
+
         const yaw = Math.atan2((p.x1 - p.x0) * p.dir, (p.z1 - p.z0) * p.dir);
         const phase = elapsed * (p.speed * 4.2) + p.bobOffset;
-        const stride = Math.sin(phase) * 0.48;
-        const bob = Math.abs(Math.cos(phase)) * 0.035;
+        const stride = isWalking ? Math.sin(phase) * 0.48 : 0;
+        const bob = isWalking ? Math.abs(Math.cos(phase)) * 0.035 : 0;
 
         const sinY = Math.sin(yaw);
         const cosY = Math.cos(yaw);
@@ -295,46 +370,6 @@ export const LivingCampus: React.FC<LivingCampusProps> = ({
       pedRightArmRef.current.instanceMatrix.needsUpdate = true;
       pedHeadRef.current.instanceMatrix.needsUpdate = true;
       pedHairRef.current.instanceMatrix.needsUpdate = true;
-    }
-
-    // Animate AI Traffic Cars & VCET Shuttle Buses
-    for (let i = 0; i < activeTraffic; i++) {
-      const t = traffic[i];
-      const grp = vehicleRefs.current[i];
-      if (!grp) continue;
-
-      let x = 0;
-      let z = 0;
-      let yaw = 0;
-
-      if (t.lane === 'highway-eb') {
-        t.pos += t.speed * dt;
-        if (t.pos > 142) t.pos = -168;
-        x = t.pos;
-        z = 101.5;
-        yaw = Math.PI / 2;
-      } else if (t.lane === 'highway-wb') {
-        t.pos -= t.speed * dt;
-        if (t.pos < -168) t.pos = 142;
-        x = t.pos;
-        z = 94.5;
-        yaw = -Math.PI / 2;
-      } else if (t.lane === 'promenade') {
-        t.pos += t.speed * 0.65 * dt;
-        if (t.pos > 72) t.pos = -35;
-        x = -21;
-        z = t.pos;
-        yaw = 0;
-      } else {
-        t.pos += t.speed * 0.65 * dt;
-        if (t.pos > 110) t.pos = -12;
-        x = t.pos;
-        z = 33;
-        yaw = Math.PI / 2;
-      }
-
-      grp.position.set(x, 0, z);
-      grp.rotation.set(0, yaw, 0);
     }
 
     // Pulse GPS Waypoint Beacon
