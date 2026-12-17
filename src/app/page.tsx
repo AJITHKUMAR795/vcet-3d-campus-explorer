@@ -95,11 +95,20 @@ export default function Home() {
     jumpPressed: false,
   });
 
-  // Erode Solar & Day/Night State
+  // Erode Solar & Day/Night State (deterministic initial value for clean SSR hydration; syncs on mount)
   const [isSyncWithErode, setIsSyncWithErode] = useState<boolean>(true);
-  const [currentTimeDecimal, setCurrentTimeDecimal] = useState<number>(() =>
-    getCurrentErodeTimeDecimal()
-  );
+  const [currentTimeDecimal, setCurrentTimeDecimal] = useState<number>(12.0);
+
+  // Support optional ?mode=explore direct link
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'explore') {
+        setViewMode('explore');
+        setExplorePhase('title');
+      }
+    }
+  }, []);
 
   // Sync clock with live Erode wall-clock time every 10 seconds if enabled
   useEffect(() => {
