@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { Navbar } from '@/components/UI/Navbar';
 import { BuildingDrawer } from '@/components/BuildingInfo/BuildingDrawer';
@@ -9,6 +9,19 @@ import { TourOverlay } from '@/components/OrientationTour/TourOverlay';
 import { FloatingControls } from '@/components/UI/FloatingControls';
 import { AboutModal } from '@/components/UI/AboutModal';
 import { TimeController } from '@/components/UI/TimeController';
+import { ExploreOverlayHUD } from '@/explore/ui/ExploreOverlayHUD';
+import { CampusWorldMapModal } from '@/explore/ui/CampusWorldMapModal';
+import { ExploreSettingsModal } from '@/explore/ui/ExploreSettingsModal';
+import { exploreSound } from '@/explore/soundEngine';
+import {
+  AppViewMode,
+  DEFAULT_EXPLORE_SETTINGS,
+  ExplorePhase,
+  ExploreSettings,
+  ExploreTelemetry,
+  TouchInputState,
+  WaypointTarget,
+} from '@/explore/types';
 import { Building, NavigationRoute, RoadSegment, TreeItem } from '@/types/campus';
 import buildingsData from '@/data/buildings.json';
 import roadsData from '@/data/roads.json';
@@ -41,6 +54,20 @@ const CampusCanvas = dynamic(
   }
 );
 
+const INITIAL_TELEMETRY: ExploreTelemetry = {
+  playerPos: [-12, 0.1, 78],
+  playerYaw: 0,
+  carPos: [-20, 0.02, 74],
+  carYaw: 0,
+  inCar: false,
+  speedKmh: 0,
+  gear: '1',
+  currentZone: 'VCET ENTRANCE GATE 2 & SHADED PARKING',
+  nearbyPrompt: null,
+  waypointDistanceMeters: null,
+  waypointBearingRad: null,
+};
+
 export default function Home() {
   // Finalized campus data
   const [buildings] = useState<Building[]>(buildingsData as Building[]);
@@ -49,6 +76,24 @@ export default function Home() {
 
   const [roads] = useState<RoadSegment[]>(roadsData as RoadSegment[]);
   const [trees] = useState<TreeItem[]>(treesData as TreeItem[]);
+
+  // View Mode: Aerial Map vs Shibuya-style Open-World Explore Mode
+  const [viewMode, setViewMode] = useState<AppViewMode>('aerial');
+  const [explorePhase, setExplorePhase] = useState<ExplorePhase>('title');
+  const [exploreSettings, setExploreSettings] = useState<ExploreSettings>(DEFAULT_EXPLORE_SETTINGS);
+  const [exploreTelemetry, setExploreTelemetry] = useState<ExploreTelemetry>(INITIAL_TELEMETRY);
+  const [exploreWaypoint, setExploreWaypoint] = useState<WaypointTarget | null>(null);
+  const [isWorldMapOpen, setIsWorldMapOpen] = useState(false);
+  const [isExploreSettingsOpen, setIsExploreSettingsOpen] = useState(false);
+  const [resetExploreSignal, setResetExploreSignal] = useState(0);
+  const [interactExploreSignal, setInteractExploreSignal] = useState(0);
+
+  const touchInputRef = useRef<TouchInputState>({
+    moveX: 0,
+    moveY: 0,
+    sprint: false,
+    jumpPressed: false,
+  });
 
   // Erode Solar & Day/Night State
   const [isSyncWithErode, setIsSyncWithErode] = useState<boolean>(true);
@@ -80,12 +125,44 @@ export default function Home() {
   const [activeRoute, setActiveRoute] = useState<NavigationRoute | null>(null);
   const [isAboutOpen, setIsAboutOpen] = useState<boolean>(false);
 
-  // Camera Target Animation State
+  // Camera Target Animation State (Aerial View)
   const [cameraTargetState, setCameraTargetState] = useState<{
     position: [number, number, number];
     target: [number, number, number];
     duration?: number;
   } | null>(null);
+
+  // Global keyboard shortcuts for Explore Mode (M = World Map, Esc = Pause / Close)
+  useEffect(() => {
+    if (viewMode !== 'explore') return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.code === 'KeyM' && !e.repeat) {
+        setIsWorldMapOpen((prev) => {
+          const next = !prev;
+          if (next && document.pointerLockElement) document.exitPointerLock();
+          return next;
+        });
+      } else if (e.code === 'Escape') {
+        if (isWorldMapOpen) {
+          setIsWorldMapOpen(false);
+        } else if (isExploreSettingsOpen) {
+          setIsExploreSettingsOpen(false);
+        } else if (selectedBuildingId) {
+          setSelectedBuildingId(null);
+        } else if (explorePhase === 'playing') {
+          if (document.pointerLockElement) document.exitPointerLock();
+          setExplorePhase('paused');
+        } else if (explorePhase === 'paused') {
+          setExplorePhase('playing');
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [viewMode, explorePhase, isWorldMapOpen, isExploreSettingsOpen, selectedBuildingId]);
 
   // Selected building record
   const selectedBuilding = useMemo(() => {
@@ -96,25 +173,27 @@ export default function Home() {
   const handleSelectBuilding = useCallback(
     (id: string) => {
       setSelectedBuildingId(id);
-      const b = buildings.find((item) => item.id === id);
-      if (b) {
-        const camY = Math.max(b.dimensions.height + 25, 30);
-        const camZ = b.position[2] + Math.max(b.dimensions.outerLength / 2 + 45, 55);
-        const camX = b.position[0] + 15;
+      if (viewMode === 'aerial') {
+        const b = buildings.find((item) => item.id === id);
+        if (b) {
+          const camY = Math.max(b.dimensions.height + 25, 30);
+          const camZ = b.position[2] + Math.max(b.dimensions.outerLength / 2 + 45, 55);
+          const camX = b.position[0] + 15;
 
-        setCameraTargetState({
-          position: [camX, camY, camZ],
-          target: [b.position[0], b.dimensions.height * 0.4, b.position[2]],
-          duration: 1.6,
-        });
+          setCameraTargetState({
+            position: [camX, camY, camZ],
+            target: [b.position[0], b.dimensions.height * 0.4, b.position[2]],
+            duration: 1.6,
+          });
+        }
       }
     },
-    [buildings]
+    [buildings, viewMode]
   );
 
   // Time Scrubbing Callback
   const handleTimeChange = useCallback((newDecimalHour: number) => {
-    setIsSyncWithErode(false); // Switch to manual control when scrubbing
+    setIsSyncWithErode(false);
     setCurrentTimeDecimal(newDecimalHour);
   }, []);
 
@@ -149,24 +228,24 @@ export default function Home() {
   const handleOpenNavigation = useCallback((destinationId?: string) => {
     setNavigationDestId(destinationId || null);
     setIsNavigating(true);
-  }, []);
+    if (viewMode === 'explore') {
+      setViewMode('aerial');
+    }
+  }, [viewMode]);
 
   // Focus camera along navigation route
-  const handleFocusRoute = useCallback(
-    (route: NavigationRoute) => {
-      setActiveRoute(route);
-      if (route.pathNodes && route.pathNodes.length > 0) {
-        const midIdx = Math.floor(route.pathNodes.length / 2);
-        const midPoint = route.pathNodes[midIdx];
-        setCameraTargetState({
-          position: [midPoint.localX + 20, 75, midPoint.localZ + 75],
-          target: [midPoint.localX, 0, midPoint.localZ],
-          duration: 2.0,
-        });
-      }
-    },
-    []
-  );
+  const handleFocusRoute = useCallback((route: NavigationRoute) => {
+    setActiveRoute(route);
+    if (route.pathNodes && route.pathNodes.length > 0) {
+      const midIdx = Math.floor(route.pathNodes.length / 2);
+      const midPoint = route.pathNodes[midIdx];
+      setCameraTargetState({
+        position: [midPoint.localX + 20, 75, midPoint.localZ + 75],
+        target: [midPoint.localX, 0, midPoint.localZ],
+        duration: 2.0,
+      });
+    }
+  }, []);
 
   // Guided Campus Orientation Tour Handlers
   const handleStartTour = useCallback(() => {
@@ -224,10 +303,37 @@ export default function Home() {
     handleResetCamera();
   }, [handleResetCamera]);
 
+  // Mode transitions
+  const handleEnterExploreMode = useCallback(() => {
+    setSelectedBuildingId(null);
+    setIsTouring(false);
+    setIsNavigating(false);
+    setViewMode('explore');
+    setExplorePhase('title');
+  }, []);
+
+  const handleExitExploreMode = useCallback(() => {
+    if (document.pointerLockElement) document.exitPointerLock();
+    setIsWorldMapOpen(false);
+    setIsExploreSettingsOpen(false);
+    setViewMode('aerial');
+    handleSetCameraPreset('aerialDefault');
+  }, [handleSetCameraPreset]);
+
+  const handleStartOrResumeExplore = useCallback(() => {
+    exploreSound.resume();
+    setExplorePhase('playing');
+  }, []);
+
+  const handleUpdateExploreSettings = useCallback((patch: Partial<ExploreSettings>) => {
+    setExploreSettings((prev) => ({ ...prev, ...patch }));
+  }, []);
+
   return (
     <main className="relative w-screen h-screen overflow-hidden bg-slate-950 font-sans">
       {/* 3D Canvas Viewport */}
       <CampusCanvas
+        viewMode={viewMode}
         buildings={buildings}
         selectedBuildingId={selectedBuildingId}
         hoveredBuildingId={hoveredBuildingId}
@@ -239,22 +345,121 @@ export default function Home() {
         cameraTargetState={cameraTargetState}
         activeRoute={activeRoute}
         isTouring={isTouring}
+        explorePhase={explorePhase}
+        exploreSettings={exploreSettings}
+        exploreWaypoint={exploreWaypoint}
+        touchInputRef={touchInputRef}
+        resetExploreSignal={resetExploreSignal}
+        interactExploreSignal={interactExploreSignal}
+        onExploreTelemetry={setExploreTelemetry}
+        onExplorePause={() => setExplorePhase('paused')}
+        onClearWaypoint={() => setExploreWaypoint(null)}
       />
 
-      {/* Top Navigation Bar */}
-      <Navbar
-        buildings={buildings}
-        solarState={solarState}
-        isSyncWithErode={isSyncWithErode}
-        onSelectBuilding={handleSelectBuilding}
-        onOpenNavigation={handleOpenNavigation}
-        onStartTour={handleStartTour}
-        onOpenAbout={() => setIsAboutOpen(true)}
-        onToggleTime={() => setIsTimeOpen((prev) => !prev)}
-        onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
-      />
+      {/* Aerial Mode UI */}
+      {viewMode === 'aerial' && (
+        <>
+          <Navbar
+            buildings={buildings}
+            solarState={solarState}
+            isSyncWithErode={isSyncWithErode}
+            onSelectBuilding={handleSelectBuilding}
+            onOpenNavigation={handleOpenNavigation}
+            onStartTour={handleStartTour}
+            onOpenAbout={() => setIsAboutOpen(true)}
+            onToggleTime={() => setIsTimeOpen((prev) => !prev)}
+            onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
+            onEnterExploreMode={handleEnterExploreMode}
+          />
 
-      {/* Building Information Drawer */}
+          {isNavigating && (
+            <NavigationModal
+              buildings={buildings}
+              initialDestinationId={navigationDestId || selectedBuildingId}
+              onClose={() => {
+                setIsNavigating(false);
+                setActiveRoute(null);
+              }}
+              onRouteCalculated={setActiveRoute}
+              onFocusRoute={handleFocusRoute}
+            />
+          )}
+
+          {isTouring && (
+            <TourOverlay
+              currentStopIndex={currentTourStopIndex}
+              onNext={handleNextTourStop}
+              onPrev={handlePrevTourStop}
+              onExit={handleExitTour}
+              onSelectStop={handleSelectTourStop}
+            />
+          )}
+
+          <FloatingControls
+            solarState={solarState}
+            isSyncWithErode={isSyncWithErode}
+            onToggleTime={() => setIsTimeOpen((prev) => !prev)}
+            onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
+            onResetCamera={handleResetCamera}
+            onSetCameraPreset={handleSetCameraPreset}
+            onStartTour={handleStartTour}
+            onToggleNavigation={() => setIsNavigating((prev) => !prev)}
+            onEnterExploreMode={handleEnterExploreMode}
+            onOpenAbout={() => setIsAboutOpen(true)}
+            isTouring={isTouring}
+          />
+        </>
+      )}
+
+      {/* Shibuya-Style Open-World Explore Mode HUD & Overlays */}
+      {viewMode === 'explore' && (
+        <>
+          <ExploreOverlayHUD
+            phase={explorePhase}
+            buildings={buildings}
+            roads={roads}
+            solarState={solarState}
+            telemetry={exploreTelemetry}
+            settings={exploreSettings}
+            waypoint={exploreWaypoint}
+            touchInputRef={touchInputRef}
+            onStartOrResume={handleStartOrResumeExplore}
+            onPause={() => setExplorePhase('paused')}
+            onOpenWorldMap={() => setIsWorldMapOpen(true)}
+            onOpenSettings={() => setIsExploreSettingsOpen(true)}
+            onToggleTime={() => setIsTimeOpen((prev) => !prev)}
+            onToggleMute={() =>
+              handleUpdateExploreSettings({ audioMuted: !exploreSettings.audioMuted })
+            }
+            onExitToAerial={handleExitExploreMode}
+            onInteract={() => setInteractExploreSignal((n) => n + 1)}
+          />
+
+          <CampusWorldMapModal
+            isOpen={isWorldMapOpen}
+            buildings={buildings}
+            roads={roads}
+            telemetry={exploreTelemetry}
+            waypoint={exploreWaypoint}
+            onSetWaypoint={(wp) => {
+              setExploreWaypoint(wp);
+              if (wp) exploreSound.playChime('waypoint');
+            }}
+            onClose={() => setIsWorldMapOpen(false)}
+          />
+
+          <ExploreSettingsModal
+            isOpen={isExploreSettingsOpen}
+            settings={exploreSettings}
+            onUpdateSettings={handleUpdateExploreSettings}
+            onResetPositions={() => setResetExploreSignal((n) => n + 1)}
+            onExitToAerial={handleExitExploreMode}
+            onClose={() => setIsExploreSettingsOpen(false)}
+          />
+        </>
+      )}
+
+      {/* Shared Building Info Drawer (works in both Aerial View & Explore Mode 'E Inspect') */}
       <BuildingDrawer
         building={selectedBuilding}
         onClose={() => setSelectedBuildingId(null)}
@@ -264,7 +469,7 @@ export default function Home() {
         onSelectNearby={handleSelectBuilding}
       />
 
-      {/* Erode Solar & Sunlight Controller */}
+      {/* Shared Erode Solar & Sunlight Controller */}
       <TimeController
         solarState={solarState}
         isSyncWithErode={isSyncWithErode}
@@ -273,45 +478,6 @@ export default function Home() {
         onTimeChange={handleTimeChange}
         isOpen={isTimeOpen}
         onClose={() => setIsTimeOpen(false)}
-      />
-
-      {/* Walking Navigation Modal */}
-      {isNavigating && (
-        <NavigationModal
-          buildings={buildings}
-          initialDestinationId={navigationDestId || selectedBuildingId}
-          onClose={() => {
-            setIsNavigating(false);
-            setActiveRoute(null);
-          }}
-          onRouteCalculated={setActiveRoute}
-          onFocusRoute={handleFocusRoute}
-        />
-      )}
-
-      {/* Virtual Campus Orientation Tour Overlay */}
-      {isTouring && (
-        <TourOverlay
-          currentStopIndex={currentTourStopIndex}
-          onNext={handleNextTourStop}
-          onPrev={handlePrevTourStop}
-          onExit={handleExitTour}
-          onSelectStop={handleSelectTourStop}
-        />
-      )}
-
-      {/* Floating Controls */}
-      <FloatingControls
-        solarState={solarState}
-        isSyncWithErode={isSyncWithErode}
-        onToggleTime={() => setIsTimeOpen((prev) => !prev)}
-        onResetToRealTimeSunlight={handleResetToRealTimeSunlight}
-        onResetCamera={handleResetCamera}
-        onSetCameraPreset={handleSetCameraPreset}
-        onStartTour={handleStartTour}
-        onToggleNavigation={() => setIsNavigating((prev) => !prev)}
-        onOpenAbout={() => setIsAboutOpen(true)}
-        isTouring={isTouring}
       />
 
       {/* Institutional About / Attribution Modal */}

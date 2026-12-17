@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, Footprints, Info, Sliders, Sun, Moon, RefreshCw } from 'lucide-react';
+import { Sparkles, Footprints, Info, Sun, Moon, Navigation2 } from 'lucide-react';
 import { SearchBar } from '@/components/SearchBar/SearchBar';
 import { Building } from '@/types/campus';
 import { SolarState } from '@/utils/solarTime';
@@ -16,6 +16,7 @@ interface NavbarProps {
   onOpenAbout: () => void;
   onToggleTime: () => void;
   onResetToRealTimeSunlight: () => void;
+  onEnterExploreMode: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -28,6 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAbout,
   onToggleTime,
   onResetToRealTimeSunlight,
+  onEnterExploreMode,
 }) => {
   return (
     <header className="fixed top-0 inset-x-0 z-30 pointer-events-none p-2.5 sm:p-4">
@@ -85,6 +87,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span className="hidden sm:inline font-mono text-[11px]">
               {solarState.formattedTime}
             </span>
+          </button>
+
+          {/* Open-World Explore Mode (Shibuya Style) */}
+          <button
+            onClick={onEnterExploreMode}
+            title="Walk & Drive around VCET in 3D Open-World Mode"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-black text-xs shadow-lg shadow-cyan-500/25 transition transform active:scale-95"
+          >
+            <Navigation2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Explore 3D</span>
           </button>
 
           {/* Virtual Campus Tour */}
