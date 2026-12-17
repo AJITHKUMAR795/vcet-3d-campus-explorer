@@ -85,23 +85,65 @@ export const CampusVehicle: React.FC<CampusVehicleProps> = ({
   return (
     <group ref={groupRef}>
       {/* Main Aerodynamic Lower Body */}
-      <mesh position={[0, 0.55, 0]} castShadow receiveShadow material={mats.paint}>
-        <boxGeometry args={[1.95, 0.62, 4.45]} />
+      <mesh position={[0, 0.52, 0]} castShadow receiveShadow material={mats.paint}>
+        <boxGeometry args={[1.95, 0.56, 4.46]} />
       </mesh>
+      {/* Sculpted Hood Slope & Side Skirts */}
+      <mesh position={[0, 0.78, -1.45]} rotation={[0.08, 0, 0]} castShadow material={mats.paint}>
+        <boxGeometry args={[1.72, 0.08, 1.38]} />
+      </mesh>
+      <mesh position={[0, 0.24, 0]} material={mats.trim}>
+        <boxGeometry args={[2.0, 0.1, 3.3]} />
+      </mesh>
+      {/* Wheel Arch Flares */}
+      {(
+        [
+          [-0.95, 0.45, -1.35],
+          [0.95, 0.45, -1.35],
+          [-0.95, 0.45, 1.38],
+          [0.95, 0.45, 1.38],
+        ] as Array<[number, number, number]>
+      ).map(([ax, ay, az], ai) => (
+        <mesh key={`arch-${ai}`} position={[ax, ay, az]} material={mats.paint}>
+          <boxGeometry args={[0.14, 0.42, 0.88]} />
+        </mesh>
+      ))}
       {/* Front Splitter & Grill */}
-      <mesh position={[0, 0.28, -2.2]} castShadow material={mats.trim}>
-        <boxGeometry args={[1.92, 0.16, 0.22]} />
+      <mesh position={[0, 0.26, -2.22]} castShadow material={mats.trim}>
+        <boxGeometry args={[1.96, 0.14, 0.24]} />
       </mesh>
-      <mesh position={[0, 0.48, -2.23]} material={mats.trim}>
-        <boxGeometry args={[1.15, 0.26, 0.06]} />
+      <mesh position={[0, 0.47, -2.24]} material={mats.trim}>
+        <boxGeometry args={[1.18, 0.26, 0.06]} />
       </mesh>
-      {/* Sloped Cabin & Glass */}
-      <mesh position={[0, 1.05, 0.22]} castShadow material={mats.paint}>
-        <boxGeometry args={[1.56, 0.48, 2.15]} />
+      {/* Sloped Cabin & Glass + Angled Front/Rear Windshields */}
+      <mesh position={[0, 1.03, 0.22]} castShadow material={mats.paint}>
+        <boxGeometry args={[1.56, 0.46, 2.02]} />
       </mesh>
-      <mesh position={[0, 1.02, 0.22]} material={mats.glass}>
-        <boxGeometry args={[1.6, 0.38, 1.98]} />
+      <mesh position={[0, 1.01, 0.22]} material={mats.glass}>
+        <boxGeometry args={[1.6, 0.36, 1.88]} />
       </mesh>
+      <mesh position={[0, 0.96, -0.84]} rotation={[-0.56, 0, 0]} material={mats.glass}>
+        <boxGeometry args={[1.48, 0.06, 0.62]} />
+      </mesh>
+      <mesh position={[0, 0.96, 1.28]} rotation={[0.56, 0, 0]} material={mats.glass}>
+        <boxGeometry args={[1.48, 0.06, 0.6]} />
+      </mesh>
+      {/* Side Mirrors */}
+      <mesh position={[-1.02, 0.86, -0.62]} material={mats.trim}>
+        <boxGeometry args={[0.18, 0.09, 0.12]} />
+      </mesh>
+      <mesh position={[1.02, 0.86, -0.62]} material={mats.trim}>
+        <boxGeometry args={[0.18, 0.09, 0.12]} />
+      </mesh>
+      {/* Rear Diffuser & Twin Exhausts (+Z Rear) */}
+      <mesh position={[0, 0.28, 2.22]} material={mats.trim}>
+        <boxGeometry args={[1.86, 0.18, 0.14]} />
+      </mesh>
+      {[-0.56, 0.56].map((ex, ei) => (
+        <mesh key={`exh-${ei}`} position={[ex, 0.26, 2.29]} rotation={[Math.PI / 2, 0, 0]} material={mats.rim}>
+          <cylinderGeometry args={[0.06, 0.06, 0.14, 10]} />
+        </mesh>
+      ))}
       {/* Rear Spoiler Wing */}
       <mesh position={[0, 1.02, 2.04]} castShadow material={mats.trim}>
         <boxGeometry args={[1.82, 0.08, 0.32]} />

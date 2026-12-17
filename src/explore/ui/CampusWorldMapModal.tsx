@@ -3,13 +3,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Compass, MapPin, Trash2 } from 'lucide-react';
 import { Building, RoadSegment } from '@/types/campus';
-import { ExploreTelemetry, WaypointTarget } from '../types';
+import { WaypointTarget } from '../types';
+import { useExploreTelemetry } from '../telemetryStore';
 
 interface CampusWorldMapModalProps {
   isOpen: boolean;
   buildings: Building[];
   roads: RoadSegment[];
-  telemetry: ExploreTelemetry;
   waypoint: WaypointTarget | null;
   onSetWaypoint: (wp: WaypointTarget | null) => void;
   onClose: () => void;
@@ -19,11 +19,11 @@ export const CampusWorldMapModal: React.FC<CampusWorldMapModalProps> = ({
   isOpen,
   buildings,
   roads,
-  telemetry,
   waypoint,
   onSetWaypoint,
   onClose,
 }) => {
+  const telemetry = useExploreTelemetry();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [pan, setPan] = useState({ x: 18, y: 15 }); // center slightly around VCET core
   const [zoom, setZoom] = useState(1.9);

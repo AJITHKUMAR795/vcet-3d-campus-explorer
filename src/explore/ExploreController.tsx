@@ -9,10 +9,10 @@ import { CampusAvatar } from './CampusAvatar';
 import { CampusVehicle } from './CampusVehicle';
 import { LivingCampus } from './LivingCampus';
 import { exploreSound } from './soundEngine';
+import { publishExploreTelemetry } from './telemetryStore';
 import {
   ExplorePhase,
   ExploreSettings,
-  ExploreTelemetry,
   NearbyPrompt,
   TouchInputState,
   WaypointTarget,
@@ -28,7 +28,6 @@ interface ExploreControllerProps {
   touchInputRef: React.MutableRefObject<TouchInputState>;
   resetSignal: number;
   interactSignal: number;
-  onTelemetry: (t: ExploreTelemetry) => void;
   onInspectBuilding: (buildingId: string) => void;
   onPauseRequest: () => void;
   onClearWaypoint: () => void;
@@ -85,7 +84,6 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
   touchInputRef,
   resetSignal,
   interactSignal,
-  onTelemetry,
   onInspectBuilding,
   onPauseRequest,
   onClearWaypoint,
@@ -106,6 +104,7 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
   // Camera orbit state
   const camYaw = useRef(0);
   const camPitch = useRef(0.28);
+  const camPivot = useRef(new THREE.Vector3(PLAYER_START[0], PLAYER_START[1] + 1.45, PLAYER_START[2]));
 
   // Vehicle state refs
   const carPos = useRef(new THREE.Vector3(...CAR_START));
@@ -154,6 +153,7 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
     carSteer.current = 0;
     camYaw.current = 0;
     camPitch.current = 0.28;
+    camPivot.current.set(PLAYER_START[0], PLAYER_START[1] + 1.45, PLAYER_START[2]);
     exploreSound.playChime('waypoint');
   }, [resetSignal]);
 
@@ -284,8 +284,14 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
       void onPauseRequest;
     };
 
+    const onBlur = () => {
+      keysRef.current = {};
+      draggingRef.current = false;
+    };
+
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
     canvasEl.addEventListener('mousedown', onMouseDown);
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseup', onMouseUp);
@@ -297,6 +303,7 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
       canvasEl.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
@@ -309,7 +316,7 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
 
   // Main 60fps simulation & camera loop
   useFrame(({ clock }, delta) => {
-    const dt = Math.min(delta, 0.05);
+    const dt = Math.min(delta, 0.033);
     const collider = colliderRef.current;
 
     if (phase === 'playing') {
@@ -427,11 +434,15 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
           ? collider.sampleGroundY(playerPos.current.x, playerPos.current.z, playerPos.current.y + 0.6)
           : 0;
 
-        if (playerPos.current.y <= groundY) {
+        if (playerPos.current.y <= groundY && playerVy.current <= 0) {
+          playerPos.current.y = THREE.MathUtils.damp(playerPos.current.y, groundY, 32, dt);
+          playerVy.current = 0;
+          grounded.current = true;
+        } else if (playerPos.current.y < groundY - 0.15) {
           playerPos.current.y = groundY;
           playerVy.current = 0;
           grounded.current = true;
-        } else if (playerPos.current.y - groundY > 0.12) {
+        } else if (playerPos.current.y - groundY > 0.14) {
           grounded.current = false;
         }
       }
@@ -449,7 +460,7 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
 
     // Camera Positioning
     if (phase === 'title' || phase === 'paused') {
-      // Shibuya-style live diorama orbit around Gate 2 / Main Block / Avatar
+      // Live diorama orbit around Gate 2 / Main Block / Avatar
       const t = clock.getElapsedTime() * 0.12;
       const focusX = phase === 'title' ? -15 : playerPos.current.x;
       const focusZ = phase === 'title' ? 58 : playerPos.current.z;
@@ -461,30 +472,28 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
         focusZ + Math.cos(t) * radius
       );
       _camTarget.set(focusX, focusY, focusZ);
-      camera.position.lerp(_camDesired, 0.08);
+      camera.position.lerp(_camDesired, 1 - Math.exp(-4.5 * dt));
       camera.lookAt(_camTarget);
+      camPivot.current.set(playerPos.current.x, playerPos.current.y + 1.45, playerPos.current.z);
     } else {
-      // Active Third-Person Exploration / Driving Chase Camera
-      const followDist = inCarRef.current ? 8.2 : 5.4;
+      // Active Third-Person Exploration / Driving Chase Camera (zero-shake damped pivot)
+      const followDist = inCarRef.current ? 8.4 : 5.5;
       const followHeight = inCarRef.current ? 2.6 : 2.1;
       const lookUp = inCarRef.current ? 1.15 : 1.45;
 
       const horizDist = Math.cos(camPitch.current) * followDist;
       const vertDist = Math.sin(camPitch.current) * followDist + followHeight;
 
-      _camTarget.set(
-        playerPos.current.x,
-        playerPos.current.y + lookUp,
-        playerPos.current.z
-      );
-      _camDesired.set(
-        playerPos.current.x + Math.sin(camYaw.current) * horizDist,
-        Math.max(0.8, playerPos.current.y + vertDist),
-        playerPos.current.z + Math.cos(camYaw.current) * horizDist
-      );
+      camPivot.current.x = THREE.MathUtils.damp(camPivot.current.x, playerPos.current.x, 24, dt);
+      camPivot.current.z = THREE.MathUtils.damp(camPivot.current.z, playerPos.current.z, 24, dt);
+      camPivot.current.y = THREE.MathUtils.damp(camPivot.current.y, playerPos.current.y + lookUp, 14, dt);
 
-      camera.position.lerp(_camDesired, Math.min(1, dt * 14));
-      camera.lookAt(_camTarget);
+      camera.position.set(
+        camPivot.current.x + Math.sin(camYaw.current) * horizDist,
+        Math.max(0.85, camPivot.current.y - lookUp + vertDist),
+        camPivot.current.z + Math.cos(camYaw.current) * horizDist
+      );
+      camera.lookAt(camPivot.current);
     }
 
     // Update sound engine & throttled HUD telemetry (~15 Hz)
@@ -550,7 +559,7 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
         }
       }
 
-      onTelemetry({
+      publishExploreTelemetry({
         playerPos: [playerPos.current.x, playerPos.current.y, playerPos.current.z],
         playerYaw: camYaw.current,
         carPos: [carPos.current.x, carPos.current.y, carPos.current.z],

@@ -18,7 +18,6 @@ import {
   DEFAULT_EXPLORE_SETTINGS,
   ExplorePhase,
   ExploreSettings,
-  ExploreTelemetry,
   TouchInputState,
   WaypointTarget,
 } from '@/explore/types';
@@ -54,20 +53,6 @@ const CampusCanvas = dynamic(
   }
 );
 
-const INITIAL_TELEMETRY: ExploreTelemetry = {
-  playerPos: [-12, 0.1, 78],
-  playerYaw: 0,
-  carPos: [-20, 0.02, 74],
-  carYaw: 0,
-  inCar: false,
-  speedKmh: 0,
-  gear: '1',
-  currentZone: 'VCET ENTRANCE GATE 2 & SHADED PARKING',
-  nearbyPrompt: null,
-  waypointDistanceMeters: null,
-  waypointBearingRad: null,
-};
-
 export default function Home() {
   // Finalized campus data
   const [buildings] = useState<Building[]>(buildingsData as Building[]);
@@ -81,7 +66,6 @@ export default function Home() {
   const [viewMode, setViewMode] = useState<AppViewMode>('aerial');
   const [explorePhase, setExplorePhase] = useState<ExplorePhase>('title');
   const [exploreSettings, setExploreSettings] = useState<ExploreSettings>(DEFAULT_EXPLORE_SETTINGS);
-  const [exploreTelemetry, setExploreTelemetry] = useState<ExploreTelemetry>(INITIAL_TELEMETRY);
   const [exploreWaypoint, setExploreWaypoint] = useState<WaypointTarget | null>(null);
   const [isWorldMapOpen, setIsWorldMapOpen] = useState(false);
   const [isExploreSettingsOpen, setIsExploreSettingsOpen] = useState(false);
@@ -360,7 +344,6 @@ export default function Home() {
         touchInputRef={touchInputRef}
         resetExploreSignal={resetExploreSignal}
         interactExploreSignal={interactExploreSignal}
-        onExploreTelemetry={setExploreTelemetry}
         onExplorePause={() => setExplorePhase('paused')}
         onClearWaypoint={() => setExploreWaypoint(null)}
       />
@@ -428,7 +411,6 @@ export default function Home() {
             buildings={buildings}
             roads={roads}
             solarState={solarState}
-            telemetry={exploreTelemetry}
             settings={exploreSettings}
             waypoint={exploreWaypoint}
             touchInputRef={touchInputRef}
@@ -448,7 +430,6 @@ export default function Home() {
             isOpen={isWorldMapOpen}
             buildings={buildings}
             roads={roads}
-            telemetry={exploreTelemetry}
             waypoint={exploreWaypoint}
             onSetWaypoint={(wp) => {
               setExploreWaypoint(wp);

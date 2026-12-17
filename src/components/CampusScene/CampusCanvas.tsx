@@ -15,7 +15,6 @@ import {
   AppViewMode,
   ExplorePhase,
   ExploreSettings,
-  ExploreTelemetry,
   TouchInputState,
   WaypointTarget,
 } from '@/explore/types';
@@ -46,7 +45,6 @@ interface CampusCanvasProps {
   touchInputRef: React.MutableRefObject<TouchInputState>;
   resetExploreSignal: number;
   interactExploreSignal: number;
-  onExploreTelemetry: (t: ExploreTelemetry) => void;
   onExplorePause: () => void;
   onClearWaypoint: () => void;
 }
@@ -70,7 +68,6 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
   touchInputRef,
   resetExploreSignal,
   interactExploreSignal,
-  onExploreTelemetry,
   onExplorePause,
   onClearWaypoint,
 }) => {
@@ -147,7 +144,6 @@ export const CampusCanvas: React.FC<CampusCanvasProps> = ({
               touchInputRef={touchInputRef}
               resetSignal={resetExploreSignal}
               interactSignal={interactExploreSignal}
-              onTelemetry={onExploreTelemetry}
               onInspectBuilding={onSelectBuilding}
               onPauseRequest={onExplorePause}
               onClearWaypoint={onClearWaypoint}

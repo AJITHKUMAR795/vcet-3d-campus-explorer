@@ -17,10 +17,10 @@ import { SolarState } from '@/utils/solarTime';
 import {
   ExplorePhase,
   ExploreSettings,
-  ExploreTelemetry,
   TouchInputState,
   WaypointTarget,
 } from '../types';
+import { useExploreTelemetry } from '../telemetryStore';
 import { CircularMinimap } from './CircularMinimap';
 import { MobileExploreControls } from './MobileExploreControls';
 
@@ -29,7 +29,6 @@ interface ExploreOverlayHUDProps {
   buildings: Building[];
   roads: RoadSegment[];
   solarState: SolarState;
-  telemetry: ExploreTelemetry;
   settings: ExploreSettings;
   waypoint: WaypointTarget | null;
   touchInputRef: React.MutableRefObject<TouchInputState>;
@@ -48,7 +47,6 @@ export const ExploreOverlayHUD: React.FC<ExploreOverlayHUDProps> = ({
   buildings,
   roads,
   solarState,
-  telemetry,
   settings,
   waypoint,
   touchInputRef,
@@ -61,6 +59,7 @@ export const ExploreOverlayHUD: React.FC<ExploreOverlayHUDProps> = ({
   onExitToAerial,
   onInteract,
 }) => {
+  const telemetry = useExploreTelemetry();
   const skyCondition = solarState.isNight
     ? 'NIGHT'
     : solarState.phase === 'golden_hour'
