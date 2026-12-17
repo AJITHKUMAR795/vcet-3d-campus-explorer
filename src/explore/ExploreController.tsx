@@ -121,14 +121,30 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
   const hudTimerRef = useRef(0);
   const lastPromptRef = useRef<NearbyPrompt | null>(null);
 
-  // Build spatial collider once when mounted
+  // Build spatial collider cleanly after campus geometry mounts (retry briefly if zero meshes initially)
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let timerB: ReturnType<typeof setTimeout> | null = null;
+    const rebuild = () => {
       if (campusWorldRef.current) {
-        colliderRef.current = ExploreCampusCollider.fromObject3D(campusWorldRef.current);
+        const nextCollider = ExploreCampusCollider.fromObject3D(campusWorldRef.current);
+        if (nextCollider.getTriangleCount() > 0) {
+          colliderRef.current = nextCollider;
+          return true;
+        }
+      }
+      return false;
+    };
+
+    const timerA = setTimeout(() => {
+      if (!rebuild()) {
+        timerB = setTimeout(rebuild, 350);
       }
     }, 120);
-    return () => clearTimeout(timer);
+
+    return () => {
+      clearTimeout(timerA);
+      if (timerB) clearTimeout(timerB);
+    };
   }, [campusWorldRef, buildings]);
 
   // Apply shadow / DPR graphics settings dynamically
@@ -362,20 +378,35 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
           camYaw.current += diff * Math.min(1, dt * 3.0);
         }
 
-        const nextX = carPos.current.x - Math.sin(carYaw.current) * carSpeed.current * dt;
-        const nextZ = carPos.current.z - Math.cos(carYaw.current) * carSpeed.current * dt;
+        const targetX = carPos.current.x - Math.sin(carYaw.current) * carSpeed.current * dt;
+        const targetZ = carPos.current.z - Math.cos(carYaw.current) * carSpeed.current * dt;
 
         if (collider) {
-          const [rx, rz] = collider.resolveHorizontal(nextX, 0.1, nextZ, 1.45, 1.5, 0.65);
-          if (Math.hypot(rx - nextX, rz - nextZ) > 0.25) {
+          const totalDx = targetX - carPos.current.x;
+          const totalDz = targetZ - carPos.current.z;
+          const dist = Math.hypot(totalDx, totalDz);
+          const steps = Math.max(1, Math.ceil(dist / 0.18));
+          let rx = carPos.current.x;
+          let rz = carPos.current.z;
+          for (let s = 0; s < steps; s++) {
+            [rx, rz] = collider.resolveHorizontal(
+              rx + totalDx / steps,
+              0.1,
+              rz + totalDz / steps,
+              1.45,
+              1.5,
+              0.65
+            );
+          }
+          if (Math.hypot(rx - targetX, rz - targetZ) > 0.25) {
             carSpeed.current *= 0.6;
           }
           carPos.current.x = rx;
           carPos.current.z = rz;
           carPos.current.y = Math.min(0.45, collider.sampleGroundY(rx, rz, 0.8));
         } else {
-          carPos.current.x = nextX;
-          carPos.current.z = nextZ;
+          carPos.current.x = targetX;
+          carPos.current.z = targetZ;
         }
 
         playerPos.current.copy(carPos.current);
@@ -396,16 +427,27 @@ export const ExploreController: React.FC<ExploreControllerProps> = ({
           const dx = (-Math.sin(camYaw.current) * normFwd + Math.cos(camYaw.current) * normRight) * moveSpeed * dt;
           const dz = (-Math.cos(camYaw.current) * normFwd - Math.sin(camYaw.current) * normRight) * moveSpeed * dt;
 
-          const nextX = playerPos.current.x + dx;
-          const nextZ = playerPos.current.z + dz;
-
           if (collider) {
-            const [rx, rz] = collider.resolveHorizontal(nextX, playerPos.current.y, nextZ, 0.45, 1.72, 0.55);
+            // Sub-step horizontal collision in <= 0.12m steps so fast sprinting never tunnels through thin walls
+            const stepDist = Math.hypot(dx, dz);
+            const steps = Math.max(1, Math.ceil(stepDist / 0.12));
+            let rx = playerPos.current.x;
+            let rz = playerPos.current.z;
+            for (let s = 0; s < steps; s++) {
+              [rx, rz] = collider.resolveHorizontal(
+                rx + dx / steps,
+                playerPos.current.y,
+                rz + dz / steps,
+                0.48,
+                1.72,
+                0.46
+              );
+            }
             playerPos.current.x = rx;
             playerPos.current.z = rz;
           } else {
-            playerPos.current.x = nextX;
-            playerPos.current.z = nextZ;
+            playerPos.current.x += dx;
+            playerPos.current.z += dz;
           }
 
           const targetAvatarYaw = Math.atan2(-dx, -dz);

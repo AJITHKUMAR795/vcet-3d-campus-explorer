@@ -10,7 +10,9 @@ interface TriData {
   cx: number;
   cy: number;
   cz: number;
+  nx: number;
   ny: number;
+  nz: number;
   minY: number;
   maxY: number;
 }
@@ -35,14 +37,21 @@ const _worldMat = new THREE.Matrix4();
  */
 export class ExploreCampusCollider {
   private cells = new Map<string, TriData[]>();
+  private triangleCount = 0;
 
-  private constructor(cells: Map<string, TriData[]>) {
+  private constructor(cells: Map<string, TriData[]>, triangleCount: number) {
     this.cells = cells;
+    this.triangleCount = triangleCount;
+  }
+
+  getTriangleCount(): number {
+    return this.triangleCount;
   }
 
   static fromObject3D(root: THREE.Object3D): ExploreCampusCollider {
     root.updateMatrixWorld(true);
     const cells = new Map<string, TriData[]>();
+    let triTotal = 0;
 
     const addTriangle = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number) => {
       _vA.set(ax, ay, az);
@@ -53,11 +62,12 @@ export class ExploreCampusCollider {
       _norm.crossVectors(_e1, _e2);
       const len = _norm.length();
       if (len < 1e-6) return;
+      const nx = _norm.x / len;
       const ny = _norm.y / len;
+      const nz = _norm.z / len;
 
       const minX = Math.min(ax, bx, cx);
       const maxX = Math.max(ax, bx, cx);
-      const minY = Math.min(ay, by, cz ? Math.min(cy, cz) : cy); // minY uses ay,by,cy
       const trueMinY = Math.min(ay, by, cy);
       const trueMaxY = Math.max(ay, by, cy);
       const minZ = Math.min(az, bz, cz);
@@ -67,11 +77,13 @@ export class ExploreCampusCollider {
         ax, ay, az,
         bx, by, bz,
         cx, cy, cz,
+        nx,
         ny,
+        nz,
         minY: trueMinY,
         maxY: trueMaxY,
       };
-      void minY;
+      triTotal++;
 
       const cMinX = Math.floor(minX / CELL_SIZE);
       const cMaxX = Math.floor(maxX / CELL_SIZE);
@@ -137,7 +149,7 @@ export class ExploreCampusCollider {
       }
     });
 
-    return new ExploreCampusCollider(cells);
+    return new ExploreCampusCollider(cells, triTotal);
   }
 
   private getTrianglesNear(x: number, z: number, radius: number): TriData[] {
@@ -223,9 +235,13 @@ export class ExploreCampusCollider {
     let pz = z;
     const tris = this.getTrianglesNear(px, pz, radius + 0.35);
 
-    const probeHeights = [feetY + stepHeight + 0.12, feetY + height * 0.65];
+    const probeHeights = [
+      feetY + stepHeight + 0.08,
+      feetY + height * 0.52,
+      feetY + height * 0.88,
+    ];
 
-    for (let iter = 0; iter < 2; iter++) {
+    for (let iter = 0; iter < 3; iter++) {
       for (let hIdx = 0; hIdx < probeHeights.length; hIdx++) {
         const py = probeHeights[hIdx];
         _probe.set(px, py, pz);
@@ -256,6 +272,14 @@ export class ExploreCampusCollider {
               px += (dx / hDist) * push;
               pz += (dz / hDist) * push;
               _probe.set(px, py, pz);
+            } else {
+              // Fallback along horizontal triangle outward normal when probe lies directly on plane
+              const nLen = Math.hypot(t.nx, t.nz);
+              if (nLen > 1e-4) {
+                px += (t.nx / nLen) * radius;
+                pz += (t.nz / nLen) * radius;
+                _probe.set(px, py, pz);
+              }
             }
           }
         }

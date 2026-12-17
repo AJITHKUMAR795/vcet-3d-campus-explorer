@@ -49,12 +49,12 @@
     "name": "West Campus Spine Road (IT / Mech)",
     "category": "avenue",
     "position": [
-      -71,
-      0.03,
+      -70,
+      0.029,
       42
     ],
     "width": 7,
-    "length": 100,
+    "length": 102,
     "rotationY": 1.5707963267948966,
     "color": "#334155",
     "isPedestrian": false
@@ -66,10 +66,10 @@
     "position": [
       -21,
       0.03,
-      20
+      23
     ],
     "width": 8,
-    "length": 129,
+    "length": 135,
     "rotationY": -3.141592653589793,
     "color": "#334155",
     "isPedestrian": false
@@ -79,11 +79,11 @@
     "name": "Front Connector Avenue",
     "category": "avenue",
     "position": [
-      49,
-      0.03,
+      48.5,
+      0.029,
       33
     ],
-    "width": 132,
+    "width": 138,
     "length": 8,
     "rotationY": 0,
     "color": "#334155",
@@ -94,9 +94,9 @@
     "name": "North Road to Girls Hostel",
     "category": "avenue",
     "position": [
-      -20,
+      -21,
       0.03,
-      -85
+      -84.5
     ],
     "width": 8,
     "length": 80,

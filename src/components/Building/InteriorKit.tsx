@@ -149,7 +149,7 @@ const BreakableWindowPane: React.FC<BreakableWindowPaneProps> = ({
   <mesh
     position={position}
     material={MAT_COMBAT_GLASS}
-    userData={{ noCollide: true, windowId }}
+    userData={{ windowId }}
   >
     <boxGeometry args={size} />
   </mesh>

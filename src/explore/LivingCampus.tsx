@@ -37,16 +37,16 @@ const MAX_CROWD = 36;
 const MAX_TRAFFIC = 10;
 
 const WALK_LANES: Array<[number, number, number, number]> = [
-  [-21, 78, -21, -55], // Central Promenade N-S
-  [-21, -55, -21, -130], // North Spine Road to Girls Hostel
-  [-120, 89, 120, 89], // Front Campus Sidewalk along Highway
-  [-110, 42, -20, 42], // West Spine Road (IT Park / Mech)
-  [-20, 33, 112, 33], // Front Connector Avenue (Main Block / L-Block)
-  [28, 82, 28, 22], // Main Block Approach Plaza
-  [78, 82, 118, 45], // Canteen / L-Block / Gate 1 Path
-  [-58, 40, -58, -5], // Basketball Court Perimeter Walk
-  [16, -24, 40, -24], // Inside Main Block Courtyard
-  [30, -135, -10, -135], // Girls Hostel Approach Loop
+  [-21.5, 76, -21.5, -42], // Central Promenade N-S (clear of Main Block Portico & Gate 2)
+  [-21.5, -48, -21.5, -120], // Aligned North Spine Road to Girls Hostel
+  [-102, 86, -36, 86], // West Campus Front Sidewalk (between Gate 3 and Gate 2)
+  [-2, 86, 50, 86], // East Front Sidewalk (between Gate 2 and Canteen)
+  [-110, 42, -26, 42], // West Spine Road (IT Park / Mech)
+  [-16, 33, 108, 33], // Front Connector Avenue (Main Block / L-Block)
+  [52, 70, 52, 36], // Open Plaza between Student Lounge and Canteen / L-Block
+  [-82, 36, -34, 36], // Basketball Court South Walkway
+  [18, -10, 38, -10], // Inside Main Block Open Courtyard Garden
+  [-40, -115, 10, -115], // Girls Hostel Access Loop Road
 ];
 
 const CAR_PALETTE = ['#e2e8f0', '#dc2626', '#2563eb', '#475569', '#0ea5e9'];
@@ -135,10 +135,10 @@ export const LivingCampus: React.FC<LivingCampusProps> = ({
     for (let i = 0; i < MAX_CROWD; i++) {
       const lane = WALK_LANES[i % WALK_LANES.length];
       out.push({
-        x0: lane[0] + ((i % 3) - 1) * 1.4,
-        z0: lane[1] + (((i + 1) % 3) - 1) * 1.2,
-        x1: lane[2] + ((i % 3) - 1) * 1.4,
-        z1: lane[3] + (((i + 1) % 3) - 1) * 1.2,
+        x0: lane[0] + ((i % 3) - 1) * 0.9,
+        z0: lane[1] + (((i + 1) % 3) - 1) * 0.8,
+        x1: lane[2] + ((i % 3) - 1) * 0.9,
+        z1: lane[3] + (((i + 1) % 3) - 1) * 0.8,
         progress: (i * 0.173) % 1,
         speed: 1.45 + (i % 5) * 0.2,
         dir: i % 2 === 0 ? 1 : -1,
