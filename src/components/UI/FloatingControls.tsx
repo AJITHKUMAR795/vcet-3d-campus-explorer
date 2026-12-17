@@ -47,13 +47,13 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
       {/* Group 1: Primary action pills */}
       {!isTouring && (
         <div className="flex flex-col gap-2 items-end mb-1">
-          {/* Open-World Walk & Drive Explore Mode */}
+          {/* Ajith in VCET Open-World Walk & Drive Mode */}
           <button
             onClick={onEnterExploreMode}
             className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-black text-xs shadow-xl shadow-cyan-500/25 transition transform active:scale-95 border border-cyan-200"
           >
             <Navigation2 className="w-4 h-4" />
-            <span>Explore Campus (Walk & Drive)</span>
+            <span>Ajith in VCET (Explore)</span>
           </button>
 
           {/* Virtual Campus Tour */}

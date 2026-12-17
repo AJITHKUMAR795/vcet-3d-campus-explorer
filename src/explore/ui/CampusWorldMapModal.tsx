@@ -209,7 +209,7 @@ export const CampusWorldMapModal: React.FC<CampusWorldMapModalProps> = ({
       <div className="w-full max-w-5xl flex flex-wrap items-center justify-between gap-3 mb-3 px-2">
         <div className="flex items-center gap-4">
           <h2 className="text-xl sm:text-2xl font-black italic tracking-wider text-white">
-            VCET THINDAL
+            AJITH IN VCET · MAP
           </h2>
           <div className="hidden sm:flex items-center gap-3 text-[11px] font-bold tracking-wider text-slate-300">
             <span className="flex items-center gap-1">

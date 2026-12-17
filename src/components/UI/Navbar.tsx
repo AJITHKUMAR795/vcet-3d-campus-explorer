@@ -89,14 +89,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </button>
 
-          {/* Open-World Explore Mode (Shibuya Style) */}
+          {/* Ajith in VCET Open-World Explore Mode */}
           <button
             onClick={onEnterExploreMode}
-            title="Walk & Drive around VCET in 3D Open-World Mode"
+            title='Launch "Ajith in VCET" Open-World Walk & Drive Mode'
             className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-black text-xs shadow-lg shadow-cyan-500/25 transition transform active:scale-95"
           >
             <Navigation2 className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Explore 3D</span>
+            <span className="hidden sm:inline">Ajith in VCET</span>
           </button>
 
           {/* Virtual Campus Tour */}

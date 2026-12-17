@@ -12,7 +12,7 @@ interface CampusAvatarProps {
 }
 
 /**
- * Stylized third-person student explorer avatar inspired by ash-in-shibuya:
+ * Stylized third-person student explorer avatar for "Ajith in VCET":
  * VCET #10 athletic jersey, dark trousers, sneakers, crossbody bag, and smooth limb animation.
  */
 export const CampusAvatar: React.FC<CampusAvatarProps> = ({

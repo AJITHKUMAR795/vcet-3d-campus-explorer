@@ -67,7 +67,7 @@ export const ExploreOverlayHUD: React.FC<ExploreOverlayHUDProps> = ({
     ? 'GOLDEN HR'
     : 'CLEAR';
 
-  // ---------------- START / PAUSE DIORAMA OVERLAY (ash-in-shibuya style) ----------------
+  // ---------------- START / PAUSE DIORAMA OVERLAY (Ajith in VCET) ----------------
   if (phase === 'title' || phase === 'paused') {
     return (
       <div className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-[3px] flex flex-col justify-between p-4 sm:p-8 select-none">
@@ -109,7 +109,7 @@ export const ExploreOverlayHUD: React.FC<ExploreOverlayHUDProps> = ({
             ERODE · THINDAL · {solarState.formattedTime} IST
           </div>
           <h1 className="text-4xl sm:text-7xl font-black italic tracking-tight text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]">
-            EXPLORE <span className="text-cyan-400">VCET</span>
+            AJITH IN <span className="text-cyan-400">VCET</span>
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-slate-300 max-w-md font-medium">
             Open-world 3D campus walk & drive across Main Block, IT Park, Courts, Hostels, and SH-96
@@ -129,7 +129,7 @@ export const ExploreOverlayHUD: React.FC<ExploreOverlayHUDProps> = ({
         {/* Bottom Keybind Hint Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-slate-300/90">
           <div className="hidden sm:block text-slate-400">
-            VCET 3D Digital Twin
+            Ajith in VCET · Digital Twin
           </div>
           <div className="px-4 py-2 rounded-full bg-slate-950/75 border border-slate-800/80 text-center">
             WASD Move · Shift Sprint · Space Jump · E Enter · M Map · Esc Pause
